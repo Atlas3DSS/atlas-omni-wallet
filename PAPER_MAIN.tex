@@ -83,7 +83,9 @@ Hash-based signatures rest only on the hash function. They are the fallback if c
 \textbf{H2.} Classical elliptic-curve and RSA schemes fall and lattices fall. Hash-based and information-theoretic primitives remain.
 
 \end{itemize}
-The experiments do not depend on either. Stateful hash-based signatures are standardised today, and interface hijack needs no cryptanalysis. H1 and H2 only say why the state-handling question may matter to more people later.
+The experiments do not depend on either. Stateful hash-based signatures are standardised today (SP 800-208; stateless hash-based signatures in FIPS 205), and interface hijack needs no cryptanalysis. H1 and H2 only say why the state-handling question may matter to more people later.
+
+As a concrete example of why H1 is treated as an engineering contingency: an unreviewed one-page proof circulated in November 2026 (\textquotedbl{}Cubic Decoding for Ternary-Error LWE at \texttt{2\textasciicircum{}(\allowbreak{}o(\allowbreak{}n\ /\allowbreak{}\ ln\ ln\ n))} Time\textquotedbl{}, building on Kothari et al. §§4.2 and 4.4 on Borel degeneration and the multiset shadow inequality) claims deterministic sub-exponential key recovery for ternary-error LWE (\texttt{e\ in\ \{-\allowbreak{}1,\allowbreak{}\ 0,\allowbreak{}\ 1\}\textasciicircum{}m}, prime \texttt{q\ =\allowbreak{}\ n\textasciicircum{}(\allowbreak{}kappa\ +\ o(\allowbreak{}1))}, \texttt{m\ =\allowbreak{}\ ceil(\allowbreak{}n\ (\allowbreak{}ln\ ln\ n)\textasciicircum{}(\allowbreak{}2+eps))} independent uniform rows). That note has not undergone peer review, we have not independently verified it, and its narrow assumptions do not break standardised Module-LWE schemes (ML-KEM, ML-DSA), which use fixed sample budgets and wider error sets. Neither our hash-based custody design nor any of the 51 Lean 4 state-machine theorems in section 3 relies on LWE or any lattice assumption; the note illustrates the pace of algebraic attacks on restricted LWE variants and motivates hardening hash-based custody before any production lattice parameter set is threatened.
 
 \pdfbookmark[2]{1.3 Contributions}{bm5}
 \subsection*{1.3 Contributions}
