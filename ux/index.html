@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Omni Wallet: Zero Chrome design</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0f12;color:#e9ebee;font-family:"DejaVu Sans","Noto Sans",system-ui,sans-serif;font-size:18px;line-height:1.5}
+main{max-width:1280px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:22px;margin:44px 0 8px}
+p{margin:6px 0 14px;color:#c9cfd6;max-width:70ch}
+.note{border:1px solid #6a5f45;background:#1b1812;color:#d8cba8;border-radius:8px;padding:10px 14px;max-width:none}
+img{display:block;width:100%;height:auto;border:1px solid #272c34;border-radius:8px}
+img.paper{background:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair figure{margin:0}
+figcaption{font-size:16px;color:#9ba4ae;margin-top:6px}
+a{color:#8fc1ff}
+@media (max-width:800px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Atlas Omni Wallet: Zero Chrome design</h1>
+<p class="note">This is a design. Every screen below is a mockup with sample data, and nothing shown is implemented: no decoder, chain adapter, signer or price feed is wired.
+Specification: <a href="UX_SPEC.md">UX_SPEC.md</a> · architecture: <a href="ARCHITECTURE.md">ARCHITECTURE.md</a> · capability matrix with sources: <a href="CAPABILITY_MATRIX.md">CAPABILITY_MATRIX.md</a>.</p>
+
+<h2>The request says one thing, the bytes do another</h2>
+<a href="screens/03_block_control_change.png"><img src="screens/03_block_control_change.png" alt="Signing screen marked BLOCK. The request column says Send 30 ETH to Treasury Cold 2. The decoded column says the transaction runs another contract's code as the Safe by delegatecall to an unlisted target with value 0. Six of nine rows differ and two gates block."></a>
+<p>The wallet decodes the raw transaction itself and puts it beside what the requester said; six rows differ, the host blocks it, and it cannot be signed from this screen.</p>
+
+<h2>At rest</h2>
+<a href="screens/01_rest.png"><img src="screens/01_rest.png" alt="An empty dark field with one input bar and a microphone glyph."></a>
+<p>Nothing is drawn but the input bar.</p>
+
+<h2>An ordinary payment</h2>
+<a href="screens/02_pass_transfer.png"><img src="screens/02_pass_transfer.png" alt="Signing screen marked PASS for a transfer of 12.5 ETH to a listed destination. All nine rows agree and four gates pass."></a>
+<p>Label and bytes agree on every row and all four gates pass; signing needs the amount typed, not a single key.</p>
+
+<h2>A new destination waits</h2>
+<a href="screens/04_hold_timelock.png"><img src="screens/04_hold_timelock.png" alt="Signing screen marked HOLD for a transfer to a destination added today, with 23 hours 41 minutes left on a 24 hour time-lock."></a>
+<p>A payment to a destination added today is held for 24 hours and can be cancelled while it waits.</p>
+
+<h2>Vault custody</h2>
+<div class="pair">
+<figure><a href="screens/05_vault_custody.png"><img src="screens/05_vault_custody.png" alt="Signing screen marked PASS for a vault transfer. Custody block shows LMS behind a hardware counter, next leaf 412 of 1,024, hardware counter equal to ledger counter, and the digest to match on the signing device in large type."></a>
+<figcaption>Counters agree: the digest on screen must match the signing device.</figcaption></figure>
+<figure><a href="screens/05b_vault_counter_mismatch.png"><img src="screens/05b_vault_counter_mismatch.png" alt="Signing screen marked BLOCK. The hardware counter reads 2 and the ledger counter reads 1, so the vault cannot sign."></a>
+<figcaption>Ledger behind the hardware counter (rollback or clone): the vault cannot sign.</figcaption></figure>
+</div>
+<p>The vault signs with one-time leaves, so it signs only when the hardware counter equals the ledger's.</p>
+
+<h2>Power Mode, opt-in</h2>
+<a href="screens/06_power_mode.png"><img src="screens/06_power_mode.png" alt="Power Mode mockup. A strip reads POWER MODE, opt-in, with the rule that dashed panels are display only. Panels: a candlestick chart of a sample meme token with Bollinger Bands, EMA, SMA, VWAP, volume, RSI and MACD under the notice Informational only, not financial advice; portfolio across Ethereum, Base and Solana; tracked tokens marked unverified or quarantined; an NFT gallery with two quarantined items; a swap route preview; dApp sessions; key slots and networks. The input bar is still the only control."></a>
+<p>The default screen stays empty. Power Mode adds the panels of a conventional wallet, including a charting panel marked "Informational only — not financial advice"; dashed panels show untrusted data and none of them can sign, approve or change a rule.</p>
+<a href="screens/08_power_boundary.png"><img src="screens/08_power_boundary.png" alt="Boundary diagram titled Power Mode is a window, not a door. Left: the display layer with charts, feeds, NFT pictures, token tracker, portfolio, swap preview, dApp pages and custom RPC, untrusted and read-only. Right: the signing path of intake, chain adapter, decoder, gate and signer. One arrow goes in: raw transaction bytes and a label through intake. A crossed line: no write to rules, allowlist, caps, registry, gate state or signer. A dashed arrow returns read-only copies of balances and receipts."></a>
+<p>The panels are a window, not a door: only raw transaction bytes pass to the signing path, through the same intake any website uses, and nothing a panel shows is read by the gate.</p>
+<a href="screens/07_power_block_approve.png"><img src="screens/07_power_block_approve.png" alt="Signing screen marked BLOCK for a request that began in Power Mode. The request says Claim reward. The decoded column says a token approval of unlimited amount to an unlisted spender. Six of nine rows differ and two gates block. A note says where the request came from is not used by any gate."></a>
+<p>A "claim reward" link on an unasked NFT turns out to be an unlimited token approval; the request leaves Power Mode for the same signing screen, and the bytes block it.</p>
+
+<h2>One path from request to chain</h2>
+<a href="figures/architecture.png"><img class="paper" src="figures/architecture.png" alt="Diagram. A request is split at intake into raw bytes and a label. The bytes pass through one of five chain adapters and decoders (EVM, Bitcoin, Solana, Cosmos, Sui) into one Unified Intent Record, then a fixed-rule gate, then a signer, then the chain. The label goes only to a fenced column of the signing view. At the chain, a rule is enforced natively, by a smart account, or only by off-chain co-signing."></a>
+<p>Five chain families feed one record and one gate; the requester's description never reaches the decoder or the gate.</p>
+<h2>Who enforces each protection, chain by chain</h2>
+<a href="figures/fig_enforcement_tiers.png"><img class="paper" src="figures/fig_enforcement_tiers.png" alt="Grid of six chain families against four protections. Each cell gives the tier that enforces it today: 1 the chain's consensus rules, 2 a contract or program, 3 only the wallet's off-chain gate. Bitcoin's time-lock and a Cosmos grantee allowlist are tier 1; Ethereum and its L2s are tier 2 by a contract still to be written; Solana's limits cover one spending path; Bitcoin, Cosmos and Sui are mostly tier 3."></a>
+<p>Only a time-lock on Bitcoin and a grantee allowlist on Cosmos are enforced by a chain itself; a hash-based signature protects funds on-chain only where a contract can check it.</p>
+
+<h2>Three hypotheticals</h2>
+<a href="figures/fig_hypotheticals.png"><img class="paper" src="figures/fig_hypotheticals.png" alt="Grid of primitives and wallet parts against hypotheticals H1, H2 and H3, each cell marked holds, out or not addressed. Hash-based signatures hold in all three. A signer co-signed off-chain is out under H2. Key exchange, exposed keys and transport are not addressed under H2."></a>
+<p>These are hypotheticals, not reports of a break: the decoder and gate hold in all three, and off-chain co-signing gives no protection to funds if a chain's own signature scheme fails.</p>
+
+<h2>What hash-based signatures cost in size</h2>
+<a href="figures/fig_signature_sizes.png"><img class="paper" src="figures/fig_signature_sizes.png" alt="Two panels. Left: signature sizes from 64 bytes for ECDSA to 49,856 bytes for SLH-DSA-256f, 23 to 779 times ECDSA. Right: Ethereum calldata gas per signature at 16, 40 and a proposed 64 gas per byte."></a>
+<p>Hash-based signatures are 23 to 779 times the size of an ECDSA signature, and the gas shown is for carrying the bytes only. Checking such a signature in a contract was measured on a local Anvil chain with our own unaudited contracts (median verifier gas, 32-byte messages): 772,572 for SLH-DSA-128s, 1,265,951 for LMS H10, 1,268,056 for LMS H15 and 2,209,460 for SLH-DSA-128f, against 3,357 for ECDSA's <code>ecrecover</code> (<code>torture/onchain_verify/results/onchain_verify.json</code>). These are not mainnet costs.</p>
+
+<h2>Leaf reuse, exploratory test</h2>
+<a href="figures/fig_leaf_reuse_exploratory.png"><img class="paper" src="figures/fig_leaf_reuse_exploratory.png" alt="Bar chart of one-time leaf indices released more than once in six test designs: 29 and 0 after process kills, 50 and 0 after a file rollback, 50 and 0 with two clones. The zero in each pair is the design with reservation or an outside counter."></a>
+<p>A placeholder from the exploratory test: reuse reached zero only with a counter kept outside the ledger's own files; the hardware and power-cut tests have not run.</p>
+</main>
+</body>
+</html>

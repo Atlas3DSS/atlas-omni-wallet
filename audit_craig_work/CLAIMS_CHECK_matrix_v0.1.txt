@@ -1,0 +1,42 @@
+craig-work: #1226 claims check of CAPABILITY_MATRIX.md v0.1 against sources/CHAIN_FACTS.md. Verdict: the matrix follows its rows closely; five tier cells and section (d) need changes before anyone reads it as final. Nothing here was published.
+
+WHAT I CHECKED
+- Every cell and bullet against the row it cites. Counts hold: 102 rows (A 34, B 17, C 15, D 13, E 10, F 13), 7 not confirmed, 20 re-check, per-section splits as stated.
+- 22 quotes against the raw files in sources/src: all present (A2.1, A2.4, A3.2, A3.4, A3.5, A5.2, A7.8, B1.2, B2.6, C2.3, C3.2, C3.3, C4.1, D1.4, D2.3, D3.1, D4.1, E2.5; EIP status fields for 8141, 7976, 8081, 7773, 7932, 8051, 8052, 7619; the Glamsterdam mainnet row is empty).
+- Arithmetic: 7,856 x 40 = 314,240 and x 64 = 502,784; the cycle-to-seconds figures (0.88 s, 0.21 s, 0.9 ms, 0.3 ms, 319 s, 0.31 s); the rounded rates.
+- Section (d): I decoded the transaction myself from a public mainnet node. Every field matches: block 21,895,238, selector 6a761202, to 0x9622...7242, value 0, operation 1, inner a9059cbb with 0xbdd0...9516 and amount 0; slot 0 of the Safe today is 0x...bdd077f6...9516. Also there: safeTxGas 45,746, three signatures (195 bytes), sender 0x0fa09c3a...6d2e.
+- fig_enforcement_tiers.png and its crosscheck file against the matrix.
+
+TIER TABLE: CHANGE THESE
+1. Solana allowlist and velocity cap, "2 (Squads)". C3.2's own quote: spending limits are for certain members "to not have to create a proposal". They cap that delegated path. A proposal approved at threshold is not capped and has no destination list. Write it as you wrote Cosmos: "2 for the spending-limit path; threshold proposals 3, with the time lock (C3.3)". Not in any row: whether spending_limit_use (sq_lib.rs:278) skips the time lock. Figure too.
+2. Osmosis "2 dagger" in the hash-based, velocity and (b) text. By your own no-bypass sentence and D1.4, the classic key signs unless the authenticator is selected, so the contract enforces nothing against whoever holds that key: under H2, and under H3 if the host is compromised. Make Osmosis 3 in every column, "2 dagger only if the classic key can be disabled: not confirmed". The figure already shows 3 for hash-based.
+3. Ethereum time-lock "2" with no dagger. A3.5 is the Zodiac README; no row shows a mainnet deployment, and you define "today" as live on mainnet. Check the chain or mark it. The Squads address in C3.1 is also from a README, not a chain query: say so.
+4. "EVM L2s" contains Starknet, which is not an EVM chain, and its first cell ("same as mainnet on EVM-equivalent chains") cites no row. Rename the row "Ethereum L2s" and cite or mark not confirmed.
+5. Dagger definition: add that on-chain verification cost is not estimated, so feasibility is not shown. It is in (b) but the table is what people will quote.
+
+NO-BYPASS CONDITION
+6. The H2 form is right as far as it goes. For Ethereum add what else must hold: the account is not upgradeable by an ECDSA key; no ECDSA owner or 7702 delegation (you have these); the bundler's key is ECDSA but affects only who can submit, not the funds; token contracts' own admin keys are outside the design.
+7. It needs an H3 twin. "Tier 2 rules still hold if the wallet host is compromised" is true only if the keys on that host cannot remove or route around the contract. For a Safe guard: owners can call setGuard (safe_GuardManager.sol:77), setModuleGuard (safe_ModuleManager.sol:270), enableModule and the owner and threshold functions through execTransaction, so the guard must refuse or time-lock them. None of setGuard, setModuleGuard, owner or threshold change, or fallback handler is in the EVM control-change list; the files are already in sources/src. For Squads: threshold proposals and the config authority (you have the second).
+
+SECTION (d)
+8. The decode is correct, but it is the executed transaction, and that is not what the signers approved. Safe owners sign the Safe transaction hash off-chain (safe_Safe.sol:70 SAFE_TX_TYPEHASH, getTransactionHash at line 482); a relayer then submitted execTransaction with the three signatures. A4.1's CertiK quote says the same ("when sent to the Ledger for signing, it was altered"). So "both need only the decoded bytes" holds only if the signing request carries the SafeTx fields as typed data. A hash-only request has nothing to decode and falls under your rule 4 (BLOCK). Say which request the gate would have seen, add EIP-712 typed data and the SafeTx struct to "what the decoder must parse", and add a row.
+9. Safe batches. From my own knowledge of the Safe contracts, not from a row: a batch is a delegatecall (operation 1) to a MultiSend library with the inner transactions packed in data. If so, the "delegatecall list" will hold those libraries and the decoder must unpack the inner transactions. Source it (MultiSend.sol, MultiSendCallOnly.sol in the Safe repository) before writing it.
+
+WORDING WIDER THAN THE ROW
+10. "No precompile" and "every draft is lattice-based" (A2.6): the row says none found among four drafts opened, repository not fully searched, and one of the four is a registry. Write "none found in the four drafts opened".
+11. Bitcoin "no hash-based route exists": the rows show no BIP specifies one (B1.3). Script constructions outside the BIPs were not looked up; I recall published Lamport-style constructions in existing script but did not verify one today. Write "no specified route" and add it to the not-looked-up list.
+12. Solana "nothing found on mainnet": C2.2 checked one address and says no wider search was made. Write "none at the declared address; not searched further".
+13. "Large signatures are about to cost more as calldata": A5.1 says the floor applies only when execution gas is small next to calldata. A contract that verifies a hash-based signature spends execution gas, not estimated, so whether EIP-7976 changes the cost is unknown. Its Last Call deadline (2026-11-01) has passed: read the status again before publication.
+14. Sui aliases: E2.5 says the pages do not state which networks have them. The matrix states them flatly.
+15. Cosmos authz as tier 1 "today": the row is the SDK README; whether a given chain enables authz was not checked.
+16. EIP-8141 "scheduled for a fork after Glamsterdam": it is listed in the Hegota meta-EIP, which is itself a Draft.
+17. F6.3 gives the Blockstream XMSS signature as 696 bytes; F3.1 gives 2,500 for XMSS-SHA2_10_256. Different parameter sets: keep the Blockstream timing away from the 2,500-byte entry in fig_signature_sizes.
+
+FROM MY LEAN AUDIT OF PART A (results/omni_wallet_formal_1226/audit_craig_work/)
+18. ARCHITECTURE layer 5, "LMS behind a hardware counter, leaves reserved through the ledger in batches": batch reservation is proved safe for crash and cold restart only. A snapshot that includes memory, or a clone of a running signer, reuses leaves; I proved that case. State which batch size the "0 duplicates" bars in fig_leaf_reuse_exploratory used. And by your own F5.1, SP 800-208 requires stateful keys to be generated and used inside a hardware module: a software LMS signer beside a hardware counter is outside it. Say so in ARCHITECTURE.
+19. The velocity cap must count token amounts decoded from calldata. A token transfer carries zero native value, and the Lean gate models native value only.
+
+NOT DONE
+- The 20 summarised-fetch rows were not re-fetched; your re-check list stands.
+- Facts newer than my own knowledge (Solana v1, SDK v0.55, the Sui post, ZKsync OS, EIP-8141) were checked against the saved files only, not the live pages.
+- I read one figure of the four data figures (tiers) and none of the screens.

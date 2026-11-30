@@ -1,0 +1,87 @@
+
+
+                             _   _
+                            (_) | |
+      __ _   _ __   __   __  _  | |
+     / _` | | '_ \  \ \ / / | | | |
+    | (_| | | | | |  \ V /  | | | |
+     \__,_| |_| |_|   \_/   |_| |_|
+
+    1.10.1 (7c15a1dd0c 2026-11-26T19:16:30.033872644Z)
+    https://github.com/foundry-rs/foundry
+
+Available Accounts
+==================
+
+
+Private Keys
+==================
+
+
+Wallet
+==================
+Mnemonic:          test test test test test test test test test test test junk
+Derivation path:   m/44'/60'/0'/0/
+
+
+Chain ID
+==================
+
+1
+
+Base Fee
+==================
+
+1000000000
+
+Gas Limit
+==================
+
+30000000
+
+Genesis Timestamp
+==================
+
+1740147203
+
+Genesis Number
+==================
+
+0
+
+Listening on 127.0.0.1:18745
+eth_chainId
+anvil_setCode
+anvil_setCode
+anvil_setCode
+anvil_setCode
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setStorageAt
+anvil_setBalance
+anvil_setNonce
+anvil_setBalance
+eth_getStorageAt
+eth_call
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882
+    Gas used: 70224
+
+    Block Number: 1
+    Block Hash: 0x60fd4b0bd9d101898d69eee185deb653cd896531ce79a60e2701896f243b7ee0
+    Block Time: "Fri, 21 Feb 2025 14:13:24 +0000"
+
+eth_getTransactionReceipt
+eth_getStorageAt
+eth_getBlockByNumber
+web3_clientVersion
+eth_call
+RPC request failed [3mmethod[0m[2m=[0m"eth_call" [3mid[0m[2m=[0mNumber(1) [3mparams[0m[2m=[0m[{"to":"0x1db92e2eebc8e0c075a02bea49a2935bcd2dfcf4","data":"0xa0e67e2b"},"latest"] [3merror[0m[2m=[0mExecution error: execution reverted

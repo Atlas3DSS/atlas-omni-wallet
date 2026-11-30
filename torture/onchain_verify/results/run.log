@@ -1,0 +1,271 @@
+PASS lms_h10_w8_pyhsslms_q0_valid                               accept=True   gasUsed=1,444,491 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_sig_flip_C                          accept=False  gasUsed=1,515,648 verify=1443802
+PASS lms_h10_w8_pyhsslms_q0_sig_flip_y0                         accept=False  gasUsed=1,444,503 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_sig_flip_y33                        accept=False  gasUsed=1,444,503 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_sig_flip_path_last                  accept=False  gasUsed=1,444,503 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_msg_flip                            accept=False  gasUsed=1,302,213 verify=1230367
+PASS lms_h10_w8_pyhsslms_q0_pk_flip_root                        accept=False  gasUsed=1,444,503 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_pk_flip_I                           accept=False  gasUsed=1,444,491 verify=1372657
+PASS lms_h10_w8_pyhsslms_q0_wrong_leaf_index_q_xor_1            accept=False  gasUsed=1,373,382 verify=1301524
+PASS lms_h10_w8_pyhsslms_q0_leaf_index_out_of_range             accept=False  gasUsed=   85,760 verify=5174
+PASS lms_h10_w8_pyhsslms_q0_sig_truncated_32                    accept=False  gasUsed=   84,450 verify=4981
+PASS lms_h10_w8_pyhsslms_q0_sig_lms_type_changed                accept=False  gasUsed=   85,730 verify=5152
+PASS lms_h10_w8_pyhsslms_q1_valid                               accept=True   gasUsed=1,302,225 verify=1230379
+PASS lms_h10_w8_cisco_q0_valid                                  accept=True   gasUsed=1,231,092 verify=1159222
+PASS lms_h10_w8_cisco_q0_sig_flip_C                             accept=False  gasUsed=1,231,104 verify=1159222
+PASS lms_h10_w8_cisco_q0_sig_flip_y0                            accept=False  gasUsed=1,231,116 verify=1159222
+PASS lms_h10_w8_cisco_q0_sig_flip_y33                           accept=False  gasUsed=1,231,116 verify=1159222
+PASS lms_h10_w8_cisco_q0_sig_flip_path_last                     accept=False  gasUsed=1,231,116 verify=1159222
+PASS lms_h10_w8_cisco_q0_msg_flip                               accept=False  gasUsed=1,159,971 verify=1088077
+PASS lms_h10_w8_cisco_q0_pk_flip_root                           accept=False  gasUsed=1,231,116 verify=1159222
+PASS lms_h10_w8_cisco_q0_pk_flip_I                              accept=False  gasUsed=1,231,116 verify=1159222
+PASS lms_h10_w8_cisco_q0_wrong_leaf_index_q_xor_1               accept=False  gasUsed=1,302,273 verify=1230379
+PASS lms_h10_w8_cisco_q0_leaf_index_out_of_range                accept=False  gasUsed=   85,880 verify=5174
+PASS lms_h10_w8_cisco_q0_sig_truncated_32                       accept=False  gasUsed=   84,570 verify=4981
+PASS lms_h10_w8_cisco_q0_sig_lms_type_changed                   accept=False  gasUsed=   85,820 verify=5152
+PASS lms_h10_w8_cisco_q1_valid                                  accept=True   gasUsed=1,373,382 verify=1301524
+PASS lms_h15_w8_cisco_q0_valid                                  accept=True   gasUsed=1,591,524 verify=1517058
+PASS lms_h15_w8_cisco_q0_sig_flip_C                             accept=False  gasUsed=1,520,391 verify=1445913
+PASS lms_h15_w8_cisco_q0_sig_flip_y0                            accept=False  gasUsed=1,591,536 verify=1517058
+PASS lms_h15_w8_cisco_q0_sig_flip_y33                           accept=False  gasUsed=1,591,536 verify=1517058
+PASS lms_h15_w8_cisco_q0_sig_flip_path_last                     accept=False  gasUsed=1,591,524 verify=1517058
+PASS lms_h15_w8_cisco_q0_msg_flip                               accept=False  gasUsed=1,306,956 verify=1232478
+PASS lms_h15_w8_cisco_q0_pk_flip_root                           accept=False  gasUsed=1,591,524 verify=1517058
+PASS lms_h15_w8_cisco_q0_pk_flip_I                              accept=False  gasUsed=1,378,089 verify=1303623
+PASS lms_h15_w8_cisco_q0_wrong_leaf_index_q_xor_1               accept=False  gasUsed=1,306,980 verify=1232490
+PASS lms_h15_w8_cisco_q0_leaf_index_out_of_range                accept=False  gasUsed=   92,340 verify=5205
+PASS lms_h15_w8_cisco_q0_sig_truncated_32                       accept=False  gasUsed=   91,030 verify=5013
+PASS lms_h15_w8_cisco_q0_sig_lms_type_changed                   accept=False  gasUsed=   92,310 verify=5183
+PASS lms_h15_w8_cisco_q1_valid                                  accept=True   gasUsed=1,093,545 verify=1019055
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_valid               accept=True   gasUsed=  987,642 verify=813608
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_sig_flip_R          accept=False  gasUsed=  951,110 verify=777052
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_sig_flip_fors       accept=False  gasUsed=  955,536 verify=781478
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_sig_flip_ht_first_wots accept=False  gasUsed=  964,716 verify=790658
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_sig_flip_last_byte  accept=False  gasUsed=  987,666 verify=813608
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_msg_flip            accept=False  gasUsed=  969,350 verify=795316
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_pk_flip_seed        accept=False  gasUsed=  964,757 verify=790699
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_pk_flip_root        accept=False  gasUsed=1,029,221 verify=855163
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_wrong_context       accept=False  gasUsed=  992,429 verify=818231
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_wrong_param_set     accept=False  gasUsed=  340,800 verify=6604
+PASS slhdsa_sha2_128s_py_deterministic_ctx0_sig_truncated_16    accept=False  gasUsed=  339,970 verify=6572
+PASS slhdsa_sha2_128s_py_hedged_ctx0_valid                      accept=True   gasUsed=  923,501 verify=749371
+PASS slhdsa_sha2_128s_py_deterministic_ctx16_valid              accept=True   gasUsed=  947,022 verify=772572
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_valid               accept=True   gasUsed=2,530,902 verify=2209460
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_sig_flip_R          accept=False  gasUsed=2,599,618 verify=2278164
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_sig_flip_fors       accept=False  gasUsed=2,448,294 verify=2126840
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_sig_flip_ht_first_wots accept=False  gasUsed=2,462,064 verify=2140610
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_sig_flip_last_byte  accept=False  gasUsed=2,530,914 verify=2209460
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_msg_flip            accept=False  gasUsed=2,507,891 verify=2186437
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_pk_flip_seed        accept=False  gasUsed=2,530,789 verify=2209347
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_pk_flip_root        accept=False  gasUsed=2,539,935 verify=2218481
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_wrong_context       accept=False  gasUsed=2,563,265 verify=2241659
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_wrong_param_set     accept=False  gasUsed=  709,230 verify=8762
+PASS slhdsa_sha2_128f_py_deterministic_ctx0_sig_truncated_16    accept=False  gasUsed=  708,810 verify=8786
+PASS slhdsa_sha2_128f_py_hedged_ctx0_valid                      accept=True   gasUsed=2,548,691 verify=2227609
+PASS slhdsa_sha2_128f_py_deterministic_ctx16_valid              accept=True   gasUsed=2,512,823 verify=2191109
+PASS acvp_tg1_tc1                                               accept=False  gasUsed=1,021,350 verify=10907
+PASS acvp_tg1_tc2                                               accept=True   gasUsed=2,606,765 verify=2178331
+PASS acvp_tg1_tc3                                               accept=False  gasUsed=2,540,755 verify=2152805
+PASS acvp_tg1_tc4                                               accept=False  gasUsed=2,646,488 verify=2215234
+PASS acvp_tg1_tc5                                               accept=False  gasUsed=  708,350 verify=8799
+PASS acvp_tg1_tc6                                               accept=False  gasUsed=  812,360 verify=9467
+PASS acvp_tg1_tc7                                               accept=False  gasUsed=2,490,862 verify=2133168
+PASS acvp_tg1_tc8                                               accept=False  gasUsed=2,603,168 verify=2147634
+PASS acvp_tg1_tc9                                               accept=True   gasUsed=2,608,000 verify=2200394
+PASS acvp_tg1_tc10                                              accept=False  gasUsed=2,553,512 verify=2214962
+PASS acvp_tg1_tc11                                              accept=False  gasUsed=2,690,028 verify=2239150
+PASS acvp_tg1_tc12                                              accept=False  gasUsed=  840,730 verify=9659
+PASS acvp_tg1_tc13                                              accept=False  gasUsed=2,607,312 verify=2169702
+PASS acvp_tg1_tc14                                              accept=False  gasUsed=2,597,530 verify=2147352
+PASS acvp_tg13_tc169                                            accept=False  gasUsed=2,683,771 verify=2238609
+PASS acvp_tg13_tc170                                            accept=False  gasUsed=  863,570 verify=9376
+PASS acvp_tg13_tc171                                            accept=False  gasUsed=2,478,378 verify=2145400
+PASS acvp_tg13_tc172                                            accept=False  gasUsed=2,599,330 verify=2256004
+PASS acvp_tg13_tc173                                            accept=False  gasUsed=  902,160 verify=9633
+PASS acvp_tg13_tc174                                            accept=True   gasUsed=2,668,296 verify=2233470
+PASS acvp_tg13_tc175                                            accept=False  gasUsed=2,552,697 verify=2232091
+PASS acvp_tg13_tc176                                            accept=False  gasUsed=2,551,494 verify=2188092
+PASS acvp_tg13_tc177                                            accept=False  gasUsed=  916,890 verify=9732
+PASS acvp_tg13_tc178                                            accept=False  gasUsed=2,648,973 verify=2197579
+PASS acvp_tg13_tc179                                            accept=False  gasUsed=2,563,718 verify=2236728
+PASS acvp_tg13_tc180                                            accept=True   gasUsed=2,485,281 verify=2123895
+PASS acvp_tg13_tc181                                            accept=False  gasUsed=  926,720 verify=9799
+PASS acvp_tg13_tc182                                            accept=False  gasUsed=2,521,945 verify=2156155
+PASS acvp_tg19_tc253                                            accept=False  gasUsed=  992,274 verify=809608
+PASS acvp_tg19_tc254                                            accept=False  gasUsed=1,030,479 verify=824561
+PASS acvp_tg19_tc255                                            accept=False  gasUsed=1,011,324 verify=762350
+PASS acvp_tg19_tc256                                            accept=False  gasUsed=  526,510 verify=7640
+PASS acvp_tg19_tc257                                            accept=False  gasUsed=  542,290 verify=7732
+PASS acvp_tg19_tc258                                            accept=True   gasUsed=1,094,182 verify=792616
+PASS acvp_tg19_tc259                                            accept=False  gasUsed=1,115,207 verify=815513
+PASS acvp_tg19_tc260                                            accept=False  gasUsed=  345,580 verify=6610
+PASS acvp_tg19_tc261                                            accept=False  gasUsed=  569,220 verify=7901
+PASS acvp_tg19_tc262                                            accept=False  gasUsed=1,044,086 verify=799008
+PASS acvp_tg19_tc263                                            accept=False  gasUsed=1,023,611 verify=806573
+PASS acvp_tg19_tc264                                            accept=False  gasUsed=1,107,062 verify=801972
+PASS acvp_tg19_tc265                                            accept=False  gasUsed=  994,695 verify=800969
+PASS acvp_tg19_tc266                                            accept=True   gasUsed=  955,282 verify=777200
+PASS acvp_tg31_tc421                                            accept=False  gasUsed=  997,664 verify=809258
+PASS acvp_tg31_tc422                                            accept=True   gasUsed=1,023,282 verify=788572
+PASS acvp_tg31_tc423                                            accept=False  gasUsed=  958,997 verify=785583
+PASS acvp_tg31_tc424                                            accept=True   gasUsed=1,072,317 verify=808663
+PASS acvp_tg31_tc425                                            accept=False  gasUsed=1,109,947 verify=806093
+PASS acvp_tg31_tc426                                            accept=False  gasUsed=  555,280 verify=7377
+PASS acvp_tg31_tc427                                            accept=False  gasUsed=  568,970 verify=7461
+PASS acvp_tg31_tc428                                            accept=False  gasUsed=1,000,088 verify=813874
+PASS acvp_tg31_tc429                                            accept=False  gasUsed=  514,710 verify=7133
+PASS acvp_tg31_tc430                                            accept=False  gasUsed=  425,380 verify=6615
+PASS acvp_tg31_tc431                                            accept=False  gasUsed=1,096,559 verify=840429
+PASS acvp_tg31_tc432                                            accept=False  gasUsed=  978,113 verify=786611
+PASS acvp_tg31_tc433                                            accept=False  gasUsed=  998,732 verify=809422
+PASS acvp_tg31_tc434                                            accept=False  gasUsed=  929,915 verify=727449
+PASS ecdsa_secp256k1_valid                                      accept=True   gasUsed=   51,499 verify=3357
+PASS ecdsa_secp256k1_digest_flip                                accept=False  gasUsed=   51,511 verify=3357
+PASS noop_blob_1452                                             accept=True   gasUsed=   81,360 verify=0
+PASS noop_blob_7856                                             accept=True   gasUsed=  336,820 verify=0
+PASS noop_blob_17088                                            accept=True   gasUsed=  704,470 verify=0
+{
+ "totals": {
+  "cases": 126,
+  "pass": 126,
+  "fail": 0,
+  "valid_accepted": 24,
+  "valid_expected": 24,
+  "invalid_rejected": 102,
+  "invalid_expected": 102,
+  "reverted_transactions": 0
+ },
+ "summary": {
+  "LMS_SHA256_M32_H10_W8": {
+   "valid_cases": 4,
+   "signature_bytes": 1452,
+   "verify_gas_min": 1159222,
+   "verify_gas_median": 1265951,
+   "verify_gas_max": 1372657,
+   "tx_gas_used_min": 1231092,
+   "tx_gas_used_median": 1337803,
+   "tx_gas_used_max": 1444491,
+   "intrinsic_plus_calldata_gas_median": 46910,
+   "eip7623_floor_gas_median": 85775,
+   "message_bytes_note": "32-byte messages"
+  },
+  "LMS_SHA256_M32_H15_W8": {
+   "valid_cases": 2,
+   "signature_bytes": 1612,
+   "verify_gas_min": 1019055,
+   "verify_gas_median": 1268056,
+   "verify_gas_max": 1517058,
+   "tx_gas_used_min": 1093545,
+   "tx_gas_used_median": 1342534,
+   "tx_gas_used_max": 1591524,
+   "intrinsic_plus_calldata_gas_median": 49536,
+   "eip7623_floor_gas_median": 92340,
+   "message_bytes_note": "32-byte messages"
+  },
+  "LMS_SHA256_M32_H20_W8": null,
+  "SLH-DSA-SHA2-128s_32B_msg": {
+   "valid_cases": 3,
+   "signature_bytes": 7856,
+   "verify_gas_min": 749371,
+   "verify_gas_median": 772572,
+   "verify_gas_max": 813608,
+   "tx_gas_used_min": 923501,
+   "tx_gas_used_median": 947022,
+   "tx_gas_used_max": 987642,
+   "intrinsic_plus_calldata_gas_median": 148992,
+   "eip7623_floor_gas_median": 340980,
+   "message_bytes_note": "32-byte messages"
+  },
+  "SLH-DSA-SHA2-128f_32B_msg": {
+   "valid_cases": 3,
+   "signature_bytes": 17088,
+   "verify_gas_min": 2191109,
+   "verify_gas_median": 2209460,
+   "verify_gas_max": 2227609,
+   "tx_gas_used_min": 2512823,
+   "tx_gas_used_median": 2530902,
+   "tx_gas_used_max": 2548691,
+   "intrinsic_plus_calldata_gas_median": 296304,
+   "eip7623_floor_gas_median": 709260,
+   "message_bytes_note": "32-byte messages"
+  },
+  "SLH-DSA-SHA2-128s_acvp": {
+   "valid_cases": 4,
+   "signature_bytes": 7856,
+   "verify_gas_min": 777200,
+   "verify_gas_median": 790594,
+   "verify_gas_max": 808663,
+   "tx_gas_used_min": 955282,
+   "tx_gas_used_median": 1047799,
+   "tx_gas_used_max": 1094182,
+   "intrinsic_plus_calldata_gas_median": 224192,
+   "eip7623_floor_gas_median": 528980,
+   "message_bytes_note": "mixed message sizes"
+  },
+  "SLH-DSA-SHA2-128f_acvp": {
+   "valid_cases": 4,
+   "signature_bytes": 17088,
+   "verify_gas_min": 2123895,
+   "verify_gas_median": 2189362,
+   "verify_gas_max": 2233470,
+   "tx_gas_used_min": 2485281,
+   "tx_gas_used_median": 2607382,
+   "tx_gas_used_max": 2668296,
+   "intrinsic_plus_calldata_gas_median": 392882,
+   "eip7623_floor_gas_median": 950705,
+   "message_bytes_note": "mixed message sizes"
+  },
+  "ECDSA_secp256k1_ecrecover": {
+   "valid_cases": 1,
+   "signature_bytes": 65,
+   "verify_gas_min": 3357,
+   "verify_gas_median": 3357,
+   "verify_gas_max": 3357,
+   "tx_gas_used_min": 51499,
+   "tx_gas_used_median": 51499,
+   "tx_gas_used_max": 51499,
+   "intrinsic_plus_calldata_gas_median": 23620,
+   "eip7623_floor_gas_median": 27550,
+   "message_bytes_note": "32-byte messages"
+  },
+  "noop_1452B": {
+   "valid_cases": 1,
+   "signature_bytes": null,
+   "verify_gas_min": 0,
+   "verify_gas_median": 0,
+   "verify_gas_max": 0,
+   "tx_gas_used_min": 81360,
+   "tx_gas_used_median": 81360,
+   "tx_gas_used_max": 81360,
+   "intrinsic_plus_calldata_gas_median": 45144,
+   "eip7623_floor_gas_median": 81360,
+   "message_bytes_note": "32-byte messages"
+  },
+  "noop_7856B": {
+   "valid_cases": 1,
+   "signature_bytes": null,
+   "verify_gas_min": 0,
+   "verify_gas_median": 0,
+   "verify_gas_max": 0,
+   "tx_gas_used_min": 336820,
+   "tx_gas_used_median": 336820,
+   "tx_gas_used_max": 336820,
+   "intrinsic_plus_calldata_gas_median": 147328,
+   "eip7623_floor_gas_median": 336820,
+   "message_bytes_note": "32-byte messages"
+  },
+  "noop_17088B": {
+   "valid_cases": 1,
+   "signature_bytes": null,
+   "verify_gas_min": 0,
+   "verify_gas_median": 0,
+   "verify_gas_max": 0,
+   "tx_gas_used_min": 704470,
+   "tx_gas_used_median": 704470,
+   "tx_gas_used_max": 704470,
+   "intrinsic_plus_calldata_gas_median": 294388,
+   "eip7623_floor_gas_median": 704470,
+   "message_bytes_note": "32-byte messages"
+  }
+ }
+}

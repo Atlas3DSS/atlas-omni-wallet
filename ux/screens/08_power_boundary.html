@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Atlas Omni Wallet mockup: power mode boundary</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d0f12;color:#e9ebee;
+  font-family:"DejaVu Sans","Noto Sans",sans-serif;font-size:20px;line-height:1.3}
+.mono{font-family:"DejaVu Sans Mono","Liberation Mono",monospace}
+.dim{color:#9ba4ae}.faint{color:#6f7884}
+.g{color:#35c97a}.a{color:#f2ad30}.r{color:#ff5f57}
+body{padding:22px 30px 0 30px}
+.verdict{height:112px;border-radius:10px;display:flex;align-items:center;padding:0 28px;gap:28px;border:2px solid}
+.verdict .word{font-size:58px;font-weight:800;letter-spacing:2px;min-width:230px}
+.verdict .txt{display:flex;flex-direction:column;gap:4px}
+.verdict .sentence{font-size:32px;font-weight:700;color:#fff}
+.verdict .sub{font-size:20px;color:#c3c9d0}
+.verdict.pass{background:#0f2219;border-color:#35c97a}.verdict.pass .word{color:#35c97a}
+.verdict.hold{background:#261d0b;border-color:#f2ad30}.verdict.hold .word{color:#f2ad30}
+.verdict.block{background:#2a1110;border-color:#ff5f57}.verdict.block .word{color:#ff5f57}
+.main{display:flex;gap:18px;margin-top:14px;height:708px}
+.left{width:1250px;display:flex;flex-direction:column;gap:12px}
+.right{flex:1;display:flex;flex-direction:column;gap:12px}
+section{background:#14171c;border:1px solid #272c34;border-radius:10px;padding:12px 16px}
+h2{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc;text-transform:uppercase;margin-bottom:6px}
+h2 small{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:#7b8490;margin-left:10px}
+/* label against X-ray */
+table.lx{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+table.lx td .mono{font-size:17px}
+table.lx th{font-size:17px;text-align:left;font-weight:700;letter-spacing:.6px;padding:4px 12px;color:#aab2bc;height:46px;vertical-align:bottom;line-height:1.2}
+table.lx td{padding:0 12px;height:35px;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #20242b}
+table.lx td.mk{width:38px;text-align:center;font-weight:800;font-size:22px;padding:0}
+table.lx td.nm{width:190px;color:#aab2bc}
+table.lx .lab{width:230px;background:#1b1812;border-left:2px dashed #6a5f45;border-right:2px dashed #6a5f45;
+  font-family:"Liberation Serif","DejaVu Serif",serif;font-style:italic;color:#cdbf9f;font-size:21px}
+table.lx th.lab{font-family:"DejaVu Sans",sans-serif;font-style:normal;font-size:16px;color:#b7a981;border-top:2px dashed #6a5f45;letter-spacing:.3px}
+table.lx tr:last-child td.lab{border-bottom:2px dashed #6a5f45}
+table.lx td.xr{color:#f3f4f6}
+table.lx tr.diff td.mk{color:#ff5f57}
+table.lx tr.diff td.xr{color:#fff;font-weight:700;background:#2a1413}
+table.lx tr.diff td.nm{color:#fff}
+table.lx tr.same td.mk{color:#4d5560}
+.flag{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.6px;padding:1px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.flag.red{background:#ff5f57;color:#190504}.flag.amb{background:#f2ad30;color:#1c1202}.flag.gry{background:#39404a;color:#dfe3e8}
+/* call tree */
+.tree .ln{font-size:19px;height:31px;white-space:nowrap;overflow:hidden}
+.tree .ln .mono{font-size:17px}
+.tree .ind1{padding-left:28px}.tree .ind2{padding-left:58px}
+.sim{margin-top:8px;border:1px dotted #5a6370;border-radius:8px;padding:8px 12px;font-size:18px;color:#c9cfd6}
+.sim b{color:#aab2bc;letter-spacing:.8px;font-size:16px}
+/* gates */
+.gate{display:flex;gap:14px;align-items:flex-start;padding:7px 0;border-top:1px solid #20242b;min-height:68px}
+.gate:first-of-type{border-top:0}
+.gate .st{width:88px;font-weight:800;font-size:20px;letter-spacing:.6px}
+.gate .bd{flex:1}
+.gate .nm{font-weight:700;font-size:20px}
+.gate .dt{font-size:18px;color:#b5bcc5}
+.barwrap{height:10px;background:#252a32;border-radius:5px;margin-top:6px;overflow:hidden;display:flex}
+.barwrap i{display:block;height:100%}
+/* custody */
+.custody .row{display:flex;gap:12px;padding:4px 0;font-size:19px}
+.custody .row .k{width:150px;color:#aab2bc}
+.custody .row .v{flex:1}
+.custody .big{font-size:22px;font-weight:700}
+/* receipt line */
+.receipt{margin-top:12px;height:66px;background:#101317;border:1px solid #272c34;border-radius:10px;padding:8px 16px;font-size:17px;color:#b5bcc5;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;white-space:nowrap;overflow:hidden}
+.receipt b{color:#aab2bc;font-weight:700}
+.receipt .mono{color:#e9ebee;font-size:17px}
+.digest{margin-top:12px;height:104px;background:#101317;border:2px solid #4b5461;border-radius:10px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.digest .cap{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc}
+.digest .hx{font-size:31px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
+/* input bar */
+.bar{margin-top:12px;height:64px;border:2px solid #3a424d;border-radius:32px;background:#151920;display:flex;align-items:center;padding:0 22px;gap:14px}
+.bar .caret{width:2px;height:30px;background:#e9ebee}
+.bar .ph{flex:1;font-size:21px;color:#8b949f;white-space:nowrap;overflow:hidden}
+.bar .ph b{color:#e9ebee;font-weight:700}
+.bar .ph .k{font-family:"DejaVu Sans Mono",monospace;color:#cfd5dc}
+.bar svg{width:30px;height:30px;flex:none}
+.foot{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:15px;color:#59616c}
+/* rest */
+body.rest{padding:0}
+body.rest .bar{position:absolute;left:460px;top:508px;width:1000px;margin:0}
+</style></head><body class=""><style>
+html,body{height:940px}
+.bt{font-size:34px;font-weight:800;color:#fff;margin-bottom:4px}
+.bs{font-size:21px;color:#c3c9d0;margin-bottom:16px}
+.zone{position:absolute;top:128px;height:650px;border-radius:14px;padding:16px 20px}
+.zone h3{font-size:22px;letter-spacing:1.5px;font-weight:800;margin-bottom:4px}
+.zone .zs{font-size:19px;color:#c3c9d0;margin-bottom:14px;line-height:1.3}
+.z1{left:30px;width:690px;border:3px dashed #6a5f45;background:#17150f}
+.z1 h3{color:#d8cba8}
+.z2{left:1140px;width:750px;border:3px solid #35c97a;background:#0f1914}
+.z2 h3{color:#35c97a}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{border:1px dashed #6a5f45;border-radius:8px;padding:12px 14px;font-size:21px;background:#1b1812;color:#e9ebee;line-height:1.25}
+.chip small{display:block;font-size:17px;color:#b7a981}
+.step{border:1px solid #2c5a41;border-radius:8px;padding:9px 14px;font-size:20px;background:#12211a;margin-bottom:8px;line-height:1.25}
+.step b{color:#fff}.step small{display:block;font-size:16px;color:#9fb8aa}
+.gap{position:absolute;left:720px;width:420px;top:128px;height:650px}
+.arrow{position:absolute;left:14px;right:14px;text-align:center;font-size:18px;line-height:1.3}
+.arrow .ln{height:0;border-top:4px solid;margin:8px 0;position:relative}
+.arrow .ln:after{content:"";position:absolute;top:-11px;border:9px solid transparent}
+.arrow.fwd{color:#e9ebee}.arrow.fwd .ln{border-color:#e9ebee}.arrow.fwd .ln:after{right:-4px;border-left-color:#e9ebee}
+.arrow.back{color:#9fb8aa}.arrow.back .ln{border-color:#35c97a;border-top-style:dashed}.arrow.back .ln:after{left:-4px;border-right-color:#35c97a}
+.arrow.no{color:#ff8a84}.arrow.no .ln{border-color:#ff5f57;border-top-style:dotted;margin:26px 0}
+.arrow.no .x{position:absolute;left:50%;top:-22px;margin-left:-16px;font-size:36px;font-weight:800;color:#ff5f57;background:#0d0f12;width:32px;line-height:40px}
+.bn{position:absolute;left:30px;right:30px;top:796px;font-size:21px;color:#c3c9d0;line-height:1.4}
+.bn b{color:#fff}
+</style><div class="bt">Power Mode is a window, not a door</div><div class="bs">Design boundary, v0.2. The panels can show anything; only raw bytes reach the signing path, and they are X-rayed there.</div><div class="zone z1"><h3>POWER MODE DISPLAY LAYER</h3><div class="zs">Untrusted and read-only. Runs as its own process with no keys. Treated like a website the wallet does not trust.</div><div class="chips"><div class="chip">Charts and indicators<small>informational only — not financial advice</small></div><div class="chip">Price and OHLCV feeds<small>may be wrong, late or hostile</small></div><div class="chip">NFT pictures and metadata<small>hostile content by default</small></div><div class="chip">Meme-token tracker<small>nicknames, not registry entries</small></div><div class="chip">Portfolio and fiat estimates<small>amounts from chain, prices from feed</small></div><div class="chip">Swap route preview<small>a router's quote</small></div><div class="chip">dApp session pages<small>each one a requester</small></div><div class="chip">Custom RPC for panels<small>can lie to the panels only</small></div></div></div><div class="gap"><div class="arrow fwd" style="top:110px"><b>the only way in</b><div class="ln"></div>raw transaction bytes + a label,<br>through intake, as from any website</div><div class="arrow no" style="top:270px">no write to rules, allowlist, caps,<br>registry, gate state or signer<div class="ln"><span class="x">×</span></div>no approval, no pre-approval,<br>no lowering of a verdict</div><div class="arrow back" style="top:500px"><div class="ln"></div>read-only copies: balances,<br>receipts, verdict history</div></div><div class="zone z2"><h3>SIGNING PATH</h3><div class="zs">The same five steps as Default Mode. No model and no panel sits in it.</div><div class="step"><b>1 Intake</b><small>splits a request into raw bytes and a label</small></div><div class="step"><b>2 Chain adapter</b><small>its own RPC endpoints; changing one is a time-locked rule change</small></div><div class="step"><b>3 Independent decoder</b><small>bytes in, record out; local registry only; never sees the label</small></div><div class="step"><b>4 Gate · PASS / HOLD / BLOCK</b><small>fixed rules over the record and the ledger; decision is a function of policy and bytes</small></div><div class="step"><b>5 Signer</b><small>signs only the digest shown on the signing screen</small></div><div class="step"><b>Rules, allowlist, caps, registry</b><small>changed only through the time-locked rule path</small></div></div><div class="bn"><b>What this buys.</b> A wrong price, a forged candle, a hostile NFT picture or a lying dApp page can mislead what the panels show. None of them is an input to the gate, in either direction, so none can turn a BLOCK into a PASS or sign anything. <b>What it does not buy:</b> it cannot stop a person from choosing a bad trade the rules allow.</div><div class="foot">Design mockup, sample data. Nothing shown is implemented.</div></body></html>

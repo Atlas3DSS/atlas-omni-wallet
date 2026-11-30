@@ -1,0 +1,20 @@
+# 2026-11-29T23:13:34Z host=wtatum84 cwd=/home/orwel/dev_genius/experiments/kernals/results/omni_wallet_formal_1226/lean
+$ sha256sum OmniWalletFormal.lean
+4832458dc43da23c2f94797129b6461b8783758af0606d994e63db585d5e2875  OmniWalletFormal.lean
+$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean --version
+Lean (version 4.18.0, x86_64-unknown-linux-gnu, commit 11ccbced7964, Release)
+$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean OmniWalletFormal.lean
+'OmniWalletFormal.hw_counter_zero_leaf_reuse' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.batch_zero_reuse_and_bounded_burn' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.software_hash_chain_does_not_prevent_rollback_reuse' depends on axioms: [propext]
+'OmniWalletFormal.custody_fail_closed_decode' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_blocks_delegatecall' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_blocks_impl_slot_write' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_blocks_unlisted_target' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_enforces_velocity_cap' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_enforces_timelock' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.custody_invariant_to_hijacked_ui' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.runLedger_preserves_cap' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.planck_freeze_cannot_bypass_ledger' depends on axioms: [propext, Quot.sound]
+'OmniWalletFormal.planck_freeze_always_denies' depends on axioms: [propext, Quot.sound]
+exit code: 0

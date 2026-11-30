@@ -1,0 +1,14 @@
+bybit: raw 814 bytes; endpoints agreeing: 3
+corpus: 100 kept; block 26523858 skipped {'not_direct': 2, 'tx_type': 0, 'hash_mismatch': 0, 'multi_log': 1}
+corpus: 200 kept; block 26523658 skipped {'not_direct': 4, 'tx_type': 2, 'hash_mismatch': 0, 'multi_log': 2}
+corpus: 300 kept; block 26523498 skipped {'not_direct': 6, 'tx_type': 3, 'hash_mismatch': 0, 'multi_log': 7}
+corpus: 400 kept; block 26523338 skipped {'not_direct': 15, 'tx_type': 5, 'hash_mismatch': 0, 'multi_log': 9}
+corpus: 500 kept; block 26523178 skipped {'not_direct': 19, 'tx_type': 7, 'hash_mismatch': 0, 'multi_log': 9}
+corpus: 600 kept; block 26522978 skipped {'not_direct': 22, 'tx_type': 7, 'hash_mismatch': 0, 'multi_log': 10}
+corpus: 700 kept; block 26522738 skipped {'not_direct': 24, 'tx_type': 7, 'hash_mismatch': 0, 'multi_log': 12}
+corpus: 800 kept; block 26522538 skipped {'not_direct': 27, 'tx_type': 7, 'hash_mismatch': 0, 'multi_log': 15}
+corpus: 900 kept; block 26522378 skipped {'not_direct': 31, 'tx_type': 10, 'hash_mismatch': 0, 'multi_log': 17}
+corpus: 1000 kept; block 26522218 skipped {'not_direct': 33, 'tx_type': 12, 'hash_mismatch': 0, 'multi_log': 21}
+corpus: 1100 kept; block 26522018 skipped {'not_direct': 36, 'tx_type': 12, 'hash_mismatch': 0, 'multi_log': 26}
+corpus: 1200 kept; block 26521858 skipped {'not_direct': 39, 'tx_type': 14, 'hash_mismatch': 0, 'multi_log': 35}
+corpus done: {'kept': 1200, 'skipped': {'not_direct': 39, 'tx_type': 14, 'hash_mismatch': 0, 'multi_log': 35}, 'head_block': 26524097, 'lowest_block': 26521858, 'topic0': '0x442e715f626346e8c54381002da614f62bee8d27386535b2521ec8540898556e', 'endpoints': ['https://ethereum-rpc.publicnode.com', 'https://eth.drpc.org', 'https://1rpc.io/eth'], 'fetched_unix': 1795993966, 'selection': 'every ExecutionSuccess log in the block range whose transaction calls execTransaction directly on the emitting Safe and has exactly one such log; no other filtering'}

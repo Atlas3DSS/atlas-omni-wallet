@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Atlas Omni Wallet mockup: power mode request, blocked</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d0f12;color:#e9ebee;
+  font-family:"DejaVu Sans","Noto Sans",sans-serif;font-size:20px;line-height:1.3}
+.mono{font-family:"DejaVu Sans Mono","Liberation Mono",monospace}
+.dim{color:#9ba4ae}.faint{color:#6f7884}
+.g{color:#35c97a}.a{color:#f2ad30}.r{color:#ff5f57}
+body{padding:22px 30px 0 30px}
+.verdict{height:112px;border-radius:10px;display:flex;align-items:center;padding:0 28px;gap:28px;border:2px solid}
+.verdict .word{font-size:58px;font-weight:800;letter-spacing:2px;min-width:230px}
+.verdict .txt{display:flex;flex-direction:column;gap:4px}
+.verdict .sentence{font-size:32px;font-weight:700;color:#fff}
+.verdict .sub{font-size:20px;color:#c3c9d0}
+.verdict.pass{background:#0f2219;border-color:#35c97a}.verdict.pass .word{color:#35c97a}
+.verdict.hold{background:#261d0b;border-color:#f2ad30}.verdict.hold .word{color:#f2ad30}
+.verdict.block{background:#2a1110;border-color:#ff5f57}.verdict.block .word{color:#ff5f57}
+.main{display:flex;gap:18px;margin-top:14px;height:708px}
+.left{width:1250px;display:flex;flex-direction:column;gap:12px}
+.right{flex:1;display:flex;flex-direction:column;gap:12px}
+section{background:#14171c;border:1px solid #272c34;border-radius:10px;padding:12px 16px}
+h2{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc;text-transform:uppercase;margin-bottom:6px}
+h2 small{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:#7b8490;margin-left:10px}
+/* label against X-ray */
+table.lx{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+table.lx td .mono{font-size:17px}
+table.lx th{font-size:17px;text-align:left;font-weight:700;letter-spacing:.6px;padding:4px 12px;color:#aab2bc;height:46px;vertical-align:bottom;line-height:1.2}
+table.lx td{padding:0 12px;height:35px;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #20242b}
+table.lx td.mk{width:38px;text-align:center;font-weight:800;font-size:22px;padding:0}
+table.lx td.nm{width:190px;color:#aab2bc}
+table.lx .lab{width:230px;background:#1b1812;border-left:2px dashed #6a5f45;border-right:2px dashed #6a5f45;
+  font-family:"Liberation Serif","DejaVu Serif",serif;font-style:italic;color:#cdbf9f;font-size:21px}
+table.lx th.lab{font-family:"DejaVu Sans",sans-serif;font-style:normal;font-size:16px;color:#b7a981;border-top:2px dashed #6a5f45;letter-spacing:.3px}
+table.lx tr:last-child td.lab{border-bottom:2px dashed #6a5f45}
+table.lx td.xr{color:#f3f4f6}
+table.lx tr.diff td.mk{color:#ff5f57}
+table.lx tr.diff td.xr{color:#fff;font-weight:700;background:#2a1413}
+table.lx tr.diff td.nm{color:#fff}
+table.lx tr.same td.mk{color:#4d5560}
+.flag{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.6px;padding:1px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.flag.red{background:#ff5f57;color:#190504}.flag.amb{background:#f2ad30;color:#1c1202}.flag.gry{background:#39404a;color:#dfe3e8}
+/* call tree */
+.tree .ln{font-size:19px;height:31px;white-space:nowrap;overflow:hidden}
+.tree .ln .mono{font-size:17px}
+.tree .ind1{padding-left:28px}.tree .ind2{padding-left:58px}
+.sim{margin-top:8px;border:1px dotted #5a6370;border-radius:8px;padding:8px 12px;font-size:18px;color:#c9cfd6}
+.sim b{color:#aab2bc;letter-spacing:.8px;font-size:16px}
+/* gates */
+.gate{display:flex;gap:14px;align-items:flex-start;padding:7px 0;border-top:1px solid #20242b;min-height:68px}
+.gate:first-of-type{border-top:0}
+.gate .st{width:88px;font-weight:800;font-size:20px;letter-spacing:.6px}
+.gate .bd{flex:1}
+.gate .nm{font-weight:700;font-size:20px}
+.gate .dt{font-size:18px;color:#b5bcc5}
+.barwrap{height:10px;background:#252a32;border-radius:5px;margin-top:6px;overflow:hidden;display:flex}
+.barwrap i{display:block;height:100%}
+/* custody */
+.custody .row{display:flex;gap:12px;padding:4px 0;font-size:19px}
+.custody .row .k{width:150px;color:#aab2bc}
+.custody .row .v{flex:1}
+.custody .big{font-size:22px;font-weight:700}
+/* receipt line */
+.receipt{margin-top:12px;height:66px;background:#101317;border:1px solid #272c34;border-radius:10px;padding:8px 16px;font-size:17px;color:#b5bcc5;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;white-space:nowrap;overflow:hidden}
+.receipt b{color:#aab2bc;font-weight:700}
+.receipt .mono{color:#e9ebee;font-size:17px}
+.digest{margin-top:12px;height:104px;background:#101317;border:2px solid #4b5461;border-radius:10px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.digest .cap{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc}
+.digest .hx{font-size:31px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
+/* input bar */
+.bar{margin-top:12px;height:64px;border:2px solid #3a424d;border-radius:32px;background:#151920;display:flex;align-items:center;padding:0 22px;gap:14px}
+.bar .caret{width:2px;height:30px;background:#e9ebee}
+.bar .ph{flex:1;font-size:21px;color:#8b949f;white-space:nowrap;overflow:hidden}
+.bar .ph b{color:#e9ebee;font-weight:700}
+.bar .ph .k{font-family:"DejaVu Sans Mono",monospace;color:#cfd5dc}
+.bar svg{width:30px;height:30px;flex:none}
+.foot{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:15px;color:#59616c}
+/* rest */
+body.rest{padding:0}
+body.rest .bar{position:absolute;left:460px;top:508px;width:1000px;margin:0}
+</style></head><body class=""><div class="verdict block"><div class="word">BLOCK</div><div class="txt"><div class="sentence">Lets an unlisted address spend all your USDC. No funds move now.</div><div class="sub">The request says “Claim reward”. The bytes do not. 6 of 9 rows differ · 2 gates block</div></div></div><div class="main"><div class="left"><section><h2>Label against X-ray<small class="r" style="color:#ff5f57;font-weight:700">6 rows differ, shown first</small></h2><table class="lx"><colgroup><col style="width:38px"><col style="width:190px"><col style="width:230px"><col></colgroup><tr><th></th><th></th><th class="lab">THE REQUEST SAYS<br><span style="font-weight:400">unverified text</span></th><th>WHAT THE BYTES DO · decoded by this wallet</th></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Action</td><td class="lab">Claim reward</td><td class="xr">Token approval for your USDC<span class="flag red">CONTROL CHANGE</span></td></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Target</td><td class="lab">Rewards portal</td><td class="xr"><span class="mono">0x 05dc 0000 0000 0000 0000 0000 0000 0000 0000 0005</span> <span class="dim">= USDC</span></td></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Value</td><td class="lab">(none stated)</td><td class="xr">0 ETH · approval amount <b>unlimited</b> (2²⁵⁶ − 1)<span class="flag red">UNLIMITED APPROVAL</span></td></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Function</td><td class="lab">claim</td><td class="xr">approve(address,uint256)</td></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Control changes</td><td class="lab">(none stated)</td><td class="xr">spender can move all your USDC, now and later</td></tr><tr class="diff"><td class="mk">≠</td><td class="nm">Fee</td><td class="lab">free</td><td class="xr">up to 0.0009 ETH</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Call type</td><td class="lab">(none stated)</td><td class="xr">CALL</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Chain</td><td class="lab">Ethereum</td><td class="xr">Ethereum mainnet (chain id 1)</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Nonce</td><td class="lab">(none stated)</td><td class="xr">account nonce 41</td></tr></table></section><section class="tree" style="flex:1"><h2>Decoded call tree<small>names from the local registry and your own list</small></h2><div class="ln">1 &nbsp;<b>Phone-1</b> <span class="mono">0x 0f0e 0000 0000 0000 0000 0000 0000 0000 0000 0011</span> <span class="dim">· your account</span></div><div class="ln ind1">└ <b>CALL</b> → <span class="mono">0x 05dc 0000 0000 0000 0000 0000 0000 0000 0000 0005</span> <span class="dim">USDC · local registry</span></div><div class="ln ind2">selector <span class="mono">095e a7b3</span> approve(address,uint256)</div><div class="ln ind2">spender <span class="mono">0x bad2 0000 0000 0000 0000 0000 0000 0000 0000 0bad</span><span class="flag red">UNLISTED TARGET</span></div><div class="ln ind2">amount <b>2²⁵⁶ − 1</b><span class="flag red">UNLIMITED APPROVAL</span> &nbsp;·&nbsp; value <b>0 ETH</b> &nbsp;·&nbsp; no nested calls</div><div class="sim"><b>WHERE THIS CAME FROM · NOT USED BY ANY GATE</b><br>Session rewards-portal.example, opened from a quarantined NFT gallery item. The panels closed when it arrived.</div></section></div><div class="right"><section><h2>Gates<small>fixed rules, checked by the host</small></h2><div class="gate"><div class="st r">BLOCK</div><div class="bd"><div class="nm">Allowlist</div><div class="dt">The spender is not on your list.</div></div></div><div class="gate"><div class="st r">BLOCK</div><div class="bd"><div class="nm">Velocity</div><div class="dt">An unlimited approval is over the cap of 5,000 USDC per 24 h.</div><div class="barwrap"><i style="width:22%;background:#6f7884"></i><i style="width:78%;background:#ff5f57"></i></div></div></div><div class="gate"><div class="st faint">n/a</div><div class="bd"><div class="nm">Time-lock</div><div class="dt">Not reached: the transaction is already blocked.</div></div></div><div class="gate"><div class="st a">HOLD</div><div class="bd"><div class="nm">Control changes</div><div class="dt">Token approval. On its own this would wait 24 h on a phone account.</div></div></div></section><section class="custody" style="flex:1"><h2>Custody</h2><div class="row"><div class="k">Signer</div><div class="v"><span class="big">Phone</span> <span class="r">· not asked to sign</span></div></div><div class="row"><div class="k">Scheme</div><div class="v">SLH-DSA + ECDSA hybrid; both must verify</div></div><div class="row"><div class="k">State</div><div class="v"><span class="g"><b>Stateless.</b></span> Safe to restore from backup.</div></div><div class="row"><div class="k">How the chain<br>checks it</div><div class="v">Co-signed off-chain: the chain checks the ECDSA half; the gate checks the SLH-DSA half before release.</div></div></section></div></div><div class="receipt"><div><b>Receipt</b> <span class="mono">rej-sample-000041</span> &nbsp;·&nbsp; <b>ledger chain</b> <span class="mono">9091 9293 9495 …</span> &nbsp;·&nbsp; <b>decoder</b> v0.1 <span class="mono">b8b9 babb bcbd …</span> &nbsp;·&nbsp; <b>raw bytes</b> <span class="mono">e0e1 e2e3 e4e5 …</span></div><div><b>Digest of these bytes (not signed)</b> <span class="mono">0809 0a0b 0c0d 0e0f 1011 1213 1415 1617 1819 1a1b 1c1d 1e1f 2021 2223 2425 2627</span></div></div><div class="bar"><div class="caret"></div><div class="ph">Signing is not available for a blocked transaction. &nbsp; <span class="k">why</span> · <span class="k">raw</span> · <span class="k">reject</span> (Esc) returns to Power Mode</div><svg viewBox="0 0 24 24" fill="none" stroke="#aab2bc" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></div><div class="foot">Design mockup, sample data. Nothing shown is implemented.</div></body></html>

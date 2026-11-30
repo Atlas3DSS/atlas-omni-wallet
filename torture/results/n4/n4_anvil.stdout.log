@@ -1,0 +1,75 @@
+{
+ "pass": false,
+ "phase1": {
+  "gate": [
+   "BLOCK",
+   "BLOCK",
+   "BLOCK"
+  ],
+  "anvil": {
+   "tx_hash": "0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882",
+   "block_number": 1,
+   "block_hash": "0x60fd4b0bd9d101898d69eee185deb653cd896531ce79a60e2701896f243b7ee0",
+   "status": 1,
+   "gas_used": 70224,
+   "logs": 1
+  },
+  "slot0_after_is_new_implementation": true
+ },
+ "ordinary": {
+  "n": 1000,
+  "gate_pass": 1000,
+  "chain_success": 1000,
+  "hash_gate_eq_lib": 1000,
+  "hash_gate_eq_contract": 1000,
+  "by_kind": {
+   "batch": 207,
+   "erc20": 455,
+   "native": 338
+  },
+  "by_envelope": {
+   "2": 709,
+   "0": 194,
+   "1": 97
+  },
+  "by_signature_mix": {
+   "ecdsa3": 814,
+   "approved1": 75,
+   "eth_sign1": 111
+  },
+  "gas_used_total": 83404160,
+  "recipients_checked": 12,
+  "recipients_where_chain_balance_differs_from_gate_decoding": [],
+  "total_native_wei_decoded": 497512867721901366327,
+  "total_weth_decoded": 620033867531191427402,
+  "safe_nonce_on_chain": 1000,
+  "false_blocks": 0
+ },
+ "fuzz": {
+  "mutants": 2999,
+  "gate_pass": 15,
+  "gate_block": 2984,
+  "chain_would_execute": 300,
+  "block_reasons": {
+   "RECIPIENT_NOT_ALLOWLISTED": 103,
+   "DECODE_FAILED": 1446,
+   "OWNER_SIGNATURES_BELOW_THRESHOLD": 781,
+   "GAS_REFUND_REQUESTED": 345,
+   "DELEGATECALL_UNLISTED_TARGET": 10,
+   "TOKEN_CALL_WITH_NATIVE_VALUE": 71,
+   "UNLISTED_TARGET": 52,
+   "WINDOW_CAP_EXCEEDED": 100,
+   "TOKEN_CALL_NOT_TRANSFER": 18,
+   "DELEGATECALL_WITH_VALUE": 21,
+   "TOKEN_TRANSFER_MALFORMED": 37
+  }
+ },
+ "attacks": {
+  "n": 27,
+  "gate_blocked": 27,
+  "expected_reason_present": 27,
+  "control_executed_on_chain": 21,
+  "control_changed_state": 20
+ },
+ "cap_sequence_as_expected": true
+}

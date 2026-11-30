@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Atlas Omni Wallet mockup: vault</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0d0f12;color:#e9ebee;
+  font-family:"DejaVu Sans","Noto Sans",sans-serif;font-size:20px;line-height:1.3}
+.mono{font-family:"DejaVu Sans Mono","Liberation Mono",monospace}
+.dim{color:#9ba4ae}.faint{color:#6f7884}
+.g{color:#35c97a}.a{color:#f2ad30}.r{color:#ff5f57}
+body{padding:22px 30px 0 30px}
+.verdict{height:112px;border-radius:10px;display:flex;align-items:center;padding:0 28px;gap:28px;border:2px solid}
+.verdict .word{font-size:58px;font-weight:800;letter-spacing:2px;min-width:230px}
+.verdict .txt{display:flex;flex-direction:column;gap:4px}
+.verdict .sentence{font-size:32px;font-weight:700;color:#fff}
+.verdict .sub{font-size:20px;color:#c3c9d0}
+.verdict.pass{background:#0f2219;border-color:#35c97a}.verdict.pass .word{color:#35c97a}
+.verdict.hold{background:#261d0b;border-color:#f2ad30}.verdict.hold .word{color:#f2ad30}
+.verdict.block{background:#2a1110;border-color:#ff5f57}.verdict.block .word{color:#ff5f57}
+.main{display:flex;gap:18px;margin-top:14px;height:708px}
+.left{width:1250px;display:flex;flex-direction:column;gap:12px}
+.right{flex:1;display:flex;flex-direction:column;gap:12px}
+section{background:#14171c;border:1px solid #272c34;border-radius:10px;padding:12px 16px}
+h2{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc;text-transform:uppercase;margin-bottom:6px}
+h2 small{font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:#7b8490;margin-left:10px}
+/* label against X-ray */
+table.lx{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+table.lx td .mono{font-size:17px}
+table.lx th{font-size:17px;text-align:left;font-weight:700;letter-spacing:.6px;padding:4px 12px;color:#aab2bc;height:46px;vertical-align:bottom;line-height:1.2}
+table.lx td{padding:0 12px;height:35px;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid #20242b}
+table.lx td.mk{width:38px;text-align:center;font-weight:800;font-size:22px;padding:0}
+table.lx td.nm{width:190px;color:#aab2bc}
+table.lx .lab{width:230px;background:#1b1812;border-left:2px dashed #6a5f45;border-right:2px dashed #6a5f45;
+  font-family:"Liberation Serif","DejaVu Serif",serif;font-style:italic;color:#cdbf9f;font-size:21px}
+table.lx th.lab{font-family:"DejaVu Sans",sans-serif;font-style:normal;font-size:16px;color:#b7a981;border-top:2px dashed #6a5f45;letter-spacing:.3px}
+table.lx tr:last-child td.lab{border-bottom:2px dashed #6a5f45}
+table.lx td.xr{color:#f3f4f6}
+table.lx tr.diff td.mk{color:#ff5f57}
+table.lx tr.diff td.xr{color:#fff;font-weight:700;background:#2a1413}
+table.lx tr.diff td.nm{color:#fff}
+table.lx tr.same td.mk{color:#4d5560}
+.flag{display:inline-block;font-size:15px;font-weight:800;letter-spacing:.6px;padding:1px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+.flag.red{background:#ff5f57;color:#190504}.flag.amb{background:#f2ad30;color:#1c1202}.flag.gry{background:#39404a;color:#dfe3e8}
+/* call tree */
+.tree .ln{font-size:19px;height:31px;white-space:nowrap;overflow:hidden}
+.tree .ln .mono{font-size:17px}
+.tree .ind1{padding-left:28px}.tree .ind2{padding-left:58px}
+.sim{margin-top:8px;border:1px dotted #5a6370;border-radius:8px;padding:8px 12px;font-size:18px;color:#c9cfd6}
+.sim b{color:#aab2bc;letter-spacing:.8px;font-size:16px}
+/* gates */
+.gate{display:flex;gap:14px;align-items:flex-start;padding:7px 0;border-top:1px solid #20242b;min-height:68px}
+.gate:first-of-type{border-top:0}
+.gate .st{width:88px;font-weight:800;font-size:20px;letter-spacing:.6px}
+.gate .bd{flex:1}
+.gate .nm{font-weight:700;font-size:20px}
+.gate .dt{font-size:18px;color:#b5bcc5}
+.barwrap{height:10px;background:#252a32;border-radius:5px;margin-top:6px;overflow:hidden;display:flex}
+.barwrap i{display:block;height:100%}
+/* custody */
+.custody .row{display:flex;gap:12px;padding:4px 0;font-size:19px}
+.custody .row .k{width:150px;color:#aab2bc}
+.custody .row .v{flex:1}
+.custody .big{font-size:22px;font-weight:700}
+/* receipt line */
+.receipt{margin-top:12px;height:66px;background:#101317;border:1px solid #272c34;border-radius:10px;padding:8px 16px;font-size:17px;color:#b5bcc5;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;white-space:nowrap;overflow:hidden}
+.receipt b{color:#aab2bc;font-weight:700}
+.receipt .mono{color:#e9ebee;font-size:17px}
+.digest{margin-top:12px;height:104px;background:#101317;border:2px solid #4b5461;border-radius:10px;padding:8px 18px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.digest .cap{font-size:17px;font-weight:700;letter-spacing:1.2px;color:#aab2bc}
+.digest .hx{font-size:31px;font-weight:700;color:#fff;letter-spacing:.5px;white-space:nowrap}
+/* input bar */
+.bar{margin-top:12px;height:64px;border:2px solid #3a424d;border-radius:32px;background:#151920;display:flex;align-items:center;padding:0 22px;gap:14px}
+.bar .caret{width:2px;height:30px;background:#e9ebee}
+.bar .ph{flex:1;font-size:21px;color:#8b949f;white-space:nowrap;overflow:hidden}
+.bar .ph b{color:#e9ebee;font-weight:700}
+.bar .ph .k{font-family:"DejaVu Sans Mono",monospace;color:#cfd5dc}
+.bar svg{width:30px;height:30px;flex:none}
+.foot{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:15px;color:#59616c}
+/* rest */
+body.rest{padding:0}
+body.rest .bar{position:absolute;left:460px;top:508px;width:1000px;margin:0}
+</style></head><body class=""><style>.main{height:670px}.tree .ln{height:29px}.gate{min-height:56px;padding:5px 0}</style><div class="verdict pass"><div class="word">PASS</div><div class="txt"><div class="sentence">Sends 250 ETH from the vault to Treasury-Cold-2 (on your list since 2026-10-02).</div><div class="sub">4 of 4 gates pass · label and X-ray agree on 9 of 9 rows · hardware counter equals ledger counter</div></div></div><div class="main"><div class="left"><section><h2>Label against X-ray</h2><table class="lx"><colgroup><col style="width:38px"><col style="width:190px"><col style="width:230px"><col></colgroup><tr><th></th><th></th><th class="lab">THE REQUEST SAYS<br><span style="font-weight:400">unverified text</span></th><th>WHAT THE BYTES DO · decoded by this wallet</th></tr><tr class="same"><td class="mk">=</td><td class="nm">Action</td><td class="lab">Send ETH</td><td class="xr">Transfer</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Target</td><td class="lab">Treasury-Cold-2</td><td class="xr"><span class="mono">0x c01d 0000 0000 0000 0000 0000 0000 0000 0000 0002</span> <span class="dim">= Treasury-Cold-2</span></td></tr><tr class="same"><td class="mk">=</td><td class="nm">Value</td><td class="lab">250 ETH</td><td class="xr">250.0 ETH</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Function</td><td class="lab">(none stated)</td><td class="xr">plain value transfer, empty call data</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Call type</td><td class="lab">(none stated)</td><td class="xr">CALL (operation 0)</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Control changes</td><td class="lab">(none stated)</td><td class="xr">none</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Chain</td><td class="lab">Ethereum</td><td class="xr">Ethereum mainnet (chain id 1)</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Nonce</td><td class="lab">12</td><td class="xr">Safe nonce 12</td></tr><tr class="same"><td class="mk">=</td><td class="nm">Fee</td><td class="lab">about 0.002 ETH</td><td class="xr">up to 0.0021 ETH</td></tr></table></section><section class="tree" style="flex:1"><h2>Decoded call tree<small>names from the local registry and your own list</small></h2><div class="ln">1 &nbsp;<b>Vault-Safe-1</b> <span class="mono">0x 5afe 0000 0000 0000 0000 0000 0000 0000 0000 0009</span> <span class="dim">· your account · execTransaction</span></div><div class="ln ind1">└ <b>CALL</b> → <span class="mono">0x c01d 0000 0000 0000 0000 0000 0000 0000 0000 0002</span> <span class="dim">Treasury-Cold-2 · on your list since 2026-10-02</span></div><div class="ln ind2">value <b>250.0 ETH</b> &nbsp;·&nbsp; call data empty &nbsp;·&nbsp; no nested calls</div><div class="ln ind2 dim">No flags. Two separately written decoders gave the same record.</div></section></div><div class="right"><section><h2>Gates<small>fixed rules, checked by the host</small></h2><div class="gate"><div class="st g">PASS</div><div class="bd"><div class="nm">Allowlist</div><div class="dt">Treasury-Cold-2 is on your list since 2026-10-02.</div></div></div><div class="gate"><div class="st g">PASS</div><div class="bd"><div class="nm">Velocity</div><div class="dt">0 of 1,000 ETH used in this 24 h window; this adds 250.</div><div class="barwrap"><i style="width:0%;background:#6f7884"></i><i style="width:25%;background:#35c97a"></i></div></div></div><div class="gate"><div class="st g">PASS</div><div class="bd"><div class="nm">Time-lock</div><div class="dt">48 h vault delay ended 2026-11-29 08:00 UTC.</div></div></div><div class="gate"><div class="st g">PASS</div><div class="bd"><div class="nm">Control changes</div><div class="dt">None.</div></div></div></section><section class="custody" style="flex:1"><h2>Custody</h2><div class="row"><div class="k">Signer</div><div class="v"><span class="big">Vault</span> · hardware module</div></div><div class="row"><div class="k">Scheme</div><div class="v">LMS, SHA-256, height 10</div></div><div class="row"><div class="k">Leaf</div><div class="v">Next leaf <b>412 of 1,024</b> · 613 left<div class="barwrap" style="height:12px;margin-top:5px"><i style="width:40.1%;background:#6f7884"></i><i style="width:.6%;background:#fff"></i></div></div></div><div class="row"><div class="k">Counter</div><div class="v"><span class="g"><b>EQUAL.</b></span> Hardware 1 · ledger 1</div></div><div class="row"><div class="k">Signing</div><div class="v">Inside the module; the key cannot be exported</div></div><div class="row"><div class="k">How the chain<br>checks it</div><div class="v">Smart account (design target): a verifier on the Safe checks the LMS signature.</div></div></section></div></div><div class="digest"><div class="cap">DIGEST TO SIGN · THE SAME 64 CHARACTERS MUST APPEAR ON THE SIGNING DEVICE &nbsp;<span style="font-weight:400;letter-spacing:0;color:#7b8490">receipt vl-sample-000012 · decoder v0.1 9899 9a9b 9c9d … · raw bytes c0c1 c2c3 c4c5 …</span></div><div class="hx mono">e8e9 eaeb eced eeef f0f1 f2f3 f4f5 f6f7 f8f9 fafb fcfd feff 0001 0203 0405 0607</div></div><div class="bar"><div class="caret"></div><div class="ph">To sign, type the amount <b>250</b> and press Enter, then confirm the digest on the device. &nbsp; <span class="k">reject</span> (Esc) · <span class="k">why</span> · <span class="k">raw</span></div><svg viewBox="0 0 24 24" fill="none" stroke="#aab2bc" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/></svg></div><div class="foot">Design mockup, sample data. Nothing shown is implemented.</div></body></html>

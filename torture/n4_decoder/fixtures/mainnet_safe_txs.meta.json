@@ -1,0 +1,19 @@
+{
+ "kept": 1200,
+ "skipped": {
+  "not_direct": 39,
+  "tx_type": 14,
+  "hash_mismatch": 0,
+  "multi_log": 35
+ },
+ "head_block": 26524097,
+ "lowest_block": 26521858,
+ "topic0": "0x442e715f626346e8c54381002da614f62bee8d27386535b2521ec8540898556e",
+ "endpoints": [
+  "https://ethereum-rpc.publicnode.com",
+  "https://eth.drpc.org",
+  "https://1rpc.io/eth"
+ ],
+ "fetched_unix": 1795993966,
+ "selection": "every ExecutionSuccess log in the block range whose transaction calls execTransaction directly on the emitting Safe and has exactly one such log; no other filtering"
+}

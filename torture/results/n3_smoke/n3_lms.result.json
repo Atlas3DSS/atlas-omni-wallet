@@ -1,0 +1,51 @@
+{
+ "signer": "cisco/hash-sigs 77688282cbfc0070f5355efeae8d2ea2f57b9168",
+ "independent_verifier": "pyhsslms 2.0.0",
+ "gate_sha256": "d187273ce0544babd5cf41d34253fcd83d90cf32538b79b1d13774066d975691",
+ "work_dir_filesystem": "ext2/ext3",
+ "kill": [
+  {
+   "key": {
+    "heights": [
+     10
+    ],
+    "public_key": "000000010000000600000004aac5f224c4d3acfef72bb6e8fd123e6fa2bcff7a744262ed0c8d652f2b941db988bd05c348dbf9909c415c22dbb1ab48",
+    "public_key_bytes": 60,
+    "aux_bytes": 10916,
+    "private_key_bytes": 64,
+    "hss_signature_bytes": 1456,
+    "lms_signature_bytes_single_level": 1452,
+    "capacity": 1024,
+    "keygen_s": 0.059
+   },
+   "batch": 1024,
+   "kills": 1,
+   "ledger_counter": 1023,
+   "ledger_chain_verifies": true,
+   "leaves_reserved_never_released": 734,
+   "largest_burn_between_two_released_leaves": 0,
+   "signatures_released": 289,
+   "distinct_leaves": 289,
+   "leaves_signed_with_two_or_more_messages": 0,
+   "same_leaf_same_message_duplicates": 0,
+   "first_reused_leaves": [],
+   "verify_hash_sigs_ok": 289,
+   "verify_pyhsslms_checked": 289,
+   "verify_pyhsslms_ok": 289,
+   "pyhsslms_verify_ms_each": 3.47,
+   "tampered_signatures_rejected_by_both": 200,
+   "tampered_tried": 200,
+   "largest_gap_in_leaf_sequence": 0,
+   "highest_leaf": 288,
+   "latency": {
+    "sign_ms_p50": 1.815,
+    "sign_ms_p99": 2.536,
+    "sign_ms_max": 108.41,
+    "n": 289,
+    "key_load_s_median": 0.011,
+    "key_loads": 1
+   }
+  }
+ ],
+ "note_outside_counter": "a locked, fsynced file outside the ledger directory; it stands in for a hardware counter"
+}

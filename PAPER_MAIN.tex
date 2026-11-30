@@ -1,0 +1,1075 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.9in]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Failure Modes and Enforcement Boundaries for Stateful Hash-Based Custody and Raw-Byte Transaction Authorization}]{hyperref}
+\usepackage{bookmark}
+\setlist{itemsep=0.15em,topsep=0.3em,parsep=0.2em,leftmargin=1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\titleformat{\section}{\Large\bfseries\raggedright}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\raggedright}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\LTpre}{0.5em}
+\setlength{\LTpost}{0.5em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+\hbadness=10000
+\vbadness=10000
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\raggedright Failure Modes and Enforcement Boundaries for Stateful Hash-Based Custody and Raw-Byte Transaction Authorization\par}\vspace{0.6em}
+\begin{quote}\small
+Work item \#1226, 2026-11-30 (UTC). A preliminary failure-analysis paper with an explicit evidence inventory (section 4.5).
+
+\textbf{Artifacts.} The test programs, the result files and the 47-theorem model were frozen in \texttt{BUNDLE.\allowbreak{}sha256} (1,004 files). The 4-theorem concurrent-signer addendum, \texttt{lean/\allowbreak{}ConcurrentCoun\allowbreak{}terAddendum.\allowbreak{}lean} (sha256 \texttt{72080a53\ldots{}}), was written afterwards. It lies outside \texttt{BUNDLE.\allowbreak{}sha256} and is hashed separately.
+
+\textbf{Who did what.} One human author directs the work and decides publication. AI agents working under that author's direction wrote the model, the test programs and this text, and ran the tests. A separate AI agent that wrote none of them carried out the internal review recorded in \texttt{audit\_\allowbreak{}craig\_\allowbreak{}work\_\allowbreak{}torture/\allowbreak{}AUDIT\_\allowbreak{}TORTURE\_\allowbreak{}BUNDLE.\allowbreak{}md}; this paper calls it the auditor. It recomputed results from per-row records where the bundle keeps them, read the gate's source, and recompiled both Lean files. That is an internal review. It is not an independent reproduction of the experiments. Separate does not mean uninvolved: the same agent wrote the exploratory memo (\#1225) that set tests N1 to N5 and their predictions, its audit of model v1 produced the three findings folded into v2, and it reviewed and corrected the capability matrix.
+
+Design material and the call for outside work are in the companion document, \texttt{COMPANION\_\allowbreak{}DESIGN\_\allowbreak{}AND\_\allowbreak{}CTA.\allowbreak{}md}.
+\end{quote}
+\pdfbookmark[1]{Abstract}{bm1}
+\section*{Abstract}
+Two things lose custody of digital assets without any break in cryptography. A stateful hash-based signer can use a one-time key twice after a crash, a restore from stale state, a clone, or a copy of its memory. And a signer can approve a transaction whose bytes do something other than what the screen said.
+
+We study both on running code and in a machine-checked model. The model is 51 Lean 4 theorems, positive and negative. The code is six validation suites run in software. All six completed with their specified outcomes, and those outcomes include failures set up on purpose as negative controls.
+
+One signer under crash and restart, with a separate counter file stepped by compare-and-swap, reused 0 one-time keys in 159,718 real LMS signatures across 361 forced kills. Arrangements that reused keys include a weaker database sync setting (78,259 reused), a software TPM copied with the machine (50), one TPM counter shared by two live copies (29 and 87), and block reservation under a fork of the running signer (30). A gate that decides from raw transaction bytes refused the bytes of the 2025 Bybit transaction, 27 of 27 attack transactions and 5,999 of 5,999 corrupted ones, and passed 2,000 of 2,000 test-generated ordinary transfers; on 1,199 real mainnet Safe transactions it passes 223 under a permissive policy.
+
+This is a preliminary failure analysis with an explicit evidence inventory: each result is marked as recomputed from per-row records, resting on summary fields only, or independently rerun. We state where each property is enforced and where it is not. No hardware module, physical TPM or real power cut was used. The gate was tested on executed bytes, not before signing. Nothing here is a wallet, and nothing has had an external audit.
+
+\pdfbookmark[1]{1. Problem and Contribution}{bm2}
+\section*{1. Problem and Contribution}
+\pdfbookmark[2]{1.1 Two failures that need no cryptographic break}{bm3}
+\subsection*{1.1 Two failures that need no cryptographic break}
+\textbf{Custody state.} LMS and XMSS signatures are built from one-time keys, called leaves. Signing two different messages with one leaf lets an attacker forge. The private key therefore carries state: the next unused leaf. Any event that rewinds or duplicates that state causes reuse:
+
+\begin{itemize}
+\item 
+a crash between handing out a leaf and recording it;
+
+\item 
+a restore from a backup or snapshot taken earlier (stale state);
+
+\item 
+two copies of the signer running at once (concurrent clones);
+
+\item 
+a copy of the signer's memory taken mid-operation.
+
+\end{itemize}
+SP 800-208 answers this by requiring stateful keys to be generated and used only inside hardware modules that do not export them (source row F5.1). Software in front of such a module, and software standing in for one, still has to get the state handling right. This paper measures what happens when it does not.
+
+\textbf{Authorization.} A multisig owner approves a hash. What the owner sees is whatever the interface chooses to draw. In the Bybit theft of 21 February 2025 the executed transaction was a delegatecall that replaced the Safe's implementation contract, and published forensic reports say the web interface showed a normal-looking transfer (section 2.5). The bytes were never the problem to decode; nothing on the approval path decoded them independently of the interface.
+
+\pdfbookmark[2]{1.2 Motivation}{bm4}
+\subsection*{1.2 Motivation}
+Hash-based signatures rest only on the hash function. They are the fallback if confidence in other assumptions falls. Two hypotheticals frame that, and neither is claimed to have happened:
+
+\begin{itemize}
+\item 
+\textbf{H1.} Lattice schemes (ML-KEM, ML-DSA, Falcon) weaken, for example through AI-assisted cryptanalysis, while ECDSA and RSA hold.
+
+\item 
+\textbf{H2.} Classical elliptic-curve and RSA schemes fall and lattices fall. Hash-based and information-theoretic primitives remain.
+
+\end{itemize}
+The experiments do not depend on either. Stateful hash-based signatures are standardised today, and interface hijack needs no cryptanalysis. H1 and H2 only say why the state-handling question may matter to more people later.
+
+\pdfbookmark[2]{1.3 Contributions}{bm5}
+\subsection*{1.3 Contributions}
+\begin{enumerate}
+\item 
+\textbf{A machine-checked model with negative theorems.} 47 theorems on leaf allocation and a custody policy model over decoded fields, and 4 on concurrent signers. The running gate decodes bytes; the formal model does not. Four are counterexamples: reachable states with a leaf released twice (section 3).
+
+\item 
+\textbf{A correspondence table.} For each theorem: the protocol it models, the protocol the tested signer runs, the failure schedules exercised, and the deployment restriction its preconditions need (section 3.4). It answers in one place what stops two live copies from signing with the same key and leaf (section 3.5).
+
+\item 
+\textbf{Protected configurations and counterexamples measured side by side.} Six suites, each with specified outcomes written in its program, including negative controls that must fail (sections 4 and 5). One criterion changed after a first attempt: N3's burn check, described in section 4.5.
+
+\item 
+\textbf{A compare-and-swap boundary.} A counter that can only increment stops rollback and sequential clones and does not stop two live signers. Shown on a software TPM NV counter and proved in the model (6a, 6b).
+
+\item 
+\textbf{A raw-byte authorization gate with its enforcement boundary.} Tested on the Bybit bytes, 27 attacks, 5,999 mutants and 1,199 mainnet transactions. We state what it decides and why that is not yet prevention.
+
+\item 
+\textbf{On-chain verification cost} of LMS and SLH-DSA in Solidity on a local chain, against NIST sample vectors.
+
+\item 
+\textbf{An availability finding.} Killing a signer mid-command exhausted the TPM's sessions and stopped signing.
+
+\end{enumerate}
+No systematic literature review was done, and no novelty is claimed for any single item.
+
+\pdfbookmark[2]{1.4 What this paper is not}{bm6}
+\subsection*{1.4 What this paper is not}
+Not a wallet: no chain adapter, signing-request decoder, guard contract or production signer exists. Not externally audited and not independently reproduced: the review was internal, by a separate agent, and only the Lean compilation was rerun by it (section 4.5). Not a comparison with any existing wallet; none was tested.
+
+\pdfbookmark[1]{2. Threat Model and Trust Boundaries}{bm7}
+\section*{2. Threat Model and Trust Boundaries}
+\pdfbookmark[2]{2.1 Two adversaries, kept apart}{bm8}
+\subsection*{2.1 Two adversaries, kept apart}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1165\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4275\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4560\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{} & \textbf{R: controls the request and what is displayed} & \textbf{S: controls the signing host} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Has & The website, the application or agent that builds the request, the text and pictures shown to the signer & The machine where the gate, the ledger and any software key run \\
+Does not have & Keys, the gate, the ledger, the signing host & Keys held inside a separate hardware module; the chain's own rules \\
+Example & Bybit: the web front end was modified (section 2.5) & Malware or an insider on the custody host; a hostile hypervisor \\
+Can cause & A request whose label and bytes disagree & Crash, rollback, snapshot, clone or fork of the signer; a moved clock; a restarted gate; use of any key the host holds \\
+\end{longtable}}
+The two are different problems with different controls.
+
+\begin{itemize}
+\item 
+\textbf{Against R} the control is to decide from the bytes on a path the requester cannot write to. Section 5.7 tests that decision.
+
+\item 
+\textbf{Against S} software on the host enforces nothing. What holds is whatever is enforced elsewhere: by the chain's consensus rules, by a contract the host's keys cannot remove, or inside a hardware module.
+
+\end{itemize}
+Faults are a third source of the same events. A crash, a power cut or a restore from backup needs no adversary. The schedules in sections 5.4 to 5.6 are those events. An adversary with S can also cause them on purpose.
+
+\pdfbookmark[2]{2.2 Where a rule can be enforced}{bm9}
+\subsection*{2.2 Where a rule can be enforced}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1201\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1988\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1961\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2397\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2454\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tier} & \textbf{Who enforces} & \textbf{Holds against R} & \textbf{Holds against S} & \textbf{Holds if the chain's native signature scheme breaks} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1. Native & The chain's consensus rules & yes, for the rules the chain encodes & yes & depends on the rule; a native signature check does not \\
+2. Smart account & A contract or program on the chain & yes, for the rules the contract encodes & only if keys on the host cannot remove or route around it & only if no native-scheme key can act beside it \\
+3. Off-chain & A gate in front of a native-scheme key & yes, if the gate sits before signing & no & no \\
+\end{longtable}}
+Everything tested in this paper is tier 3 or below: a gate and a signer in software on one host. Appendix B summarises which tiers six chain families offer today.
+
+\pdfbookmark[2]{2.3 Enforcement boundary of the gate as tested}{bm10}
+\subsection*{2.3 Enforcement boundary of the gate as tested}
+The gate is \texttt{torture/\allowbreak{}n4\_\allowbreak{}decoder/\allowbreak{}safe\_\allowbreak{}tx\_\allowbreak{}gate.\allowbreak{}py}. Its verdict is deterministic: computed from the raw bytes and a fixed policy, with anything it cannot fully decode refused. It does not fail closed in these respects:
+
+\begin{enumerate}
+\item 
+\textbf{Default policy skips the owner-signature check.} \texttt{Policy.\allowbreak{}safe\_\allowbreak{}nonce} defaults to \texttt{None}, and then neither the SafeTx hash nor the owner signatures are checked. A PASS under that default says nothing about owner approval. The Bybit and live-Safe phases set the nonce. The mainnet corpus ran with \texttt{None}, so its pass counts are policy-only.
+
+\item 
+\textbf{Cap window and nonce live in memory.} A restart gives a fresh 24-hour cap. No test restarts the gate.
+
+\item 
+\textbf{The clock is an argument.} \texttt{evaluate(\allowbreak{}raw\_\allowbreak{}tx,\allowbreak{}\ now)} takes the time from its caller. A clock moved forward clears the cap and the recipient time-lock. No test moves the clock.
+
+\item 
+\textbf{Decision, not prevention.} The gate reads the outer transaction, which exists only after the owners have signed. Anyone holding three signatures can broadcast it from another machine. The same policy has to run on the \texttt{SafeTx} fields in each owner's signer, or on chain as a guard, before a refusal prevents anything.
+
+\end{enumerate}
+The gate's own state has none of the protection that sections 5.4 to 5.6 test for the signer's state. Items 2 and 3 are exactly the events adversary S can cause.
+
+\pdfbookmark[2]{2.4 Addressed and not addressed}{bm11}
+\subsection*{2.4 Addressed and not addressed}
+\textbf{Addressed: signing and custody.} Leaf allocation for a stateful signer, and the decision to authorize a transaction from its bytes.
+
+\textbf{Not addressed.}
+
+\begin{itemize}
+\item 
+\textbf{Key exchange and encryption.} This work provides no hash-only replacement for key exchange or public-key encryption under H2. Nothing here replaces ML-KEM. Transport and encrypted key backup are out of scope.
+
+\item 
+\textbf{Public keys already exposed on a chain.} If a key's own scheme breaks, nothing in front of the key protects funds behind a public key the chain has already seen.
+
+\item 
+\textbf{Chains with no hash-based verifier.} A hash-based signature protects funds only where the chain or a contract on it verifies that signature. None of the six chain families in Appendix B does so natively, and no deployed hash-based verifier contract was confirmed.
+
+\item 
+\textbf{Outside scope:} token contracts' admin keys, consensus and validator signatures, bridges.
+
+\end{itemize}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.3451\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4217\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2332\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Primitive} & \textbf{H1} & \textbf{H2} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+ECDSA, Ed25519, Schnorr & hold & out \\
+Lattice schemes & out & out \\
+Hash-based signatures (SLH-DSA, LMS) & hold & hold \\
+Hybrid ECDSA + hash-based, both must verify & holds & holds on the hash half \\
+Key exchange and public-key encryption & classical key establishment under the stated assumptions & not provided by this work \\
+\end{longtable}}
+\textquotedbl{}Hash-based\textquotedbl{} is one assumption, not zero: that row falls with the hash function. No information-theoretic primitive is used or tested here.
+
+\pdfbookmark[2]{2.5 Reference incident for adversary R}{bm12}
+\subsection*{2.5 Reference incident for adversary R}
+Mainnet transaction \texttt{0x46deef0f52e3\allowbreak{}a983b67abf4714\allowbreak{}448a41dd7ffd6d\allowbreak{}32d32da69d6208\allowbreak{}1c68ad7882}, block 21,895,238.
+
+\textbf{From the chain} (decoded by us, row A4.2): \texttt{execTransactio\allowbreak{}n} on Safe \texttt{0x1db92e2e\ldots{}fcf4}, \texttt{operation} 1 (delegatecall) to \texttt{0x96221423\ldots{}7242}, value 0, inner data \texttt{transfer(\allowbreak{}0xbDd077f6\ldots{}9516,\allowbreak{}\ 0)}. Storage slot 0 of the Safe, its implementation address, became \texttt{0x\ldots{}bdd077f6\ldots{}9516}. The owners signed an EIP-712 hash of a \texttt{SafeTx} struct with those fields.
+
+\textbf{From published reports} (rows A4.1 and A4.5; each quote below was re-checked verbatim against the live page on 2026-11-30 UTC):
+
+\begin{itemize}
+\item 
+CertiK, 23 February 2025: \textquotedbl{}The data on the Safe UI appeared correct, but when sent to the Ledger for signing, it was altered.\textquotedbl{}
+
+\item 
+NCC Group, 10 March 2025: \textquotedbl{}we can assume that in the web interface of Safe, they saw the intended transaction to sign\textquotedbl{}. This is NCC's inference, stated as one.
+
+\item 
+Sygnia, 16 March 2025: \textquotedbl{}JavaScript resources hosted on the AWS S3 bucket serving Safe\{Wallet\}'s web interface, were modified\textquotedbl{}, and they \textquotedbl{}were last modified on February 19, 2025, two days prior to the malicious transaction.\textquotedbl{}
+
+\item 
+NCC Group: \textquotedbl{}the malicious JavaScript file was tampered through a compromised machine of a Safe\{Wallet\} developer\textquotedbl{}.
+
+\end{itemize}
+An earlier same-day hypothesis that the signers' own devices were compromised (row A4.6) was superseded by these reports. The pages themselves are not archived in the bundle; \texttt{ux/\allowbreak{}sources/\allowbreak{}CHAIN\_\allowbreak{}FACTS.\allowbreak{}md} holds the quotes and URLs.
+
+\pdfbookmark[1]{3. Formal Model}{bm13}
+\section*{3. Formal Model}
+Two files, Lean 4.18.0, core only, no Mathlib, no \texttt{sorry}, no added axioms.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2842\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0901\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0898\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0811\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4550\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{File} & \textbf{sha256} & \textbf{Theorems} & \textbf{Compile} & \textbf{Axiom reports} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+\texttt{lean/\allowbreak{}OmniWalletForm\allowbreak{}al\_\allowbreak{}v2.\allowbreak{}lean} & \texttt{7bc0ba05\ldots{}} & 47 & exit 0 & 47: 44 on \texttt{propext} and \texttt{Quot.\allowbreak{}sound}, 2 on \texttt{propext}, 1 on none \\
+\texttt{lean/\allowbreak{}ConcurrentCoun\allowbreak{}terAddendum.\allowbreak{}lean} & \texttt{72080a53\ldots{}} & 4 & exit 0 & 4: 3 on \texttt{propext} and \texttt{Quot.\allowbreak{}sound}, 1 on \texttt{propext} \\
+\end{longtable}}
+Both were recompiled independently by the auditor from copies with those hashes: 47 of 47 and 4 of 4 axiom reports, no \texttt{sorryAx}, no \texttt{Classical.\allowbreak{}choice}. Appendix A lists every theorem.
+
+Every theorem is a statement about transition systems and functions defined in those files. None is a statement about an implementation, a hardware module, a hash function or a signature scheme. A positive theorem is an invariant: no reachable state has a leaf released twice. A negative theorem exhibits a reachable state that does.
+
+\pdfbookmark[2]{3.1 What is proved: model v2}{bm14}
+\subsection*{3.1 What is proved: model v2}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0571\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.7788\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1641\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Part} & \textbf{Proved} & \textbf{Kind} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1a & Counter step and leaf release in one indivisible step: no leaf released twice, whatever happens to software state & positive \\
+1b & Counter stepped first, leaf held in signer memory: safe under crash; a restore of signer memory releases a leaf twice & positive and \textbf{negative} \\
+2a & Batch reservation, crash and cold restart only: no reuse, at most B leaves lost per crash & positive \\
+2b & Add a restore of the live lease (memory-inclusive snapshot, clone of a running signer): a leaf is released twice, for every B & \textbf{negative} \\
+2c & If every such restore also steps the counter: no reuse. This is an assumption about the platform; a memory-inclusive clone does not provide it by itself & conditional \\
+3 & Software-only hash chain: the chain check passes in every reachable state, and a leaf is released twice after rollback & \textbf{negative} \\
+4 & Custody gate over decoded fields and a policy: rejects undecoded input, delegatecall, implementation-slot writes, self-calls, unrecognised calldata, unlisted tokens and recipients, cap and time-lock violations; decision independent of the claim; caps preserved across any sequence and any batch & positive \\
+5 & A freeze flag can only turn an approval into a rejection & positive \\
+\end{longtable}}
+v2 folds in three findings from the audit of v1 (\texttt{audit\_\allowbreak{}craig\_\allowbreak{}work/\allowbreak{}AuditAddendum.\allowbreak{}lean}): batch reservation reuses leaves once a live lease can be restored (A); the v1 rollback statement held for empty chains and said nothing about rollback (B); the v1 gate approved every zero-value call to a listed contract, so a token transfer escaped the cap and the time-lock (C).
+
+\pdfbookmark[2]{3.2 What is proved: several live signers on one counter}{bm15}
+\subsection*{3.2 What is proved: several live signers on one counter}
+v2 has one signer. The N2 race had no theorem behind it. \texttt{lean/\allowbreak{}ConcurrentCoun\allowbreak{}terAddendum.\allowbreak{}lean} (sha256 \texttt{72080a53\ldots{}}) adds the two statements, standalone, without touching v2. Lean 4.18.0, exit code 0, no \texttt{sorry}, no added axioms, 4 theorems, log in \texttt{lean/\allowbreak{}lean\_\allowbreak{}verify\_\allowbreak{}concurrent\_\allowbreak{}addendum.\allowbreak{}log}. It was written after the bundle was hashed, and is not listed in \texttt{BUNDLE.\allowbreak{}sha256}. The auditor read it and recompiled it: exit 0, 4 of 4 reports. 6a depends on the released leaf being the counter value at the swap and on the pending leaf never being copied.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0571\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.7299\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0855\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1276\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Part} & \textbf{Proved} & \textbf{Kind} & \textbf{Axioms} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+6a & Compare-and-swap counter, any number of live signers, each with its own ledger. A signer may step the counter only by a swap that succeeds when its ledger equals the counter, and the leaf it then holds is that value. Ledgers may be replaced by any values at any time and signers may crash. No leaf is released twice (\texttt{cas\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{cas\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{cas\_\allowbreak{}counter\_\allowbreak{}zero\_\allowbreak{}leaf\_\allowbreak{}reuse}) & positive & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+6b & Check, then increment as a separate step, two live copies of one signer: a state with a leaf released twice is reachable. Every step satisfies its own guard and the counter only moved up (\texttt{check\_\allowbreak{}then\_\allowbreak{}increment\_\allowbreak{}reuses\_\allowbreak{}leaf}) & \textbf{negative} & \texttt{propext} \\
+\end{longtable}}
+6a does not cover a copy of signer memory taken between the swap and the release. That is theorem 1b (negative), and it applies to 6a unchanged.
+
+\pdfbookmark[2]{3.3 Not modelled}{bm16}
+\subsection*{3.3 Not modelled}
+A non-exportable boot or session nonce in a hardware module; the sliding window of the cap (the model has one window); owner-signature threshold checks; gas refund fields; byte-level decoding (RLP, ABI, EIP-712); persistence of the gate's own state; a clock; lost writes. Decoded fields are inputs to the model. Testing checks selected executions; no refinement proof connects the formal model and the implementation.
+
+\pdfbookmark[2]{3.4 Correspondence: model, running signer, failure schedules, deployment restrictions}{bm17}
+\subsection*{3.4 Correspondence: model, running signer, failure schedules, deployment restrictions}
+Each row reads left to right: what the theorem models, what code was run that resembles it, which failures that code was put through, and what a deployment has to guarantee for the theorem's preconditions to hold.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1157\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2006\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2166\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2321\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2350\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Theorem} & \textbf{(a) Allocation protocol in the model} & \textbf{(b) Protocol the signer actually runs} & \textbf{(c) Failure schedules exercised} & \textbf{(d) Deployment restriction} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1a, positive & One counter. Step and release are one indivisible step. The leaf is the counter value. All software state may be replaced at any time & None. No tested signer does this: every tested signer steps a counter, then releases from process memory. This is the design's vault signer, an LMS key inside a hardware module & None & Key and counter in one module that does not export the key. The module steps and signs as one operation. One module per key. Not built, not tested \\
+1b, positive & Counter stepped first; the leaf is held in signer memory until signed. Crash and cold restart. Memory may be saved, never restored & N3 at batch 1: compare-and-swap on a file counter, ledger advance, sign, release. N2: read TPM counter, increment, reserve, release & N3: 29 SIGKILLs, 995 signatures, 0 reused, at most 1 burned per kill. N2: signer killed 60 times, 921 released, 0 reused; TPM process killed 60 times, counter never read below a confirmed value & One live signer. No restore or copy of signer memory: no live VM snapshot, no fork \\
+1b, negative & Restore of signer memory between the counter step and the release: the leaf is released twice & N3 fork inside the update callback, batch 1, after the counter stepped and before the release & One signature produced twice: same leaf, same message. 0 leaves under two messages & Message fixed before the counter steps, so a duplicate is the same signature. The model counts any second release as a failure; the test counts only two different messages. The model is stricter \\
+2a, positive & One counter step leases B leaves, held in memory. A crash discards the lease & N3 at batch 1,024, through the library's auto-reserve; one compare-and-swap per batch & 332 SIGKILLs on four keys, 158,723 signatures, 0 reused, largest burn 1,024 & Crash and cold restart only. One live signer. No copy of a running signer can exist \\
+2b, negative & Restore of the live lease: reuse for every B & Same signer, forked while running & Fork at batch 1,024: 30 leaves reused & \textbf{UNSUPPORTED MODE.} Batch above 1 wherever a running signer can be copied \\
+2c, conditional & A restore that also steps the counter: no reuse & None & None & Not relied on. No tested platform provides it \\
+3, negative & Software-only hash chain. The check passes in every state; rollback releases a leaf twice & The ledger alone: N3 rollback arm without the outside counter. N2 with TPM state inside the snapshot is the same case, since the counter rolls back too & N3: 50 leaves signed twice, chain verifies. N2: 50 reused, chain verifies. N1 \texttt{NORMAL}: chain verifies on all 116 disks that reused leaves & \textbf{UNSUPPORTED MODE.} Ledger without a counter outside the snapshot \\
+6a, positive & Any number of live signers. Compare-and-swap succeeds only when the signer's ledger equals the counter. Ledgers replaceable, crashes allowed & N3 at batch 1 with the file counter, \texttt{flock} plus \texttt{fsync} & Fork between signatures: 0 reused, 30 refused. Ledger rollback with the counter: 0 reused in 200 & Counter gives an atomic compare-and-swap, sits outside every snapshot and is never reset. Batch 1. In the test the counter is a file on the same host; no hardware counter was tested \\
+6b, negative & Check, then increment, two live copies & N2 signer on a TPM NV counter: \texttt{tpm2\_\allowbreak{}nvread}, compare, \texttt{tpm2\_\allowbreak{}nvincrement} & Two live clones, 20 s each: 29 of 196 and 87 of 203 reused & \textbf{UNSUPPORTED MODE.} A counter without compare-and-swap shared by more than one live signer \\
+No theorem & The model has no lost write: a counter or ledger step that happened stays & Gate ledger in a Linux guest, SQLite WAL, \texttt{FULL} against \texttt{NORMAL} & N1: emulator SIGKILL, 1,392 per setting. Loses the guest's memory and page cache only & \texttt{synchronous=\allowbreak{}FULL}, and storage that keeps a synced write through a power cut. The second half was not tested. \texttt{NORMAL} is an \textbf{UNSUPPORTED MODE} \\
+4, positive & Gate as a function of decoded fields and policy. One cap window. \texttt{decodedOk} is an input & \texttt{safe\_\allowbreak{}tx\_\allowbreak{}gate.\allowbreak{}py}: decodes RLP and ABI, recomputes the SafeTx hash, checks owner signatures when \texttt{safe\_\allowbreak{}nonce} is set, sliding window & N4: Bybit bytes, 2,000 ordinary, 27 attacks, 5,999 mutants, cap sequence, 1,199 mainnet transactions. No restart, no clock change & \texttt{safe\_\allowbreak{}nonce} required. Window and nonce persisted, with the protections of the rows above. A trusted clock. The gate placed before signing or on chain. None of these four is enforced or tested \\
+5, positive & A freeze flag & No code & None & None \\
+\end{longtable}}
+\pdfbookmark[2]{3.5 What prevents two live copies from signing with the same key and leaf, and where is it enforced?}{bm18}
+\subsection*{3.5 What prevents two live copies from signing with the same key and leaf, and where is it enforced?}
+\textbf{In the design: the hardware module.} The LMS private key exists in one module that does not export it, and that module steps its counter and signs in one operation (theorem 1a). Two live copies of the host software then talk to one module, and the module, not the software, picks the leaf. This is not built and not tested.
+
+\textbf{In the software that was tested: only the counter's compare-and-swap, and only at batch 1.} The private key is a file, so nothing stops it being copied. A second live copy is stopped when its swap fails because the first copy already moved the counter; it then refuses to sign (N3: 0 reused, 30 refused; theorem 6a). The condition is enforced at the counter. In the test that is a \texttt{flock} and \texttt{fsync} on one file on the same host.
+
+\textbf{Not prevented, in every other arrangement tested:}
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2716\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4254\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2188\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.0842\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Arrangement} & \textbf{Why a second live copy gets through} & \textbf{Measured} & \textbf{Theorem} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Batch above 1 & The lease is in memory and the copy carries it; the counter is not consulted again & 30 reused & 2b \\
+Counter with check, then increment & Both copies check before either increments & 29 and 87 reused & 6b \\
+Counter copied with the signer & Each copy has its own counter & 50 reused & 3 \\
+Memory copied between swap and release & Both copies hold the same pending leaf & same leaf, same message, once & 1b \\
+\end{longtable}}
+A deployment therefore needs one of two things. Either signing happens inside the module that owns the counter. Or the signer runs at batch 1 against an atomic compare-and-swap counter that is outside every snapshot, with the message fixed before the swap. Anything else is an unsupported mode.
+
+\pdfbookmark[1]{4. Experimental Methods}{bm19}
+\section*{4. Experimental Methods}
+\pdfbookmark[2]{4.1 Definitions}{bm20}
+\subsection*{4.1 Definitions}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1719\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.8281\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Term} & \textbf{Definition used in this paper} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Leaf & One one-time key of an LMS key, identified by its index \\
+Reservation & A durable record that a leaf index has been handed out, made before the leaf is used \\
+Release & The signer's output leaving the process: in N3 a signature; in N1 and N2, where no signature is made, the leaf index itself \\
+\textbf{Leaf reuse} & N3: one leaf index under two different messages, found by parsing the leaf index out of every released signature. N1 and N2: one leaf index released more than once (in N1, printed in two boots). This is the safety failure \\
+\textbf{Duplicate release} & N3 only: the same leaf under the same message twice. It is the same signature produced twice and is counted separately from reuse. The model is stricter: it counts any second release of a leaf as a failure \\
+\textbf{Burn} & A leaf reserved and never released. Burn per crash is the next process's starting counter minus where the killed process had got to; each arm's last crash is therefore not measured \\
+Refusal & The signer declines to sign because its ledger and the outside counter disagree, or a counter step fails \\
+\textbf{Policy violation} & A transaction for which the gate returns BLOCK with at least one reason code. The codes include decode failure, delegatecall to an unlisted target, a non-call item inside a batch, a call to the Safe itself (control change), an unlisted target or recipient, a token call with native value, a window cap exceeded, a time-lock not elapsed, a gas refund requested, owner signatures below threshold or not canonical \\
+False block & A test-generated ordinary transaction, built to satisfy the policy, that the gate blocks \\
+Protected configuration & An arm whose specified outcome is 0 reuse \\
+Negative control & An arm built to violate one precondition, whose specified outcome is reuse. It shows the test can see the failure \\
+Unsupported mode & Any configuration that violates a precondition of section 3.4. Its results never count toward a no-reuse claim \\
+\end{longtable}}
+\pdfbookmark[2]{4.2 Suites and specified outcomes}{bm21}
+\subsection*{4.2 Suites and specified outcomes}
+Each suite computes a \texttt{pass} field from conditions written in its program. \textquotedbl{}Completed with its specified outcome\textquotedbl{} means that field is true in the suite's final result file. It does not mean every arm was safe.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0843\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2818\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1885\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4454\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Suite} & \textbf{Arm} & \textbf{Class} & \textbf{Specified outcome} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+N1 & Emulator kill, SQLite \texttt{synchronous=\allowbreak{}FULL} & protected & 0 reuse \\
+N1 & Emulator kill, \texttt{synchronous=\allowbreak{}NORMAL} & negative control & at least 1 reuse \\
+N2 & Rollback, TPM state inside the snapshot & negative control & reuse, and the TPM counter goes backwards \\
+N2 & Rollback, TPM state outside & protected & 0 reuse, 50 of 50 refused \\
+N2 & Sequential clones, each with a TPM copy & negative control & reuse \\
+N2 & Sequential clones, one outside TPM & protected & 0 reuse \\
+N2 & Signer killed 60 times, outside TPM & protected & 0 reuse \\
+N2 & TPM process killed 60 times & protected & counter never reads below a confirmed increment \\
+N2 & Two live clones on one outside TPM & unsupported mode & none; reported, not part of \texttt{pass} \\
+N3 LMS & SIGKILL, four keys at batch 1,024 and one at batch 1 & protected & 0 reuse; burn per crash at most one batch; every signature verifies \\
+N3 LMS & Callback persists late & negative control for the test & reuse \\
+N3 LMS & Ledger rollback without, and with, the outside counter & negative control; protected & reuse; 0 reuse \\
+N3 LMS & Fork of the running signer at batch 1,024; at batch 1; inside the callback at batch 1 & negative control; protected; protected & reuse; 0 reuse; 0 reuse \\
+N3 SLH-DSA & Cross-verification, tamper, hybrid, kill mid-signature & protected & every valid signature verifies in both implementations; every tampered input is rejected by both; signature sizes equal the standard's; no partial output verifies \\
+N4 & Bybit bytes; 27 attacks; mutants & gate decision & BLOCK \\
+N4 & 2,000 ordinary transactions & gate decision & every one passes the gate and executes; SafeTx hashes equal the library's and the contract's; recipient balances equal what the gate decoded \\
+N4 & Mainnet corpus & description & every outer transaction hash recomputes; the SafeTx hash matches the chain on at least 98\% of decoded transactions (the run had 1,199 of 1,199); no pass or block count is specified \\
+On-chain & 126 verification cases & measurement & each case matches its expected result \\
+\end{longtable}}
+\pdfbookmark[2]{4.3 Failure injection}{bm22}
+\subsection*{4.3 Failure injection}
+\begin{itemize}
+\item 
+\textbf{N1.} A Linux 5.15 guest under QEMU 6.2.0 software emulation, ext4 on a raw disk image with \texttt{cache=\allowbreak{}writeback}. The host sends SIGKILL to QEMU 0.2 to 7 s after the first release and boots the same disk again; 12 kills per stream, 116 streams per setting.
+
+\item 
+\textbf{N2.} swtpm 0.6.3 with tpm2-tools 5.2. Snapshot and restore of the signer's files with the TPM state directory inside or outside the snapshot; copies of those files run one after another; SIGKILL of the signer and of the TPM process; two copies run at once for 20 s.
+
+\item 
+\textbf{N3.} SIGKILL of the signer 0.3 to 1.2 s after launch; the ledger files copied back to an earlier state; \texttt{fork(\allowbreak{})} of the running signer between two signatures and inside the key-update callback.
+
+\item 
+\textbf{N4.} No fault injection. Inputs are the Bybit bytes, test-built transactions signed by Safe owners, mutated copies of those, and a mainnet corpus.
+
+\end{itemize}
+\pdfbookmark[2]{4.4 Environment}{bm23}
+\subsection*{4.4 Environment}
+One rented machine, 2026-11-30 UTC: Vast instance 63249027, AMD EPYC 7B12, 64 cores allotted, Ubuntu 22.04 container, no KVM, 55 minutes, \$0.19 (\texttt{torture/\allowbreak{}vast/\allowbreak{}vast\_\allowbreak{}receipt.\allowbreak{}json}). Tool versions: QEMU 6.2.0, swtpm 0.6.3, OpenSSL 3.5.9, Anvil 1.10.1, pyhsslms 2.0.0 and \texttt{slh-\allowbreak{}dsa} 0.2.5 are recorded in \texttt{torture/\allowbreak{}results\_\allowbreak{}vast/\allowbreak{}ENV.\allowbreak{}json}; the Cisco hash-sigs commit \texttt{77688282} in \texttt{torture/\allowbreak{}vendor/\allowbreak{}hash-\allowbreak{}sigs.\allowbreak{}commit} and the N3 result file; Solidity 0.8.30 in \texttt{onchain\_\allowbreak{}verify.\allowbreak{}json}; tpm2-tools 5.2 in the N2 result file. Lean 4.18.0 ran on a separate machine.
+
+\pdfbookmark[2]{4.5 Evidence inventory}{bm24}
+\subsection*{4.5 Evidence inventory}
+Three grades of evidence are kept apart throughout. \textquotedbl{}Independent reproduction\textquotedbl{} is used only for the first.
+
+\begin{itemize}
+\item 
+\textbf{Independently rerun by the auditor:} compilation of both Lean files, from copies with the stated hashes (exit 0; 47 and 4 axiom reports). Nothing else. No test program was rerun, no gate verdict was re-evaluated and no signature was re-verified by anyone but the agents that produced them.
+
+\item 
+\textbf{Recomputed from per-row records by the auditor, and equal:} N1, the N2 leaf logs, the N4 ordinary transactions, the 27 attacks, the 15 earlier mutants, the mainnet corpus, the Bybit bytes, on-chain gas, and the Lean counts.
+
+\item 
+\textbf{Summary fields only, not recomputable from the bundle:} all of N3 LMS, N3 SLH-DSA, the N4 fuzz (0 of 5,999; 604), and in N2 the refusal counts, the counter values and the TPM-kill arm. Two headline totals are in this grade: 0 reuse in 159,718 LMS signatures, and 0 of 5,999 mutants passing.
+
+\item 
+\textbf{Exit codes carry no information.} The N1 to N4 programs print \texttt{pass} and exit 0 either way.
+
+\item 
+\textbf{Two suites passed on a second attempt with a program edited on the machine.} \texttt{n2\_\allowbreak{}vtpm.\allowbreak{}py} gained a session flush; \texttt{n3\_\allowbreak{}lms.\allowbreak{}py} gained per-crash burn accounting and a changed pass criterion. The first versions of both programs and the relaunch commands are not in the bundle. The first N3 attempt's result file has \texttt{pass:\allowbreak{}\ false} and shows 0 reused leaves in all five kill arms, so the change did not turn a reuse into a pass.
+
+\end{itemize}
+\pdfbookmark[1]{5. Results}{bm25}
+\section*{5. Results}
+\pdfbookmark[2]{5.1 Summary}{bm26}
+\subsection*{5.1 Summary}
+\textbf{6 of 6 validation suites completed with their specified outcomes, confirming both protected configurations and documented unsafe negative controls.} For N1, N2 and N3 the specified outcome includes reuse in the negative-control arms (section 4.2). Protected arms and counterexamples are listed side by side.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2370\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2238\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2162\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3230\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Test arm} & \textbf{Class} & \textbf{Specified outcome} & \textbf{Result} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+N1 emulator kill, SQLite \texttt{synchronous=\allowbreak{}FULL} & protected & 0 reuse & 0 reused of 153,696 leaves, 1,392 kills, 116 guests \\
+N1 emulator kill, \texttt{synchronous=\allowbreak{}NORMAL} & negative control & at least 1 reuse & \textbf{78,259 reused} of 844,435, in 116 of 116 guests \\
+N2 rollback, TPM state inside the snapshot & negative control & reuse & \textbf{50 reused} of 50 signed after rollback \\
+N2 rollback, TPM state outside & protected & 0 reuse & 0 reused; 50 of 50 refused \\
+N2 two live clones, one outside TPM & unsupported mode; reported, not part of \texttt{pass} & none & \textbf{29 of 196 and 87 of 203 reused} \\
+N3 LMS, crash and restart, five key shapes & protected & 0 reuse, at most one batch burned per crash & 0 reused in 159,718 signatures, 361 kills; largest burn 1,024 \\
+N3 LMS, fork of the running signer, batch 1,024 & negative control & reuse & \textbf{30 leaves reused} \\
+N3 LMS, same fork, batch 1 & protected & 0 reuse & 0 reused, 30 refused \\
+N3 SLH-DSA and hybrid & protected & cross-verify & 86 of 86 verified across two implementations; 166 of 166 tampered rejected \\
+N4 Bybit transaction, executed bytes & gate decision & BLOCK & BLOCK under three policies \\
+N4 ordinary Safe transactions, test-generated & gate decision & record false blocks & 2,000 of 2,000 pass and execute; 0 false blocks \\
+N4 mainnet corpus, other people's traffic & description, no outcome specified & none & 223 of 1,199 pass under a permissive policy \\
+N4 attacks and mutants & gate decision & BLOCK & 27 of 27 blocked; 0 of 5,999 mutants pass \\
+On-chain verification, local chain & measurement & cases match & 126 of 126 cases as expected; 749,371 to 2,233,470 verifier gas \\
+Lean model v2 & proof of a model & compiles & exit 0, 47 theorems, no \texttt{sorry}, no added axioms \\
+\end{longtable}}
+\textquotedbl{}0 false blocks\textquotedbl{} and \textquotedbl{}223 of 1,199\textquotedbl{} belong together. The 2,000 ordinary transactions are built by the test to fit the policy. The mainnet figure is what the same gate does with traffic it was not built around.
+
+\pdfbookmark[2]{5.2 The counterexamples share one shape}{bm27}
+\subsection*{5.2 The counterexamples share one shape}
+Every reuse came from state that a crash, a rollback or a copy could rewind or duplicate. Each is an unsupported mode in the table of section 5.3.
+
+\begin{itemize}
+\item 
+\textbf{N1, database sync.} At \texttt{NORMAL} every guest reused leaves, up to 188 leaves rolled back in one kill. 978 of the first 1,276 kills rolled back a leaf that had already been released; the 12th kill of each stream is not counted by the analyzer, and the auditor's recount from the verify boot gives 1,070 of 1,392. The ledger's hash chain still verified on all 116 disks.
+
+\item 
+\textbf{N2, virtual TPM in the snapshot.} The TPM counter went from 151 back to 101 with the rollback. 0 requests refused, 50 leaves reused. Sequential clones that each carry a TPM copy: 50 reused.
+
+\item 
+\textbf{N2, two live clones on one outside TPM.} 29 reused of 196 released with no pause between check and increment; 87 of 203 with a 0.05 s pause. An NV counter only increments. It has no compare-and-swap, so check-then-increment is two steps and two signers interleave.
+
+\item 
+\textbf{N3, ledger rollback without an outside counter.} 50 leaves signed twice with different messages. All 200 signatures verify.
+
+\item 
+\textbf{N3, fork of the running signer.} Batch 1,024: 30 leaves reused. Batch 1: 0 reused, 30 refused.
+
+\end{itemize}
+One more failure of a different kind:
+
+\begin{itemize}
+\item 
+\textbf{N4, before the fix.} In an earlier local run 15 of 2,999 mutants passed the gate. All 15 were an approved transaction with different signature bytes that the Safe contract ignores.
+
+\end{itemize}
+\begin{center}\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{ux/figures/fig_measured_n1_n3.pdf}\end{center}\nopagebreak
+\textbf{Figure 1.} Leaf reuse in every arm of N1 to N3: protected arms above, unsupported modes below. Checked on 2026-11-30 UTC against \texttt{ux/\allowbreak{}figures/\allowbreak{}data/\allowbreak{}fig\_\allowbreak{}measured\_\allowbreak{}n1\_\allowbreak{}n3.\allowbreak{}crosscheck.\allowbreak{}txt} and the result files; every count matches. The figure's one-line definition of reuse is N3's. For N1 and N2 reuse is a leaf index released more than once (section 4.1), and the N1 counts were also recomputed from per-row records.
+
+\pdfbookmark[2]{5.3 Supported configuration and unsupported modes}{bm28}
+\subsection*{5.3 Supported configuration and unsupported modes}
+\textbf{Supported, as tested.} One arrangement gave 0 reuse under both crashes and a fork of the running signer:
+
+\begin{enumerate}
+\item 
+one leaf per counter step (batch 1);
+
+\item 
+a counter outside anything that can be snapshotted or cloned with the signer, stepped by compare-and-swap;
+
+\item 
+the ledger at SQLite \texttt{synchronous=\allowbreak{}FULL}, so the reservation is written and synced before the leaf is released;
+
+\item 
+the message fixed before the counter steps.
+
+\end{enumerate}
+In the test that counter is a locked file on the same host. No hardware counter was tested. SP 800-208 goes further and requires the key itself to be generated and used inside a hardware module. Batch 1,024 is supported only where no copy of a running signer can exist: it gave 0 reuse under crash and restart, and reuse under fork.
+
+\textbf{Unsupported modes. Documented negative controls.} Each violates a precondition above. None of them inherits the no-reuse result; \textquotedbl{}0 reused in 159,718 signatures\textquotedbl{} is a statement about crash and restart of one signer.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.3145\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2299\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2250\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2306\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Configuration} & \textbf{Precondition violated} & \textbf{Measured} & \textbf{Class} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+SQLite \texttt{synchronous=\allowbreak{}NORMAL} & write and sync before release & 78,259 reused, 116 of 116 guests (N1) & UNSUPPORTED MODE, negative control \\
+Ledger alone, no outside counter, files rolled back & counter outside the snapshot & 50 leaves signed twice (N3) & UNSUPPORTED MODE, negative control \\
+TPM state inside the snapshot, or copied with each clone & counter outside the snapshot & 50 reused; 50 reused (N2) & UNSUPPORTED MODE, negative control \\
+One TPM NV counter shared by two live clones & compare-and-swap; one live signer & 29 of 196 and 87 of 203 reused (N2) & UNSUPPORTED MODE, negative control \\
+Fork of the running signer at batch 1,024 & one leaf per counter step & 30 leaves reused (N3) & UNSUPPORTED MODE, negative control \\
+Callback that reports success and persists late & write before release & 25 reused in 6 kills (N3) & negative control for the test itself \\
+\end{longtable}}
+Where the supported conditions cannot be met, use SLH-DSA. The signature primitive keeps no persistent leaf-index state, so there is none to rewind or copy; the cost is 7,856 bytes per signature against 1,452. The custody system around it still keeps authorization and policy state, with the limits of section 2.3.
+
+\pdfbookmark[2]{5.4 N1: emulator kill}{bm29}
+\subsection*{5.4 N1: emulator kill}
+Each stream is a Linux 5.15 guest under QEMU software emulation with its own ext4 disk, running the gate unmodified (\texttt{torture/\allowbreak{}vendor/\allowbreak{}ledger\_\allowbreak{}neuron\_\allowbreak{}lens\_\allowbreak{}gate.\allowbreak{}py}, sha256 \texttt{d187273c\ldots{}}). The guest reserves a leaf in the ledger and then prints it on the serial console. The host kills QEMU with SIGKILL 0.2 to 7 s after the first release and boots the same disk again. A leaf printed in two boots is a reused leaf.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2186\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2528\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0842\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0661\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1428\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0752\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1604\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Setting} & \textbf{Class} & \textbf{Streams} & \textbf{Kills} & \textbf{Leaves released} & \textbf{Reused} & \textbf{Streams with reuse} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+FULL (the gate's own setting) & protected & 116 & 1,392 & 153,696 & 0 & 0 \\
+NORMAL & UNSUPPORTED MODE, negative control & 116 & 1,392 & 844,435 & 78,259 & 116 \\
+\end{longtable}}
+\begin{itemize}
+\item 
+At \texttt{NORMAL}, 978 of the first 1,276 kills rolled back a released leaf, up to 188 leaves in one kill. The analyzer does not count the 12th kill of each stream; the auditor's recount from the verify boot gives 1,070 of 1,392.
+
+\item 
+The analyzer drops an unterminated last line. The auditor's recount adds 3 released at FULL, and 13 released and 11 reused at NORMAL. The conclusions do not change.
+
+\item 
+FULL released 5.5 times fewer leaves over the same number of kills. Under emulation this is the price of the sync; it is not a hardware throughput figure.
+
+\end{itemize}
+\textbf{What N1 shows and what it does not.} QEMU runs a raw disk image with \texttt{cache=\allowbreak{}writeback}, and only the emulator is killed. The host keeps every write the guest issued to its disk, flushed or not. What is lost is the guest's memory and page cache.
+
+\begin{itemize}
+\item 
+Shown: at \texttt{FULL} the ledger writes and syncs a reservation before it releases the leaf. At \texttt{NORMAL} it releases leaves whose reservation is still in the guest's page cache.
+
+\item 
+Not shown: that a flush reaches stable storage. Loss of unflushed writes at a real power cut is not modelled. A missing write barrier, a drive that drops unflushed writes, and a drive that acknowledges a flush and loses the data would all pass this test.
+
+\item 
+No physical power was cut. A block layer that discards unflushed writes at the cut (dm-log-writes replay, for example) would close the gap.
+
+\end{itemize}
+\pdfbookmark[2]{5.5 N2: TPM NV counter}{bm30}
+\subsection*{5.5 N2: TPM NV counter}
+swtpm 0.6.3, a software TPM 2.0, NV index defined \texttt{nt=\allowbreak{}counter}. Before each leaf the signer requires \texttt{tpm\_\allowbreak{}counter\ =\allowbreak{}=\allowbreak{}\ base\ +\ ledger\_\allowbreak{}counter}, increments the TPM counter, then reserves through the gate. A \textquotedbl{}signature\textquotedbl{} here is the release of a leaf index.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2749\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2547\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0932\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0752\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.3020\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Arm} & \textbf{Class} & \textbf{Released} & \textbf{Reused} & \textbf{Notes} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Rollback, TPM state inside the snapshot & UNSUPPORTED MODE, negative control & 200 & 50 & counter 151 to 101 with the rollback; 0 refused; chain verified \\
+Rollback, TPM state outside & protected & 160 & 0 & 50 of 50 refused; 50 leaves burned to recover; then 10 signed \\
+Sequential clone, each clone has a TPM copy & UNSUPPORTED MODE, negative control & 120 & 50 &  \\
+Sequential clone, one outside TPM & protected & 70 & 0 & second clone refused 50 of 50 \\
+Signer killed 60 times, outside TPM & protected & 921 & 0 & 38 leaves reserved and never released \\
+TPM process killed 60 times & protected &  &  & counter never read below a confirmed increment (248 confirmed) \\
+Two live clones racing on one outside TPM, 20 s each & UNSUPPORTED MODE; reported, not part of \texttt{pass} & 196 / 203 & 29 / 87 &  \\
+\end{longtable}}
+\begin{itemize}
+\item 
+The race arm shows the limit of the mechanism: an NV counter stops rollback and sequential clones and does not stop two live signers. Model: theorem 6b.
+
+\item 
+The first attempt stopped in the kill arm on TPM session exhaustion, an availability finding described in section 5.9. The table is the second attempt, run with a program edited on the machine to flush sessions after each kill; the first attempt's log is kept as \texttt{n2\_\allowbreak{}vtpm.\allowbreak{}attempt1.\allowbreak{}stdout.\allowbreak{}log} and its program version is not.
+
+\item 
+The leaf logs were recomputed by the auditor. The refusal counts, the 151 to 101 counter values and the TPM-kill arm are summary fields only.
+
+\item 
+Limit: the \textquotedbl{}outside\textquotedbl{} TPM is a second swtpm process whose state the snapshot does not touch. It stands in for a physical TPM, an HSM or another host. No hardware was used.
+
+\end{itemize}
+\pdfbookmark[2]{5.6 N3: real signatures}{bm31}
+\subsection*{5.6 N3: real signatures}
+\textbf{LMS (RFC 8554 / SP 800-208).} Signer: Cisco hash-sigs \texttt{77688282}. Verifiers: hash-sigs and pyhsslms 2.0.0, an independent pure-Python implementation. The leaf counter is stored in the gate's ledger. An outside counter, a locked and fsynced file standing in for hardware, is stepped by compare-and-swap first. Reuse means one leaf under two different messages, found by parsing the leaf index out of every released signature.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1337\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2052\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0661\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0661\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1113\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0752\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1798\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1626\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Key} & \textbf{Signature bytes} & \textbf{Batch} & \textbf{Kills} & \textbf{Signatures} & \textbf{Reused} & \textbf{Largest burn in one crash} & \textbf{Leaves burned in total} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+H10, W8 & 1,452 (1,456 with HSS prefix) & 1,024 & 1 & 219 & 0 & 0 & 0 \\
+H15, W8 & 1,616 & 1,024 & 31 & 8,469 & 0 & 934 & 22,644 \\
+H20, W8 & 1,776 & 1,024 & 150 & 144,757 & 0 & 1,024 & 78,727 \\
+H10/H10 two-level & 2,964 & 1,024 & 150 & 5,278 & 0 & 1,024 & 86,970 \\
+H10, W8 & 1,456 & 1 & 29 & 995 & 0 & 1 & 28 \\
+\end{longtable}}
+\begin{itemize}
+\item 
+Total: 0 reused in 159,718 signatures over 361 kills. Every signature verified in hash-sigs; pyhsslms verified all of them except H20, where it checked a sample of 5,000. 200 of 200 tampered signatures were rejected by both verifiers in every row.
+
+\item 
+Batch 1,024 under frequent crashes burns more leaves than it signs: the two-level key released 5,278 signatures and burned 86,970 leaves. The kill rate is the test's, not a deployment's.
+
+\item 
+An H10 key holds 1,024 leaves, so one batch of 1,024 is the whole key and the first kill ends that run.
+
+\item 
+All five rows are the protected configuration under crash and restart. They say nothing about a rollback or a copy of the signer. Those arms are separate:
+
+
+\end{itemize}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.3027\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2247\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.4726\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Arm} & \textbf{Class} & \textbf{Result} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Callback reports success and persists late, batch 16, 6 kills & negative control for the test itself & 25 leaves reused, so the test does detect reuse \\
+Ledger files rolled back, no outside counter & UNSUPPORTED MODE, negative control & 50 leaves signed twice; all 200 signatures verify \\
+Ledger files rolled back, with the outside counter & protected & 0 reused in 200 \\
+Fork of the running signer, batch 1,024 & UNSUPPORTED MODE, negative control & 30 leaves reused, 0 refused \\
+Fork of the running signer, batch 1 & protected & 0 reused, 30 refused \\
+Fork inside the callback, between counter step and release, batch 1 & protected, see theorem 1b & 0 reused, 29 refused; one signature produced twice, same leaf and same message, because the message is fixed before the counter steps \\
+\end{longtable}}
+\begin{itemize}
+\item 
+Evidence: every N3 LMS figure is a summary field. The released-signature log is not in the bundle, so the counts cannot be recomputed.
+
+\item 
+Three records in the passing run that the summary does not explain:
+
+\begin{itemize}
+\item 
+Its output starts with \texttt{update\ failed:\allowbreak{}\ BUDGET\_\allowbreak{}CAP\_\allowbreak{}EXCEEDED}. The ledger refused one counter advance, the signer's update callback returned failure, and the library then refuses to sign. Which arm produced it is not recorded. It is a refusal, not a release.
+
+\item 
+The two-level arm has 150 kills, 91 logged process starts and 90 crashes that burned leaves. A start is logged after the key loads (median 0.64 s for this key) and a kill comes 0.3 to 1.2 s after launch, so a kill during key load logs no start. That is the likely cause; no per-kill record confirms it.
+
+\item 
+Burn per crash is measured between consecutive starts, so each arm's last crash is left out. The first H10 row prints burn 0 while 804 leaves were reserved and never released.
+
+\end{itemize}
+\item 
+Signing median 2.9 to 5.8 ms; 13 ms at batch 1. Key generation 0.06 s (H10), 1.4 s (H15), 43 s (H20, 128 threads).
+
+\item 
+First attempt: same data pattern, 0 reuse everywhere, but \texttt{pass:\allowbreak{}\ false}. The check compared the gap between two released leaves with 1,024, and a gap can span several crashes. The second attempt measures the burn of each crash. The first attempt's result is kept in \texttt{n3\_\allowbreak{}lms\_\allowbreak{}attempt1/\allowbreak{}} and shows 0 reused leaves in all five kill arms, so the changed criterion did not turn a reuse into a pass. The program was edited on the machine between the attempts and its first version is not in the bundle.
+
+\item 
+Limit: the outside counter is a file, and the signer is software in front of a counter. SP 800-208 requires stateful keys to live inside a hardware module; this test is not that arrangement.
+
+\end{itemize}
+\textbf{SLH-DSA (FIPS 205) and hybrid.} OpenSSL 3.5.9, built on the machine from the release tarball, and the pure-Python \texttt{slh-\allowbreak{}dsa} 0.2.5. Pure interface, empty context.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0906\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1419\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2701\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2701\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2274\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Set} & \textbf{Signature bytes} & \textbf{OpenSSL signs, Python verifies} & \textbf{Python signs, OpenSSL verifies} & \textbf{Tampered rejected by both} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+SHA2-128s & 7,856 & 40 / 40 & 2 / 2 & 82 / 82 \\
+SHA2-128f & 17,088 & 40 / 40 & 4 / 4 & 84 / 84 \\
+\end{longtable}}
+\begin{itemize}
+\item 
+Hybrid secp256k1 ECDSA + SLH-DSA-128s, 7,921 bytes: 40 of 40 valid accepted; 40 of 40 rejected with the ECDSA half tampered, 40 of 40 with the hash half tampered, 39 of 39 with either half taken from another message.
+
+\item 
+Signer killed mid-signature, 120 attempts per set: every complete signature verified in both implementations (77 and 105); the one partial output did not verify. Nothing on disk changes between signatures.
+
+\item 
+OpenSSL command-line medians, each including a process start: 128s sign 674 ms, 128f sign 38 ms, verify 9.7 ms.
+
+\end{itemize}
+\pdfbookmark[2]{5.7 N4: raw-byte authorization gate}{bm32}
+\subsection*{5.7 N4: raw-byte authorization gate}
+Gate: \texttt{torture/\allowbreak{}n4\_\allowbreak{}decoder/\allowbreak{}safe\_\allowbreak{}tx\_\allowbreak{}gate.\allowbreak{}py}, standard library only, sha256 \texttt{eadea069\ldots{}}.
+
+\textbf{Scope, stated first.} The gate checks the bytes of an executed transaction. It was not tested as a check on a signing request before signing, and no decoder for a signing request exists. The result shows what the gate does with bytes that were already signed and submitted. It does not show that a signer using this design would have been stopped before signing. The gate does not simulate storage writes: the Bybit bytes are refused because they are a delegatecall to an unlisted target.
+
+The result is a decision, not prevention. The outer transaction exists only after the owners have signed, and anyone holding three signatures can broadcast it from another machine. The gate's cap window and Safe nonce are in memory, its clock is an argument, and its default policy skips the owner-signature check; section 2.3 lists these. The auditor read all 574 lines of the gate and found no input that passes and should not, within its stated policy. That is a reading, not a test.
+
+\textbf{The real Bybit transaction.}
+
+\begin{itemize}
+\item 
+Raw bytes of mainnet transaction \texttt{0x46deef0f\ldots{}7882} fetched from three public endpoints, which agree. Their Keccak-256 equals the transaction hash.
+
+\item 
+Sent unchanged to a chain-id-1 Anvil holding the real mainnet bytecode of the Safe proxy, its 1.1.1 master copy, the delegatecall target and the new implementation: same transaction hash, status 1, slot 0 changes from the master copy to the new implementation, and \texttt{getOwners(\allowbreak{})} then reverts.
+
+\item 
+Safe storage was reconstructed with the three recovered signers as the only owners (threshold 3, nonce 71). The real Safe had more owners, and its token balances are not reproduced.
+
+\item 
+The gate recomputes the SafeTx hash from the bytes and it equals the hash the Safe emitted on mainnet.
+
+\item 
+Verdict: BLOCK (\texttt{DELEGATECALL\_\allowbreak{}UNLISTED\_\allowbreak{}TARGET}) under three policies, including one that allowlists both addresses in the transaction and one that lists the target as a token.
+
+\end{itemize}
+\textbf{Live Safe 1.3.0 on Anvil}, with real Safe, proxy factory, MultiSend and WETH bytecode from mainnet.
+
+\begin{itemize}
+\item 
+Ordinary: 2,000 of 2,000 passed the gate and executed (687 native transfers, 918 ERC-20 transfers, 395 batches; three envelope types; ECDSA, \texttt{eth\_\allowbreak{}sign} and approved-hash signatures). False blocks: 0. The gate's SafeTx hash equals the library's and the contract's on all 2,000. Each of the 12 recipients' on-chain balances equals the sum the gate decoded. These transactions are generated by the test.
+
+\item 
+Attacks: 27 of 27 blocked with the expected reason. 24 carry three valid owner signatures. The other 3 are signature attacks by design: only two owner signatures, three signatures from non-owners, and a replay at a stale Safe nonce. Run without the gate, 21 executed and 20 changed state: implementation, owners, threshold, module, guard, fallback handler, funds, allowance.
+
+\item 
+Mutation fuzz: 0 of 5,999 mutants passed. The Safe contract would have executed 604 of them. Both are summary fields; the mutant rows are not in the bundle.
+
+\item 
+Cap over time: three 30-unit transfers pass, the fourth and fifth are blocked, one passes after 24 h; same for native ETH and for WETH with zero native value.
+
+\end{itemize}
+\textbf{Mainnet corpus.} 1,200 direct \texttt{execTransactio\allowbreak{}n} calls selected from a scan of blocks 26,521,858 to 26,524,097. 88 \texttt{ExecutionSucce\allowbreak{}ss} logs in that range were skipped: 39 not direct calls, 14 of another transaction type, 35 in transactions with more than one such log. The gate ran with \texttt{safe\_\allowbreak{}nonce=\allowbreak{}None}, so owner signatures were not checked here and the pass counts are policy-only.
+
+\begin{itemize}
+\item 
+1,199 decode under the strict rules; 1 has trailing bytes after the calldata and is refused.
+
+\item 
+1,199 of 1,199 recomputed SafeTx hashes equal the hash in the Safe's \texttt{ExecutionSucce\allowbreak{}ss} event.
+
+\item 
+With every paid address treated as allowlisted and no caps, 223 pass. 517 pass if a non-zero \texttt{value} field on a delegatecall to MultiSendCallOnly is tolerated; 294 real transactions carry one. The rest are contract calls, delegatecalls to other libraries, gas refunds and owner changes. This describes live traffic. It is not a false-block rate, since the owners' intent is unknown. It does show how narrow the tested policy surface is: native transfers and ERC-20 \texttt{transfer} calls to listed recipients, alone or inside a call-only batch. Allowlisting alone does not make the rest acceptable. Gas refunds, owner and other control changes, delegatecalls to any library but the listed call-only one, and contract calls other than a token transfer are refused by rule, whatever addresses are listed.
+
+\end{itemize}
+\pdfbookmark[2]{5.8 On-chain verification gas}{bm33}
+\subsection*{5.8 On-chain verification gas}
+Solidity 0.8.30 verifiers on a local Anvil 1.10.1 chain, 30,000,000 block gas limit, 32-byte messages, gas read from transaction receipts. 126 of 126 cases gave the expected result: 24 valid cases accepted, 102 invalid inputs rejected, 0 reverts. The set includes the 56 NIST ACVP sigVer sample cases for SHA2-128s and 128f. A second run on another machine gave the same gas summary.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1434\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1351\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1755\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1964\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.2042\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.1454\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Scheme} & \textbf{Signature bytes} & \textbf{Verifier gas, min to max} & \textbf{Whole transaction, median} & \textbf{Intrinsic and calldata, median} & \textbf{10/40 floor, median} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+ECDSA \texttt{ecrecover} & 65 & 3,357 & 51,499 & 23,620 & 27,550 \\
+LMS H10 W8 & 1,452 & 1,159,222 to 1,372,657 & 1,337,803 & 46,910 & 85,775 \\
+LMS H15 W8 & 1,612 & 1,019,055 to 1,517,058 & 1,342,534 & 49,536 & 92,340 \\
+SLH-DSA-SHA2-128s & 7,856 & 749,371 to 813,608 & 947,022 & 148,992 & 340,980 \\
+SLH-DSA-SHA2-128f & 17,088 & 2,191,109 to 2,227,609 & 2,530,902 & 296,304 & 709,260 \\
+\end{longtable}}
+\begin{itemize}
+\item 
+A verifying transaction costs 18 times (128s), 26 times (LMS) and 49 times (128f) the \texttt{ecrecover} transaction, and 3.2\%, 4.5\% and 8.4\% of the 30M block.
+
+\item 
+SLH-DSA-128s is 5.4 times larger than LMS H10 W8 and cheaper to verify. Execution gas, not calldata, sets the cost: the live 10/40 calldata floor was below the gas used in every verifying transaction.
+
+\item 
+The table covers the 32-byte-message cases. Valid NIST ACVP 128f cases with other message lengths reach 2,233,470 verifier gas and 2,668,296 per transaction, 8.9\% of the block.
+
+\item 
+The 24 valid cases are 21 signatures and 3 baseline calls that carry calldata and verify nothing.
+
+\item 
+Limits: the contracts are unaudited. \texttt{LmsVerifier} checks one signature and does not track used leaves. LMS H20 was not run. The proposed 64/64 calldata floor (EIP-7976, not live) was not computed. These are local-chain costs, not mainnet costs, and they do not show that a verifier is deployed anywhere.
+
+\end{itemize}
+\begin{center}\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{ux/figures/fig_signature_sizes.pdf}\end{center}\nopagebreak
+\textbf{Figure 2.} Signature sizes from the standards, and calldata gas for the signature bytes alone. The figure's ECDSA baseline is the 64-byte (r, s) pair; the \texttt{ecrecover} row above uses the 65-byte recoverable form. Calldata is not the whole cost: the verifier gas in the table above is larger in every case. Re-read against the result files on 2026-11-30 UTC; the median verifier gas in its caption matches \texttt{onchain\_\allowbreak{}verify.\allowbreak{}json}.
+
+\pdfbookmark[2]{5.9 Availability finding: TPM session exhaustion}{bm34}
+\subsection*{5.9 Availability finding: TPM session exhaustion}
+This is a resource-exhaustion finding. It is separate from leaf-reuse safety and is not counted with the reuse results.
+
+\begin{itemize}
+\item 
+\textbf{What happened.} The first N2 attempt stopped in the kill arm. Its log shows 53 \texttt{Esys\_\allowbreak{}StartAuthSessi\allowbreak{}on} failures, with the TPM error code cut off.
+
+\item 
+\textbf{Diagnosis, not a measurement.} A signer killed in the middle of a TPM command leaves its auth session loaded in the TPM, and after enough kills the session slots run out. The support for this is that flushing sessions after each kill made the arm pass. The session table was not inspected.
+
+\item 
+\textbf{Consequence.} Whoever can kill the signer repeatedly can stop all signing. No reuse was recorded in that state, and none was measured: the attempt wrote no result file.
+
+\item 
+\textbf{Required invariant.} Session exhaustion and cleanup must fail closed. A failed TPM command ends in a refusal, releases no leaf and leaves the allocation state unchanged. Cleanup moves neither the TPM counter nor the ledger counter.
+
+\item 
+\textbf{What the code does.} Every TPM call raises on failure. The counter read and the increment both come before the reservation and the release, so a failed command releases nothing. A failure after the increment and before the reservation leaves the TPM one ahead: one burned leaf, recovered by advancing the ledger only. \texttt{tpm2\_\allowbreak{}flushcontext} does not touch the NV counter.
+
+\item 
+\textbf{What was tested.} The second attempt, with a flush after each kill: 60 kills, 921 leaves released, 0 reused, 38 reserved and never released, chain verified. No arm holds the TPM in the exhausted state and counts refusals, so the invariant is argued from the code path, not measured.
+
+\item 
+\textbf{Open.} The flush is run by the test harness between kills. A deployed signer has to do it itself, and who is allowed to flush another process's sessions was not examined.
+
+\end{itemize}
+\pdfbookmark[1]{6. Related Work and Implications}{bm35}
+\section*{6. Related Work and Implications}
+Sources are the standards and reports with a row in \texttt{ux/\allowbreak{}sources/\allowbreak{}CHAIN\_\allowbreak{}FACTS.\allowbreak{}md}. No systematic literature review was done.
+
+\pdfbookmark[2]{6.1 What is reproduced}{bm36}
+\subsection*{6.1 What is reproduced}
+\begin{itemize}
+\item 
+\textbf{State reuse is the known hazard of stateful hash-based signatures.} RFC 8554 defines LMS and HSS; SP 800-208 approves them and requires key generation and signing inside hardware modules that do not export the key (rows F2.1 to F2.3, F5.1). Our negative controls reproduce the hazard on running code: every arrangement that let state be rewound or copied reused leaves.
+
+\item 
+\textbf{A hash chain does not give freshness.} The chain check passed on every disk and ledger that reused leaves.
+
+\item 
+\textbf{The Bybit transaction.} Its raw bytes, replayed unchanged on a local chain holding the mainnet bytecode, give the same transaction hash and the same change to storage slot 0 that the forensic reports describe (rows A4.2, A4.3).
+
+\item 
+\textbf{On-chain authorization hooks already exist: Safe guards.} Since v1.3.0 a Safe can install a transaction guard whose \texttt{checkTransacti\allowbreak{}on} sees \texttt{to}, \texttt{value}, \texttt{data} and \texttt{operation} before execution (row A3.3; \texttt{GuardManager.\allowbreak{}sol}). Safe's own repository carries an example, \texttt{DelegateCallTr\allowbreak{}ansactionGuard\allowbreak{}}, a \texttt{BaseGuard} that reverts a delegatecall to any target but one allowed address: \texttt{require(\allowbreak{}operation\ !=\allowbreak{}\ Enum.\allowbreak{}Operation.\allowbreak{}DelegateCall\ |\allowbreak{}|\allowbreak{}\ to\ =\allowbreak{}=\allowbreak{}\ ALLOWED\_\allowbreak{}TARGET,\allowbreak{}\ \textquotedbl{}This\ call\ is\ restricted\textquotedbl{})} (fetched 2026-11-30 UTC from \texttt{safe-\allowbreak{}global/\allowbreak{}safe-\allowbreak{}smart-\allowbreak{}account}, saved as \texttt{ux/\allowbreak{}sources/\allowbreak{}src/\allowbreak{}safe\_\allowbreak{}example\_\allowbreak{}DelegateCallTr\allowbreak{}ansactionGuard\allowbreak{}\_\allowbreak{}main.\allowbreak{}sol}; the v1.4.1 copy has the same check). A guard runs on chain, so it binds whoever broadcasts: tier 2. The delegatecall rule our gate applied to the Bybit bytes is this rule, evaluated off chain. It is established background, not a contribution of this paper. Two limits of guards from the same sources: owners can replace or remove a guard through a Safe transaction (row A3.8), and before v1.5.0 a transaction guard does not see module transactions (row A3.4).
+
+\item 
+\textbf{Signature sizes} match the standards: 1,452 bytes for LMS H10 W8, 7,856 and 17,088 for SLH-DSA-SHA2-128s and 128f (rows F1.1, F2.1). Figure 2.
+
+\end{itemize}
+\pdfbookmark[2]{6.2 What is added}{bm37}
+\subsection*{6.2 What is added}
+\begin{itemize}
+\item 
+\textbf{Negative results stated as theorems and as measurements, mapped to each other.} The correspondence table ties each proof to the code that resembles it, the faults that code was put through, and the deployment restriction the proof assumes.
+
+\item 
+\textbf{The compare-and-swap boundary on a TPM NV counter.} A monotonic counter with separate read and increment stops rollback and sequential clones and does not stop two live signers (29 and 87 reused; theorem 6b). A compare-and-swap does, at one leaf per step (theorem 6a).
+
+\item 
+\textbf{Batch reservation is crash-safe and clone-unsafe}, with numbers for both and a theorem for every batch size.
+
+\item 
+\textbf{What the off-chain raw-byte experiments add to the guard background.} Not the delegatecall rule. They add a decoder that works from raw signed bytes with no chain access, checked against 1,199 mainnet transactions; policy a single-address delegatecall guard does not carry (per-asset caps over a window, recipient time-locks, batch unpacking with a check on every inner call); and a statement of why the off-chain position is weaker: tier 3, a decision and not prevention (section 2.3). No guard was deployed or tested here.
+
+\item 
+\textbf{A byte-level gate measured against the contract it guards.} The Safe contract would have executed 604 of 5,999 mutants that the gate refused; an earlier gate version passed 15 of 2,999, all differing from an approved transaction only in signature bytes the contract ignores.
+
+\item 
+\textbf{Verification gas in Solidity} for LMS and SLH-DSA with NIST sample vectors. Published timings we found cover signing and verification off chain (rows F6.1 to F6.4), not contract gas.
+
+\item 
+\textbf{Session exhaustion} as a way to stop a TPM-backed signer by killing it.
+
+\end{itemize}
+\pdfbookmark[2]{6.3 Implications}{bm38}
+\subsection*{6.3 Implications}
+\begin{enumerate}
+\item 
+\textbf{Write, then release.} A leaf leaves the signer only after its reservation is written and synced.
+
+\item 
+\textbf{Order is not freshness.} A hash chain over the ledger cannot detect rollback.
+
+\item 
+\textbf{The counter lives outside what can be rewound or copied.}
+
+\item 
+\textbf{Check and step must be one move.} Otherwise two live signers interleave.
+
+\item 
+\textbf{Batch size trades crash cost for clone safety.} Batch 1,024 bounds a crash at 1,024 burned leaves and reuses leaves when the live lease is copied. Batch 1 costs 13 ms per signature against 2.9 to 5.8 ms.
+
+\item 
+\textbf{The verdict is a function of bytes and policy.} The requester's text never reaches it.
+
+\item 
+\textbf{The gate must be stricter than the contract.}
+
+\item 
+\textbf{The gate's own state needs the same care as the signer's.} Its cap window, nonce and clock are in memory or supplied by the caller.
+
+\item 
+\textbf{Protection lives where enforcement lives.} A rule checked only off chain does not survive a compromised host or a broken native signature scheme.
+
+\end{enumerate}
+For a stateful signer this leaves two deployable shapes. Either signing happens inside the module that owns the counter. Or the signer runs at one leaf per step against an atomic compare-and-swap counter outside every snapshot, with the message fixed before the swap. Where neither is available, SLH-DSA has no persistent leaf-index state in the signature primitive, at 7,856 bytes per signature against 1,452. The surrounding custody system still maintains authorization and policy state.
+
+\pdfbookmark[2]{6.4 What remains unbuilt}{bm39}
+\subsection*{6.4 What remains unbuilt}
+A wallet. A decoder for signing requests (EIP-712 \texttt{SafeTx}), which is what would let the gate act before a signature exists. A guard contract, which is what would make a refusal binding against a compromised host. Persistent, clock-safe state for the gate. A signer inside a hardware module. Anything for Bitcoin, Solana, Cosmos or Sui. The companion document describes the intended design and lists the work that needs outside hands.
+
+\pdfbookmark[1]{7. Limitations and Artifact Availability}{bm40}
+\section*{7. Limitations and Artifact Availability}
+\pdfbookmark[2]{7.1 Limitations}{bm41}
+\subsection*{7.1 Limitations}
+\textbf{Scope of the tests}
+
+\begin{itemize}
+\item 
+Software only. No hardware security module, physical TPM or real power cut. N2 uses a software TPM. The N3 outside counter is a file on the same host. N1 kills an emulator.
+
+\item 
+N1 shows write-before-release ordering. Loss of unflushed writes below the guest is not modelled. A missing write barrier, a drive that drops unflushed writes and a drive that acknowledges a flush and loses the data would all pass.
+
+\item 
+The only arrangement with 0 reuse under a live fork is batch 1 with a compare-and-swap counter, and that counter is a file. No hardware counter was tested.
+
+\item 
+The gate was tested on executed bytes, as a decision. It was not tested before signing and it prevents nothing by itself (section 2.3).
+
+\item 
+The gate's cap window and nonce are in memory, its clock is an argument, and its default policy skips the owner-signature check. No test restarts the gate or moves the clock.
+
+\item 
+The 2,000 ordinary transactions are built by the test to fit the policy. Only the mainnet corpus and the Bybit transaction are other people's bytes.
+
+\item 
+Ethereum Safe transactions only. Bitcoin regtest and a Solana local validator were not run.
+
+\item 
+The session-exhaustion invariant is argued from the code path, not measured.
+
+\end{itemize}
+\textbf{Scope of the proofs}
+
+\begin{itemize}
+\item 
+The theorems are about a model. Byte-level decoding, signature-threshold checks, the sliding cap window, persistence of gate state, a clock and lost writes are not modelled.
+
+\item 
+Nothing links a theorem to a line of code except the tests in section 3.4.
+
+\end{itemize}
+\textbf{Evidence chain} (from the audit)
+
+\begin{itemize}
+\item 
+N3 LMS, N3 SLH-DSA and the N4 fuzz rest on summary fields; the released-signature log and the mutant rows were not kept.
+
+\item 
+N2 and N3 passed on a second attempt with programs edited on the machine; the first versions and the relaunch commands are not in the bundle.
+
+\item 
+Exit codes carry no pass information.
+
+\item 
+Three records in the passing N3 run are unexplained or only partly explained (section 5.6).
+
+\item 
+\texttt{BUNDLE.\allowbreak{}sha256} is unsigned, sits in the same writable folder and is git-ignored. \texttt{ux/\allowbreak{}} is outside it. 38 files under the hashed folders are not listed (10 \texttt{.\allowbreak{}pyc}, 28 under \texttt{vendor/\allowbreak{}hash-\allowbreak{}sigs/\allowbreak{}.\allowbreak{}git/\allowbreak{}}).
+
+\item 
+The mainnet bytecode fixtures were fetched at tag \texttt{latest} with no block number, and the Anvil binary is not in the bundle.
+
+\item 
+Not checked by the audit: gate verdicts were not re-run, fixture bytes were not compared with live mainnet, no signature was re-verified, and the Solidity verifiers were not reviewed.
+
+\end{itemize}
+\textbf{Contracts and costs}
+
+\begin{itemize}
+\item 
+The verifier contracts are unaudited. \texttt{LmsVerifier} checks one signature and does not track used leaves. LMS H20 was not run on chain. Costs are local-chain costs, not mainnet costs.
+
+\end{itemize}
+\textbf{Sources}
+
+\begin{itemize}
+\item 
+The Bybit report quotes in section 2.5 were re-checked verbatim against the live pages; the pages are not archived in the bundle.
+
+\item 
+The MultiSend library addresses used by the tests were checked against Safe's deployment records (\texttt{safe-\allowbreak{}global/\allowbreak{}safe-\allowbreak{}deployments}, branch \texttt{main}, fetched 2026-11-30 UTC, saved as \texttt{ux/\allowbreak{}sources/\allowbreak{}src/\allowbreak{}safe\_\allowbreak{}deployments\_\allowbreak{}*.\allowbreak{}json}): MultiSendCallOnly 1.3.0 \texttt{0x40A2aCCbd92B\allowbreak{}CA938b02010E17\allowbreak{}A5b8929b49130D\allowbreak{}}, MultiSendCallOnly 1.4.1 \texttt{0x9641d764fc13\allowbreak{}c8B624c04430C7\allowbreak{}356C1C7C8102e2\allowbreak{}}, MultiSend 1.3.0 \texttt{0xA238CBeb142c\allowbreak{}10Ef7Ad8442C6D\allowbreak{}1f9E89e07e7761\allowbreak{}}. All three match the canonical mainnet entries. The fetch is not pinned to a commit.
+
+\item 
+Other source rows read through a summarising fetch are listed in section (e) of the capability matrix and are still to be re-checked before any of them is quoted.
+
+\item 
+No comparison with any existing wallet is made anywhere in this paper.
+
+\end{itemize}
+\pdfbookmark[2]{7.2 Artifacts}{bm42}
+\subsection*{7.2 Artifacts}
+All paths are relative to \texttt{results/\allowbreak{}omni\_\allowbreak{}wallet\_\allowbreak{}formal\_\allowbreak{}1226/\allowbreak{}}.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.4278\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5722\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{What} & \textbf{Where} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Hash list for the test and model files (1,004 entries) & \texttt{BUNDLE.\allowbreak{}sha256} \\
+Test results, full account & \texttt{torture/\allowbreak{}RESULTS.\allowbreak{}md}, with corrections in \texttt{ERRATA.\allowbreak{}md} \\
+Result files per suite, and the hash list written on the machine (648 files) & \texttt{torture/\allowbreak{}results\_\allowbreak{}vast/\allowbreak{}}, \texttt{torture/\allowbreak{}results\_\allowbreak{}vast/\allowbreak{}result.\allowbreak{}sha256} \\
+Test programs & \texttt{torture/\allowbreak{}n1\_\allowbreak{}powercut/\allowbreak{}}, \texttt{torture/\allowbreak{}n2\_\allowbreak{}vtpm/\allowbreak{}}, \texttt{torture/\allowbreak{}n3\_\allowbreak{}sigs/\allowbreak{}}, \texttt{torture/\allowbreak{}n4\_\allowbreak{}decoder/\allowbreak{}}, \texttt{torture/\allowbreak{}onchain\_\allowbreak{}verify/\allowbreak{}} \\
+Environment, spend and teardown & \texttt{torture/\allowbreak{}results\_\allowbreak{}vast/\allowbreak{}ENV.\allowbreak{}json}, \texttt{torture/\allowbreak{}vast/\allowbreak{}vast\_\allowbreak{}receipt.\allowbreak{}json} \\
+Lean model v2 and log & \texttt{lean/\allowbreak{}OmniWalletForm\allowbreak{}al\_\allowbreak{}v2.\allowbreak{}lean} (sha256 \texttt{7bc0ba05\ldots{}}), \texttt{lean/\allowbreak{}lean\_\allowbreak{}verify\_\allowbreak{}v2.\allowbreak{}log} \\
+Lean addendum and log (not in \texttt{BUNDLE.\allowbreak{}sha256}) & \texttt{lean/\allowbreak{}ConcurrentCoun\allowbreak{}terAddendum.\allowbreak{}lean} (sha256 \texttt{72080a53\ldots{}}), \texttt{lean/\allowbreak{}lean\_\allowbreak{}verify\_\allowbreak{}concurrent\_\allowbreak{}addendum.\allowbreak{}log} \\
+Audit of the model v1 & \texttt{audit\_\allowbreak{}craig\_\allowbreak{}work/\allowbreak{}} \\
+Audit of the bundle, with the recompilation of both Lean files & \texttt{audit\_\allowbreak{}craig\_\allowbreak{}work\_\allowbreak{}torture/\allowbreak{}AUDIT\_\allowbreak{}TORTURE\_\allowbreak{}BUNDLE.\allowbreak{}md} \\
+Source rows for chain facts and standards & \texttt{ux/\allowbreak{}sources/\allowbreak{}CHAIN\_\allowbreak{}FACTS.\allowbreak{}md} \\
+Capability matrix & \texttt{ux/\allowbreak{}CAPABILITY\_\allowbreak{}MATRIX.\allowbreak{}md} \\
+Earlier single-document draft, superseded by this paper and its companion & \texttt{PAPER\_\allowbreak{}DRAFT\_\allowbreak{}v3.\allowbreak{}md} \\
+\end{longtable}}
+\texttt{ERRATA.\allowbreak{}md} lists the lines of \texttt{RESULTS.\allowbreak{}md} and of the matrix that this paper supersedes. Those two files are left as hashed.
+
+\pdfbookmark[1]{Appendix A. Theorem and axiom inventory}{bm43}
+\section*{Appendix A. Theorem and axiom inventory}
+\pdfbookmark[2]{A.1 Model v2: 47 theorems, 47 axiom reports}{bm44}
+\subsection*{A.1 Model v2: 47 theorems, 47 axiom reports}
+The file declares 47 theorems and the log (\texttt{lean/\allowbreak{}lean\_\allowbreak{}verify\_\allowbreak{}v2.\allowbreak{}log}) has one axiom report for each. There is no 46: an earlier count read only the lines that say \textquotedbl{}depends on axioms\textquotedbl{} and missed \texttt{batch\_\allowbreak{}init\_\allowbreak{}safe}, whose line says \textquotedbl{}does not depend on any axioms\textquotedbl{}.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1297\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.6325\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0661\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1717\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Part} & \textbf{Theorems} & \textbf{Count} & \textbf{Axioms reported} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1a & \texttt{hw\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{hw\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{hw\_\allowbreak{}counter\_\allowbreak{}zero\_\allowbreak{}leaf\_\allowbreak{}reuse} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+1b & \texttt{split\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{split\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{split\_\allowbreak{}cold\_\allowbreak{}zero\_\allowbreak{}leaf\_\allowbreak{}reuse} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+1b & \texttt{split\_\allowbreak{}live\_\allowbreak{}restore\_\allowbreak{}reuses\_\allowbreak{}leaf} & 1 & \texttt{propext} \\
+2a & \texttt{batch\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{batch\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{batch\_\allowbreak{}zero\_\allowbreak{}reuse\_\allowbreak{}and\_\allowbreak{}bounded\_\allowbreak{}burn} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+2a & \texttt{batch\_\allowbreak{}init\_\allowbreak{}safe} & 1 & none \\
+2b & \texttt{batch\_\allowbreak{}live\_\allowbreak{}restore\_\allowbreak{}reuses\_\allowbreak{}leaf} & 1 & \texttt{propext} \\
+2c & \texttt{batch\_\allowbreak{}obs\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{batch\_\allowbreak{}obs\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{batch\_\allowbreak{}observed\_\allowbreak{}restore\_\allowbreak{}zero\_\allowbreak{}reuse} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+3 & \texttt{valid\_\allowbreak{}after\_\allowbreak{}sign}, \texttt{sw\_\allowbreak{}chain\_\allowbreak{}always\_\allowbreak{}verifies}, \texttt{sw\_\allowbreak{}rollback\_\allowbreak{}reuses\_\allowbreak{}leaf} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+4, single call & \texttt{custody\_\allowbreak{}fail\_\allowbreak{}closed\_\allowbreak{}decode}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}delegatecall}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}impl\_\allowbreak{}slot\_\allowbreak{}write}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}self\_\allowbreak{}call}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}unrecognised\_\allowbreak{}calldata}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}unlisted\_\allowbreak{}token\_\allowbreak{}contract}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}token\_\allowbreak{}call\_\allowbreak{}with\_\allowbreak{}native\_\allowbreak{}value}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}unlisted\_\allowbreak{}token\_\allowbreak{}recipient}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}unlisted\_\allowbreak{}native\_\allowbreak{}recipient}, \texttt{custody\_\allowbreak{}blocks\_\allowbreak{}native\_\allowbreak{}transfer\_\allowbreak{}to\_\allowbreak{}token\_\allowbreak{}contract}, \texttt{custody\_\allowbreak{}enforces\_\allowbreak{}token\_\allowbreak{}cap}, \texttt{custody\_\allowbreak{}enforces\_\allowbreak{}native\_\allowbreak{}cap}, \texttt{custody\_\allowbreak{}enforces\_\allowbreak{}timelock\_\allowbreak{}token}, \texttt{custody\_\allowbreak{}enforces\_\allowbreak{}timelock\_\allowbreak{}native}, \texttt{custody\_\allowbreak{}invariant\_\allowbreak{}to\_\allowbreak{}hijacked\_\allowbreak{}ui} & 15 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+4, audit finding C & \texttt{custody\_\allowbreak{}zero\_\allowbreak{}value\_\allowbreak{}call\_\allowbreak{}to\_\allowbreak{}listed\_\allowbreak{}contract\_\allowbreak{}not\_\allowbreak{}exempt}, \texttt{custody\_\allowbreak{}rejects\_\allowbreak{}audit\_\allowbreak{}counterexample\allowbreak{}}, \texttt{custody\_\allowbreak{}rejects\_\allowbreak{}audit\_\allowbreak{}counterexample\allowbreak{}\_\allowbreak{}cap\_\allowbreak{}alone}, \texttt{custody\_\allowbreak{}rejects\_\allowbreak{}audit\_\allowbreak{}counterexample\allowbreak{}\_\allowbreak{}lock\_\allowbreak{}alone}, \texttt{custody\_\allowbreak{}approves\_\allowbreak{}conforming\_\allowbreak{}token\_\allowbreak{}transfer} & 5 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+4, caps over a sequence & \texttt{approve\_\allowbreak{}token\_\allowbreak{}within\_\allowbreak{}cap}, \texttt{approve\_\allowbreak{}native\_\allowbreak{}within\_\allowbreak{}cap}, \texttt{commitSpend\_\allowbreak{}preserves\_\allowbreak{}caps}, \texttt{stepLedger\_\allowbreak{}preserves\_\allowbreak{}caps}, \texttt{runLedger\_\allowbreak{}preserves\_\allowbreak{}caps} & 5 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+4, batch & \texttt{evalBatch\_\allowbreak{}preserves\_\allowbreak{}caps}, \texttt{evalBatch\_\allowbreak{}blocks\_\allowbreak{}inner\_\allowbreak{}delegatecall} & 2 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+5 & \texttt{planck\_\allowbreak{}freeze\_\allowbreak{}cannot\_\allowbreak{}bypass\_\allowbreak{}ledger}, \texttt{planck\_\allowbreak{}freeze\_\allowbreak{}always\_\allowbreak{}denies} & 2 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+ & \textbf{Total} & \textbf{47} & 44 on both, 2 on \texttt{propext} alone, 1 on none \\
+\end{longtable}}
+\texttt{propext} and \texttt{Quot.\allowbreak{}sound} are axioms of Lean's core. No theorem uses \texttt{Classical.\allowbreak{}choice} or \texttt{sorryAx}.
+
+\pdfbookmark[2]{A.2 Addendum: 4 theorems, 4 axiom reports}{bm45}
+\subsection*{A.2 Addendum: 4 theorems, 4 axiom reports}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.0618\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.5992\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr 0.0716\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2673\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Part} & \textbf{Theorems} & \textbf{Count} & \textbf{Axioms reported} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+6a & \texttt{cas\_\allowbreak{}safe\_\allowbreak{}preserved}, \texttt{cas\_\allowbreak{}reachable\_\allowbreak{}safe}, \texttt{cas\_\allowbreak{}counter\_\allowbreak{}zero\_\allowbreak{}leaf\_\allowbreak{}reuse} & 3 & \texttt{propext}, \texttt{Quot.\allowbreak{}sound} \\
+6b & \texttt{check\_\allowbreak{}then\_\allowbreak{}increment\_\allowbreak{}reuses\_\allowbreak{}leaf} & 1 & \texttt{propext} \\
+ & \textbf{Total} & \textbf{4} & 3 on both, 1 on \texttt{propext} alone \\
+\end{longtable}}
+Log: \texttt{lean/\allowbreak{}lean\_\allowbreak{}verify\_\allowbreak{}concurrent\_\allowbreak{}addendum.\allowbreak{}log}. Across both files: 51 theorems, 51 axiom reports, 47 on both axioms, 3 on \texttt{propext} alone, 1 on none.
+
+\pdfbookmark[1]{Appendix B. Six-chain capability matrix: summary}{bm46}
+\section*{Appendix B. Six-chain capability matrix: summary}
+The full matrix is \texttt{ux/\allowbreak{}CAPABILITY\_\allowbreak{}MATRIX.\allowbreak{}md} (design, v0.3; chain facts as of 2026-11-29, each cited to a row of \texttt{ux/\allowbreak{}sources/\allowbreak{}CHAIN\_\allowbreak{}FACTS.\allowbreak{}md}). It is a survey of what each chain can enforce, not a test result. Tiers are those of section 2.2. A dagger (\textdagger{}) means the chain's mechanism is live but the contract or program that would use it is not confirmed to exist and would have to be written.
+
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1102\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1309\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1865\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1025\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.1867\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.2833\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Chain family} & \textbf{Hash-based signing} & \textbf{Allowlist} & \textbf{Velocity cap} & \textbf{Time-lock} & \textbf{Under H2} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+Ethereum mainnet & 2\textdagger{} & 2\textdagger{} & 2\textdagger{} & 2 for module transactions; owner-signed 2\textdagger{} & protected only in a contract account with no ECDSA owner, upgrade key or EIP-7702 delegation; every externally owned account exposed \\
+Ethereum L2s & 2\textdagger{} & 2\textdagger{} & 2\textdagger{} & 2\textdagger{} & as mainnet; EVM-equivalent L2 rules not confirmed \\
+Bitcoin & 3 & 3 & 3 & \textbf{1} & not protected: no specified hash-based route; time-locks delay a thief \\
+Solana & 2\textdagger{} & 2 on the spending-limit path; 3 for threshold proposals & same & 2 on threshold proposals & not protected today \\
+Cosmos SDK chains & 3 & 1 for a grantee key where authz is enabled; own key 3 & 3 & 3 & not protected \\
+Sui & 3 & 3 & 3 & 3 & not protected today \\
+\end{longtable}}
+No chain in the table verifies a hash-based signature natively, and no deployed hash-based verifier contract was confirmed. Seven rows of the source file are not confirmed, eleven items were not looked up, and twenty rows read through a summarising fetch are still to be re-checked before they are quoted; section (e) of the matrix lists them. The companion document carries the chain-by-chain consequences.
+
+\begin{center}\includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{ux/figures/fig_enforcement_tiers.pdf}\end{center}\nopagebreak
+\textbf{Figure 3.} Enforcement tier per chain family and protection, from the matrix. Re-read on 2026-11-30 UTC: the cells match section (a) of the matrix and the gas figures in its footnote match \texttt{onchain\_\allowbreak{}verify.\allowbreak{}json}.
+
+\end{document}

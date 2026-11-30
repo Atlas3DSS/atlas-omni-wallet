@@ -1,0 +1,2106 @@
+
+
+                             _   _
+                            (_) | |
+      __ _   _ __   __   __  _  | |
+     / _` | | '_ \  \ \ / / | | | |
+    | (_| | | | | |  \ V /  | | | |
+     \__,_| |_| |_|   \_/   |_| |_|
+
+    1.10.1 (7c15a1dd0c 2026-11-26T19:16:30.033872644Z)
+    https://github.com/foundry-rs/foundry
+
+Available Accounts
+==================
+
+(0) 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (10000.000000000000000000 ETH)
+(1) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (10000.000000000000000000 ETH)
+(2) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (10000.000000000000000000 ETH)
+(3) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (10000.000000000000000000 ETH)
+(4) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (10000.000000000000000000 ETH)
+(5) 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc (10000.000000000000000000 ETH)
+(6) 0x976EA74026E726554dB657fA54763abd0C3a0aa9 (10000.000000000000000000 ETH)
+(7) 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 (10000.000000000000000000 ETH)
+(8) 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f (10000.000000000000000000 ETH)
+(9) 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 (10000.000000000000000000 ETH)
+
+Private Keys
+==================
+
+(0) 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80
+(1) 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
+(2) 0x5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a
+(3) 0x7c852118294e51e653712a81e05800f419141751be58f605c371e15141b007a6
+(4) 0x47e179ec197488593b187f80a00eb0da91f1b9d0b13f8733639f19c30a34926a
+(5) 0x8b3a350cf5c34c9194ca85829a2df0ec3153be0318b5e2d3348e872092edffba
+(6) 0x92db14e403b83dfe3df233f83dfa3a0d7096f21ca9b0d6d6b8d88b2b4ec1564e
+(7) 0x4bbbf85ce3377467afe5d46f804f221813b2bb87f24d81f60f1fcdbf7cbf4356
+(8) 0xdbda1821b80551c9d65939329250298aa3472ba22feea921c0cf5d620ea67b97
+(9) 0x2a871d0798f97d79848a013d4936a73bf4cc922c825d33c1cf7073dff6d409c6
+
+Wallet
+==================
+Mnemonic:          test test test test test test test test test test test junk
+Derivation path:   m/44'/60'/0'/0/
+
+
+Chain ID
+==================
+
+31337
+
+Base Fee
+==================
+
+1000000000
+
+Gas Limit
+==================
+
+30000000
+
+Genesis Timestamp
+==================
+
+1795994305
+
+Genesis Number
+==================
+
+0
+
+Listening on 127.0.0.1:47983
+eth_chainId
+eth_chainId
+eth_getTransactionCount
+eth_getBlockByNumber
+anvil_nodeInfo
+eth_getBlockByNumber
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x096da082ec7122fe8df7919a71a91e08c946fa884a062b4c48b1fb980fbbeafe
+    Contract created: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+    Gas used: 327650
+
+    Block Number: 1
+    Block Hash: 0xd1acef30d8487a6c33b4f84edf49d266ef2aa6eb3790f38d7b3a9ae963cf2640
+    Block Time: "Sun, 29 Nov 2026 23:18:26 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_getCode
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x38c9e83f474e1c3fc6c4b0619684ec9a72c1adbe2e31576b5a60c7987cfc1c63
+    Contract created: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+    Gas used: 1283295
+
+    Block Number: 2
+    Block Hash: 0x78e71f0fbdf11fc9882c2e4af668f69f90f6bfce25a1572a6a13bceb7065fa72
+    Block Time: "Sun, 29 Nov 2026 23:18:27 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_getCode
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x3544aec20c81a7c0c3db162e36ecbdfbd010c0ac4bc3a593439e1e91b8dcf524
+    Contract created: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+    Gas used: 485272
+
+    Block Number: 3
+    Block Hash: 0x7d5dfa38ffcb7fe716e2ae6a227924aac7fb87ca697637e3e95f92d31fd242de
+    Block Time: "Sun, 29 Nov 2026 23:18:28 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_getCode
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x62f40c9b86bb81777fcfcbaa557d6ffc7cb3b0836c56e12a2b9c0ef191f1b671
+    Gas used: 1444491
+
+    Block Number: 4
+    Block Hash: 0x61dfd1b73e5d5e1ade2d9c8c32cd969fc5611d3b4ebc4746d547dd01c06ace66
+    Block Time: "Sun, 29 Nov 2026 23:18:29 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x8528691ccc65f25892f4437016e95eff410651990adc7c70af2c1417a5c0744f
+    Gas used: 1515648
+
+    Block Number: 5
+    Block Hash: 0x308a6b6cd5bd5791b86c3507c9a4a9fc3eca5edb1272416def84a533e86323e6
+    Block Time: "Sun, 29 Nov 2026 23:18:30 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x6f2f0ab14a98bfa3d42a7f90d4a4d5fbe600d23a2a9bd3a2d3338d29826acf9f
+    Gas used: 1444503
+
+    Block Number: 6
+    Block Hash: 0x916beb727cb1f6232e2c1fad9a72358634e2322cc4fb68b954f6aba470c0ac50
+    Block Time: "Sun, 29 Nov 2026 23:18:31 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x180e240181cebf9c1bc6950f4ce0432469033f1ab2d46b167f8d0399b51ad412
+    Gas used: 1444503
+
+    Block Number: 7
+    Block Hash: 0x7afada97c6c9249c6c03641dd4d04b36968b9f1f718b434c3f06f456534d33ef
+    Block Time: "Sun, 29 Nov 2026 23:18:32 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xb1feebbc6b338f6c83fc83f57872f473a0128412544f68fb7e7dfa1c0f6f1350
+    Gas used: 1444503
+
+    Block Number: 8
+    Block Hash: 0x9724cb7fd459f3260a685d96d09c33e23250aa4f9844c53ca2352b8f0214435d
+    Block Time: "Sun, 29 Nov 2026 23:18:33 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xfac7c223be08eeeed74308ffbff63c0c06b7a8e100a8946536bcca1526f8bf4c
+    Gas used: 1302213
+
+    Block Number: 9
+    Block Hash: 0x4070019da4e9a2b7c1ee3e7f299cd8c358652d2279de4d49a61ceb9034b903a6
+    Block Time: "Sun, 29 Nov 2026 23:18:34 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x1ed005ef1e846a641cc384553bebc903fc344ea9ac502d2a96b2d766104d5a74
+    Gas used: 1444503
+
+    Block Number: 10
+    Block Hash: 0x346921307fc541d29dc9ebde9d98aeb664aa5dcbf8f92cc2f91d0869d12006e3
+    Block Time: "Sun, 29 Nov 2026 23:18:35 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x1f647dcd0233a06a0ae635494964f08a80c4b4ae02c662c88de41fb953bc9d8a
+    Gas used: 1444491
+
+    Block Number: 11
+    Block Hash: 0x8cb44adfd9e3cd13921905d8e85fc6abce1bea31fb152cd232e06cfbe4107013
+    Block Time: "Sun, 29 Nov 2026 23:18:36 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xbd2c56031fab06b27adac295c48583651eb887b2cff72430268dc18d6a1ca4b9
+    Gas used: 1373382
+
+    Block Number: 12
+    Block Hash: 0x8dd26e47f5c88ff011b4321c4817cba2dede5b84062a64af312f63957ba06ca0
+    Block Time: "Sun, 29 Nov 2026 23:18:37 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x2c4716989209690100806090609b400e0d0dd1d20ec37f7973af0b4cb682b429
+    Gas used: 85760
+
+    Block Number: 13
+    Block Hash: 0xb80d669938d5997fcfb612e38bc957cf7b413a81ecb500d4183732074091cff4
+    Block Time: "Sun, 29 Nov 2026 23:18:38 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x0a2158e266afb588cd698ddcc8ab6080c93920dace21507d284372f52feb7cba
+    Gas used: 84450
+
+    Block Number: 14
+    Block Hash: 0xcb0be9172b2ddfec803be27ccb4ecce8b7910543ebb69e6d82ac443203eab978
+    Block Time: "Sun, 29 Nov 2026 23:18:39 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x211fcdf1f606de4cfa20b0911cce34ba0617482bd1f2a1e2f51d86875aa13965
+    Gas used: 85730
+
+    Block Number: 15
+    Block Hash: 0x1025fac18545d054f1a3bd54c51f13c807767e23deba7af9e46773b5315f9cf4
+    Block Time: "Sun, 29 Nov 2026 23:18:40 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x8f2016d64b0e54696c00107a481f392db62bc5b9a743526c6f90aa66d2dbe331
+    Gas used: 1302225
+
+    Block Number: 16
+    Block Hash: 0xdb34fc4b8eea1a8b8790117e73c97dff71b2277ea46ca02584c439c00a94234b
+    Block Time: "Sun, 29 Nov 2026 23:18:41 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x1d812ebb9e9803757032c9a041a445c47f7f675e568e9daddb810c7b51b82ebc
+    Gas used: 1231092
+
+    Block Number: 17
+    Block Hash: 0x976e50ea3a0e5958d859fcd82d9085e43fcad4659e5fc7d7d86e1432dae6d398
+    Block Time: "Sun, 29 Nov 2026 23:18:42 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x67b91e2c6556be8c0550fe1f1461bada91872aae3d15b3546b67fc8aebe15a2b
+    Gas used: 1231104
+
+    Block Number: 18
+    Block Hash: 0x10944334bcee5c20c757c0992fddf141d2e4341c45d9fe852b6864b40d03afbe
+    Block Time: "Sun, 29 Nov 2026 23:18:43 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x1d7b9fdbe4625dc1a21946931478da83cd810f483b9ef650f938f1467342f8d1
+    Gas used: 1231116
+
+    Block Number: 19
+    Block Hash: 0x69c627d9001ad89bbef7d69bfe7d26db69e3afbb592939a529c337f7bbe9f2ad
+    Block Time: "Sun, 29 Nov 2026 23:18:44 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x4009b732f25804b754a0026a5b65e867bf4f710039272fe1a3a515587d25a68a
+    Gas used: 1231116
+
+    Block Number: 20
+    Block Hash: 0x030020012518ad34f612bea9f88eb6052a5c1d565b99fb5d61231e339e77d899
+    Block Time: "Sun, 29 Nov 2026 23:18:45 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x79db0ea7d1dba07da4e2d68cba06b7811facfa1cadb658f7b9f3d95260255abc
+    Gas used: 1231116
+
+    Block Number: 21
+    Block Hash: 0xd70bb1735046a0ec33d9d3c01a92e31fa29daa0abcef0696237196b0cb775c71
+    Block Time: "Sun, 29 Nov 2026 23:18:46 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x595fea871034e9e0a3762fc74b91971a47dd437b4d26aba8bcf6dd4c09514815
+    Gas used: 1159971
+
+    Block Number: 22
+    Block Hash: 0x56796fc380d2c6a223295ff036c5e0e46a7327da3df56dc377b699aed941ab83
+    Block Time: "Sun, 29 Nov 2026 23:18:47 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x088edcee8c6f5fcfc1f288e0f9712241f5e471925d7b218fd1f69719e1a1f5b9
+    Gas used: 1231116
+
+    Block Number: 23
+    Block Hash: 0x80cff8771c1f8afe2f8a56ab098214aeb76ee0b3ddef3cdc6a2dd91ba488dd8e
+    Block Time: "Sun, 29 Nov 2026 23:18:48 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x2ab63df8baa816acad74e8e1632f342ee01e7ca69198c7e05b78d919d3b28755
+    Gas used: 1231116
+
+    Block Number: 24
+    Block Hash: 0x2d7edf37e25a520e3b0e533a8b59986a88401e716d494329af6b0cbb0cf626f7
+    Block Time: "Sun, 29 Nov 2026 23:18:49 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x9a8b76a05fe24b0c003d4c45ad06d55c5bef792c3092f89a988673d183621e21
+    Gas used: 1302273
+
+    Block Number: 25
+    Block Hash: 0x9f3c8ce19cd1d0f1ac3958dc4a12d95e7cdbb380fce0e408719be8a3d7b21339
+    Block Time: "Sun, 29 Nov 2026 23:18:50 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x5087f2e552f893a84814055239c7ed5178ecc61694257691545e58ecc347a027
+    Gas used: 85880
+
+    Block Number: 26
+    Block Hash: 0xfe6f9284958bc207aef1fbc9535acc93faf96ae0f4b9fe4500a26a29ec224506
+    Block Time: "Sun, 29 Nov 2026 23:18:51 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x7906565b07506e0e49d6b4ffbc19157124ca54a7913fc78d6bbb8efedef8e635
+    Gas used: 84570
+
+    Block Number: 27
+    Block Hash: 0xd1bbc8ceb7dc06b92ef4ea09b97ce1c493717290a6b94abfca930d3c8dcd095a
+    Block Time: "Sun, 29 Nov 2026 23:18:52 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x879ac93889084acf0a5ffdf234d923679acca56504d73630b36b2c3916bd286e
+    Gas used: 85820
+
+    Block Number: 28
+    Block Hash: 0xda66412f4214138b87714be3a60e049c385a0d49625d477c80c068fb528bf376
+    Block Time: "Sun, 29 Nov 2026 23:18:53 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x7ace607b29795638ebb3efa05e2cd6c7905350f7c969293fc08ac6a0fc9fa21d
+    Gas used: 1373382
+
+    Block Number: 29
+    Block Hash: 0x3b13bd246f44b7fdb49a05cb8850e5ce55a65d84fbdddba23340ba8041d8a7f9
+    Block Time: "Sun, 29 Nov 2026 23:18:54 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xb1266b40ac9a7e726e598e00843ff020c891512ff4e8f97910f265af3e84f19a
+    Gas used: 1591524
+
+    Block Number: 30
+    Block Hash: 0xfad17b06223824128d892f4cae31d454f16f159ff6170c16cfb20aa8e6700d2d
+    Block Time: "Sun, 29 Nov 2026 23:18:55 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x59be632e5309581e0af02a47afd8537647aca3565d233f2f05a58bc49de65643
+    Gas used: 1520391
+
+    Block Number: 31
+    Block Hash: 0x8c1a5c1f77dffb1fa34a2ea0917466be3bcfdfda8ceb9e170b36857dd8af43ed
+    Block Time: "Sun, 29 Nov 2026 23:18:56 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x5f70cd226642f5d396e15ad17ded0fc79e63dbaf5279c10aa154ed437979de13
+    Gas used: 1591536
+
+    Block Number: 32
+    Block Hash: 0xcb198e0dc00d206347797d7c0bdab64d008c242be47e6b9e53bacb23c2571296
+    Block Time: "Sun, 29 Nov 2026 23:18:57 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xa720ad2525507462c285824eec8378042e3f91c6084d95ad6df7b9e508a50fb4
+    Gas used: 1591536
+
+    Block Number: 33
+    Block Hash: 0xba1e44ac4a6a14a9dd39cb9d3f22fd7e7c1eee140685061e2c94b4860fe56290
+    Block Time: "Sun, 29 Nov 2026 23:18:58 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x8876007f5ce9d8f948e0ad44096ae0a076d075ef74e0d1c6a5b99edbd426a38b
+    Gas used: 1591524
+
+    Block Number: 34
+    Block Hash: 0x9669e113a698e7d35814a1d310fc777ce8bc022424a92157cc164b11851f7432
+    Block Time: "Sun, 29 Nov 2026 23:18:59 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xd9df0f672865c1d899d10bbf97642d0b077a0eead33a033351ddf3a1cacad65e
+    Gas used: 1306956
+
+    Block Number: 35
+    Block Hash: 0x1fbd64457a45cab1aab28737f3cee9bc9d0dea300215a734d48460c8717d925b
+    Block Time: "Sun, 29 Nov 2026 23:19:00 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xbeac5c42f7d1d278b9f28b794d6ec40f55c97c856ebb268fe424c2b7509f0f77
+    Gas used: 1591524
+
+    Block Number: 36
+    Block Hash: 0x0f8382a0d7dca809bdbc06db979590fd538ac59bb030893916a99d72204fc9d2
+    Block Time: "Sun, 29 Nov 2026 23:19:01 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xf9db99574016fe14c45da30c5dacfa4f9e3325f4602a51a91a09caeeadc3c508
+    Gas used: 1378089
+
+    Block Number: 37
+    Block Hash: 0x696fabc82146392d0156f5a57997cc9f6be56ac085af62fbc6611d2a91f0a30e
+    Block Time: "Sun, 29 Nov 2026 23:19:02 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x31fa116324612247efcd318291053b6751ef3106026f7ebae5c186227e7093c2
+    Gas used: 1306980
+
+    Block Number: 38
+    Block Hash: 0x68c8f4d26abdf92f7470f3f40d28dd7aa6bc44475c4cd9364b51981a45897e12
+    Block Time: "Sun, 29 Nov 2026 23:19:03 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x175018828d6b995ddc4f881f690caeacbe3bf470e5251ac1f9d78c67e7502260
+    Gas used: 92340
+
+    Block Number: 39
+    Block Hash: 0x809a7c641c348830ca3499a48c5dde20f5496039604b6fde7a78a0c93fd0df42
+    Block Time: "Sun, 29 Nov 2026 23:19:04 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xd7b9ae17d1d8703c9530330bdad4dac65167acfd0e3a994ce7fa5ead80412b4c
+    Gas used: 91030
+
+    Block Number: 40
+    Block Hash: 0x571e570d7c2f3c0ef67870e1e528eced1b990f7cc97197bd3df4653cb2c7605b
+    Block Time: "Sun, 29 Nov 2026 23:19:05 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x03c89ea7231210dfd66d26f5941ce3aba5f1e54b199577c740ffc39f4b770823
+    Gas used: 92310
+
+    Block Number: 41
+    Block Hash: 0x3c1ce3cd0fd606bf2fa546ffab541f3774bb52d9f72dfe9d2d497f80b4e02b7f
+    Block Time: "Sun, 29 Nov 2026 23:19:06 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe696665aea5505d9ba4db878c6bfc4269eca531bf1bbedd9be8c987dd4e8d64c
+    Gas used: 1093545
+
+    Block Number: 42
+    Block Hash: 0xea14eeb904f1ed3116bf2f01df7f617a7d5f06cb8d15738f50c69edab3728a4a
+    Block Time: "Sun, 29 Nov 2026 23:19:07 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x1eca1bfae2779e66a57573752e2fc4d765c59ca2658b94c876a2eb8520dc3a3c
+    Gas used: 987642
+
+    Block Number: 43
+    Block Hash: 0xedc5abee1d48efb78b3e6ea8b7b4bf5b90c01722ea83cba083fcdf91f766ce72
+    Block Time: "Sun, 29 Nov 2026 23:19:08 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x6dc0e4d0440da89db95067b8ab2faf2896ddc37a33dbae6abfe9af48ed12e807
+    Gas used: 951110
+
+    Block Number: 44
+    Block Hash: 0x892d2af5ed7b38ba9306cc040584e0e07f162ead40afdd5b1fa0034d7585abec
+    Block Time: "Sun, 29 Nov 2026 23:19:09 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x2409158b372e9d10cdef15542c3135d3e606a8a7243083eb058d1f1c1aa13934
+    Gas used: 955536
+
+    Block Number: 45
+    Block Hash: 0xaa50ddab0103e3c28ba0737a89ae2a402290146c04e0ed6aaf2c325fbb24cdfb
+    Block Time: "Sun, 29 Nov 2026 23:19:10 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x52d4ab03fdc58bd8192dd8083bde11c51d53ee843e4e2d157154a390d7ec7258
+    Gas used: 964716
+
+    Block Number: 46
+    Block Hash: 0x6966347487bfed1a7a2acd91b086f9f26bfde014b325e118d11f4d70e4375c71
+    Block Time: "Sun, 29 Nov 2026 23:19:11 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe82c2c235635ad9efd09b07ba20e8cfa46f67b858d483dfd1d4acae7d8671b13
+    Gas used: 987666
+
+    Block Number: 47
+    Block Hash: 0x90214edceb5a0770f17d496f83fd6d06a4c6debea19a2e58c23f2c2467266a33
+    Block Time: "Sun, 29 Nov 2026 23:19:12 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x2874613e425f0251bc1dc8a0b89631a9fe4c8fb96d1a0da56c8c46bd37c6250c
+    Gas used: 969350
+
+    Block Number: 48
+    Block Hash: 0x5ea91fa0e5d8bff771f88150855fa1a6642e1a4b81b976f9b32865caca54dcb7
+    Block Time: "Sun, 29 Nov 2026 23:19:13 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xd89761314e6a4515bf33ca7c3f5e1952d7847536a945c4e75216145b1c783b97
+    Gas used: 964757
+
+    Block Number: 49
+    Block Hash: 0x6f5b4a92dd6d92a836514aebdedc401cce272bf6bd078536aa612022de3f9019
+    Block Time: "Sun, 29 Nov 2026 23:19:14 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xf7ef70867b73cd400a877b054198fe3c5cd2d98c9349839c0a7a19a2ca9d6cdc
+    Gas used: 1029221
+
+    Block Number: 50
+    Block Hash: 0xe6e9de6cbeca818366afd750ca9bcf42a4c22534f093eeacb1f03bdf43c0eeaf
+    Block Time: "Sun, 29 Nov 2026 23:19:15 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x496253d30874e98047f89c9bff0c2a78373c5d7f29f789422953c5b824c6a859
+    Gas used: 992429
+
+    Block Number: 51
+    Block Hash: 0xe4e641cfd2f6f73be1db6c8832bf2064e3a690209254dba5ef05166afe540c44
+    Block Time: "Sun, 29 Nov 2026 23:19:16 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xba182e6d54bf4de6ed7065afc043d2a93c6677022861cc05e7609a835d24cb7d
+    Gas used: 340800
+
+    Block Number: 52
+    Block Hash: 0xc32ce43e85e1fedd1cd3564a62e0a9c311c8f1547bb6c26f081e0e8885e8c301
+    Block Time: "Sun, 29 Nov 2026 23:19:17 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x96cce7dd8935844c9dadd1fa6fca87d43837e79d4c8f258ea212321e3b8adb69
+    Gas used: 339970
+
+    Block Number: 53
+    Block Hash: 0x5d26734caef45f102c6f2c1ac9c08d502d5d57a7e95d4046adf6b18f74531794
+    Block Time: "Sun, 29 Nov 2026 23:19:18 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x75ba65f9b28f0e0083c32330251b7178be69a0cd9cc3078a122b419a053d1469
+    Gas used: 923501
+
+    Block Number: 54
+    Block Hash: 0x66b87beb552ceed556c02286f7a7edc814b3a5faeca96041c34ccbd6ae5437dc
+    Block Time: "Sun, 29 Nov 2026 23:19:19 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xb4445d78b8b6b40b2b7fc32de89a3d39021a4b58107b01ab5c4e71f974637798
+    Gas used: 947022
+
+    Block Number: 55
+    Block Hash: 0x41d53ddd0d7bee264efb6c02d1fd788191b75c1f706dfb12e3112ea9a9deb95b
+    Block Time: "Sun, 29 Nov 2026 23:19:20 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x8e5b3d1ffcb5cda9fd20844495bcb4989a4c9da8ee72c67f5386bc5a288a9646
+    Gas used: 2530902
+
+    Block Number: 56
+    Block Hash: 0x07dbb61a5b0a74d72215f5bd5941a90b8e1f46439421626eb99a041ed7c9a5ac
+    Block Time: "Sun, 29 Nov 2026 23:19:21 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x4b0658612818071211868a0e2a042adc24d7f00fa3ca177d50fadb616fed6717
+    Gas used: 2599618
+
+    Block Number: 57
+    Block Hash: 0x98efa293626e79fc1c8fed9de7a0e670cb1a795371bdef8e55054abcea9f6b34
+    Block Time: "Sun, 29 Nov 2026 23:19:22 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe764dace4e598b3975799fb7335e71db7713c08181865eed0aa20c05914c2158
+    Gas used: 2448294
+
+    Block Number: 58
+    Block Hash: 0xd2f1cee0c576e870d76583f7df779a23ebfe211180653c032e6f06ca4fc7723c
+    Block Time: "Sun, 29 Nov 2026 23:19:23 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x534a414255b0397ce04ff3be280f42b74ce581cb809aaf0cf2bde20052cd24a5
+    Gas used: 2462064
+
+    Block Number: 59
+    Block Hash: 0xb54aeb3df50c32673189e62b71ad53f63f6d8c8e3eea2fbb6191b7ccbea3956f
+    Block Time: "Sun, 29 Nov 2026 23:19:24 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xeca5aa7a5bc65dd069eaae85bb00737dafa2732108fdb1061a6e09b3e1043fee
+    Gas used: 2530914
+
+    Block Number: 60
+    Block Hash: 0x936ceec393e75a573bf270fe94639e700f8d160502100ac6ba9907d37f86d912
+    Block Time: "Sun, 29 Nov 2026 23:19:25 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x5a72f8ec7dccca488286dbe77df5444b8d496ac9c346247f5e494c0e78dfe20a
+    Gas used: 2507891
+
+    Block Number: 61
+    Block Hash: 0xa5b88e0a222118e9b8b26ac330900107a622e68e5af811ced53f23cb3865732e
+    Block Time: "Sun, 29 Nov 2026 23:19:26 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xca219578a272c0d33e4933a71d7007e950070a8143bfa11ff9f45ddf29301c2b
+    Gas used: 2530789
+
+    Block Number: 62
+    Block Hash: 0x6b9cdad89436d278e63207d5786606bec2dcd3f8cb152b11b07ca66d3657db2b
+    Block Time: "Sun, 29 Nov 2026 23:19:27 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xcf3bff87525bc91332e3b68d9ca25192ef35be8c630a75ed0f99cc31194c6454
+    Gas used: 2539935
+
+    Block Number: 63
+    Block Hash: 0x1562ddb6c0afb08692cc99841f2a9d9d9dc3db1754ba81466cc3322eac43dae0
+    Block Time: "Sun, 29 Nov 2026 23:19:28 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x598096bfa65433bddee1e2316ef7a5ada7ade66f98560a1ad44f3d2a2e7029f7
+    Gas used: 2563265
+
+    Block Number: 64
+    Block Hash: 0x5a9ee03783dd84d905f8e83c92d5526cea87e7b81085b931b1f01c8498b3d68d
+    Block Time: "Sun, 29 Nov 2026 23:19:29 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x5bb59e8cde50486e766c29c96e04f01568af3f874549b07dea17b7bcff913e25
+    Gas used: 709230
+
+    Block Number: 65
+    Block Hash: 0x69c17844725cbcb9aab718f150210e23c8682d256a61578e2d2f005ccae4482c
+    Block Time: "Sun, 29 Nov 2026 23:19:30 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x5b13984a7e3a7c2cb649bd7fa357a04d02ba95729a3d34ed5745aac38a7b6586
+    Gas used: 708810
+
+    Block Number: 66
+    Block Hash: 0x97862966bf8f3404a8456f4e9177f1329a10187a183012548bbc4a083fbebe39
+    Block Time: "Sun, 29 Nov 2026 23:19:31 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x3e40191e678549d787c973c435a46ce243afd30854052175c7e6f3c27bf2a132
+    Gas used: 2548691
+
+    Block Number: 67
+    Block Hash: 0xbfac8f0b40120a8ba2cd1919bfc92c2044c2202cb011b2ff85c6c9838190ce87
+    Block Time: "Sun, 29 Nov 2026 23:19:32 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x54248b77393e923b977ca35cb53f969b54b6c33b39d2d6b1c8aed994433aa06e
+    Gas used: 2512823
+
+    Block Number: 68
+    Block Hash: 0x458bb08833bcfeb44920ba5bbc78e1b61d37142b1755d12af878465ab4e47705
+    Block Time: "Sun, 29 Nov 2026 23:19:33 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x860a225615a484ca1bf8f02ad3e309bfe128c6e681f13e8ec21984343ae7543f
+    Gas used: 1021350
+
+    Block Number: 69
+    Block Hash: 0x2d2f2d1131dc87fb04a305022bc7ac323ea5f5e10e739d57f19031d23d040928
+    Block Time: "Sun, 29 Nov 2026 23:19:34 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x0d06163d7c7b21da43a30089fb924ed1ce7a77c44c3116a56dd554f980704d3d
+    Gas used: 2606765
+
+    Block Number: 70
+    Block Hash: 0xc2cb7dc1caa81eccc622b14767c4759a0b091720f220207ba20b9b261b42fdf3
+    Block Time: "Sun, 29 Nov 2026 23:19:35 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xb00c90ac5639669872375a88cd41ec2e8b1ef0dbd9a573a40316df7681235618
+    Gas used: 2540755
+
+    Block Number: 71
+    Block Hash: 0xf257236552e7a77900d3d9a117eed157a1b3a8a865aedd09772781c0f5098fc7
+    Block Time: "Sun, 29 Nov 2026 23:19:36 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x3856e85f37e3cf11f6e363bf5203559c6372f5b00c9798fd45ab6c27c2c9b093
+    Gas used: 2646488
+
+    Block Number: 72
+    Block Hash: 0x8d5dca5a174f8aefbbf81cc12f158bdfe40e4397ed955e74d85819a1d3ea7ae8
+    Block Time: "Sun, 29 Nov 2026 23:19:37 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x05aa2b20aff24dabbaec14802a99e79a28f0fc9be608a80684a5a190507220d3
+    Gas used: 708350
+
+    Block Number: 73
+    Block Hash: 0xec3e31ffa4be165299db6e4bdfe3853ea97bdaf7dd96b92d3e0c1046e4f77fa5
+    Block Time: "Sun, 29 Nov 2026 23:19:38 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xc72976b030be37b1f0c617b1b9e503d1a149b8e3df6bdbd3766d31e2e798d682
+    Gas used: 812360
+
+    Block Number: 74
+    Block Hash: 0x1ec402fb09cd091fb39cc41ac15c509064bdb19cb063364e17989ee0ff7a3851
+    Block Time: "Sun, 29 Nov 2026 23:19:39 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x705b92293d20d69fd61ba888c87fd1e80316c3d7d55476bc65a54f6928de403e
+    Gas used: 2490862
+
+    Block Number: 75
+    Block Hash: 0x55b71ae6e339cbe4dda10f4c64cf6f68fa241065104fe8cd0f2092bbdd6d453e
+    Block Time: "Sun, 29 Nov 2026 23:19:40 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xca3dd7364ae3523e82ec00b83958c66b10b77eea814de8568c0aa0f2aabf1c8f
+    Gas used: 2603168
+
+    Block Number: 76
+    Block Hash: 0x9bfdb10bc1f6ce26c6871d44de1d831c31ce386a5c0aabbef00cbc30a0ea28ca
+    Block Time: "Sun, 29 Nov 2026 23:19:41 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xeeecd30b9ec8f0a08b1dc216dd0f239b3c303050d521206e293a47d3b39cb940
+    Gas used: 2608000
+
+    Block Number: 77
+    Block Hash: 0xc44812b354e9e58efb09a6d476f688d0b84504b5da5a03d93579ef0ce23cbd68
+    Block Time: "Sun, 29 Nov 2026 23:19:42 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xd580a2e910f8aa35d0201c14602eff11a41589a232f09a00f1bbd832239a1fdf
+    Gas used: 2553512
+
+    Block Number: 78
+    Block Hash: 0x95a98fe075e379928964fb4aa6b57a9627c6b07ce36cf2c93910b21bced42390
+    Block Time: "Sun, 29 Nov 2026 23:19:43 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe1a5e365dd15c77f4444d74c582a54ba9e205fa162c36d7bf38f46a269b4c8af
+    Gas used: 2690028
+
+    Block Number: 79
+    Block Hash: 0x3ff38559a000c9cb5dc32be4a2f5d714df7437239cc00fc2cbf5449c43e7a834
+    Block Time: "Sun, 29 Nov 2026 23:19:44 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x231cf5ab72305bece12993a9461b65399a19909ef3665c16d1016ad182a7a11b
+    Gas used: 840730
+
+    Block Number: 80
+    Block Hash: 0xb52b9b32b3967ebada0305960be8cf743399a1096a8fc6375fdb0ff979cd2a6d
+    Block Time: "Sun, 29 Nov 2026 23:19:45 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe184404b88b674d7017dec250abd7327c1e73da610ec67a76b06c34eff4b7253
+    Gas used: 2607312
+
+    Block Number: 81
+    Block Hash: 0x12ed799fb917199a5878fbba49a282d7c6cd44541f7045aa9563206cefccd16c
+    Block Time: "Sun, 29 Nov 2026 23:19:46 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x94398286e06b946708aebaccd22ecde953b198fff9ea3c659c9ccb96d8ba8441
+    Gas used: 2597530
+
+    Block Number: 82
+    Block Hash: 0x6809e4cd180def037d75fd9a5c9bd2c621814774122f2f471e939857bf2fc597
+    Block Time: "Sun, 29 Nov 2026 23:19:47 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x0df92753f89f318be3c1c6276482d2454291fd5eb365aef2471235778fedd23e
+    Gas used: 2683771
+
+    Block Number: 83
+    Block Hash: 0x34ad80be601230e5039640d64642cd55404d588bbfce620595d12895b3972d22
+    Block Time: "Sun, 29 Nov 2026 23:19:48 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xad211691384cecc2bebbcd42944cb3688a451598276664e150ecbc233a0dd82d
+    Gas used: 863570
+
+    Block Number: 84
+    Block Hash: 0x2ef5686864eb154689f36372f6879f5c9edc4950d85499edbe7a283599e8f985
+    Block Time: "Sun, 29 Nov 2026 23:19:49 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xd1feaa9455a5b28a01ace922c87f169ce889066cd3888fd7d2041a9549614c05
+    Gas used: 2478378
+
+    Block Number: 85
+    Block Hash: 0xae808e5b5fc3cb66924ffbc73f531963519935674691e3da6f783832b0eaf7a6
+    Block Time: "Sun, 29 Nov 2026 23:19:50 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x15c44697785324430bced67d37a38758a6cbd4b5f8b30ca4853b7a17a75119b2
+    Gas used: 2599330
+
+    Block Number: 86
+    Block Hash: 0x6d6dc8d2b98392d148f61deee9ca589aa93c25799947208fdf8fad5efbd50685
+    Block Time: "Sun, 29 Nov 2026 23:19:51 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x3dbbb8eab8bc19be9f0e201190b2e8d5fbfdd5fc1b1a68197551092f36ad8fa7
+    Gas used: 902160
+
+    Block Number: 87
+    Block Hash: 0x3252b4a5d92580076ec6779ff0352ed11829e2d56485ff47274f48bb48fd0f26
+    Block Time: "Sun, 29 Nov 2026 23:19:52 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xa040e85ea3d237693679eb762c5f82d2231d6291bf2bbeae52f748524a849c5a
+    Gas used: 2668296
+
+    Block Number: 88
+    Block Hash: 0xcb0d7f1ee8546a016f84aefbaa5fe0a255fd4bbee82bbea9f4f9e5f184710d6e
+    Block Time: "Sun, 29 Nov 2026 23:19:53 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xf2d126b678cbbcc583de9f409b7b8f62ea8e6b4690154b19e7773772a2773b55
+    Gas used: 2552697
+
+    Block Number: 89
+    Block Hash: 0x60c53baadf200e6bd358871f1d5dc32ad2a714355fa11ad013e09b4dcb588838
+    Block Time: "Sun, 29 Nov 2026 23:19:54 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xf726cc6d9facb49a2a01f0296454bfba4520d60b2c68c3867b14b1460bafe453
+    Gas used: 2551494
+
+    Block Number: 90
+    Block Hash: 0xa9a36d3f459688edacb3bec4ef7b59e182512bfd6861be6dac698965c3aac47f
+    Block Time: "Sun, 29 Nov 2026 23:19:55 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x9e7d023777dc8ff9e52333b8fcecda3a6053464ca9889426ca1f0748b5563551
+    Gas used: 916890
+
+    Block Number: 91
+    Block Hash: 0x39514dbe1ecb4a3d68dcdf75a48cc1fe6b14e6a175034016c7364485822f3463
+    Block Time: "Sun, 29 Nov 2026 23:19:56 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xa307d12270730d4ca0ea901d8ea4f627ddf766d1b4b3457ddf4dd8b80cd3b331
+    Gas used: 2648973
+
+    Block Number: 92
+    Block Hash: 0xd10b00010bd2927c0c401353e76373b0fdbd191d9945cd4d7c58d1291fad9cc1
+    Block Time: "Sun, 29 Nov 2026 23:19:57 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe5719372fe81852bc96257387bed5d6bc6ce074e4872e626fddc9860c7552ca6
+    Gas used: 2563718
+
+    Block Number: 93
+    Block Hash: 0xd560b952d4c439e75317499bfefc698d27dd0aee1799a49b0c07aa10ebb597fe
+    Block Time: "Sun, 29 Nov 2026 23:19:58 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xef7ef1c419ae7b7223cfe4149c763dd23645f9050c321eb7df78ded00343ff3c
+    Gas used: 2485281
+
+    Block Number: 94
+    Block Hash: 0x8d3353065020457799e34d233be3d9ae4bd76f96abd5a3efdce1d16188a59a58
+    Block Time: "Sun, 29 Nov 2026 23:19:59 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x3e6780e5a2c4e641ff462c434f4a409ba2537c230eb5c7fc6bacb27a94e27e73
+    Gas used: 926720
+
+    Block Number: 95
+    Block Hash: 0x592aa8dce9b317075e268f967c69a24d186991a1ca1eec6c36d2a781ac3696f3
+    Block Time: "Sun, 29 Nov 2026 23:20:00 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xb71c89cae84ea9cbaa168aa7d6d702be0b3b3b702f06e56e47c14472de52c42b
+    Gas used: 2521945
+
+    Block Number: 96
+    Block Hash: 0xa1383430bf2166b58134b38675405974fc8307b896bbf236fa2e068f14bf5154
+    Block Time: "Sun, 29 Nov 2026 23:20:01 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x09fef3946692265c94bddcddd41a4027e876d4753f1823ffcef8e3b116cb285f
+    Gas used: 992274
+
+    Block Number: 97
+    Block Hash: 0x23b1ae02523a2a8423fb37e78b6ff9bb9bad69e6c374bc8ff46fb5a82915f717
+    Block Time: "Sun, 29 Nov 2026 23:20:02 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xf2ffc173fe0cedae0df98326e198abcd0cbd5212acbdc775e65d023aa7f4131a
+    Gas used: 1030479
+
+    Block Number: 98
+    Block Hash: 0x6361a89dda2a0ef09833c3206cb135c25ee9e7b59c2a270245a92236afe420df
+    Block Time: "Sun, 29 Nov 2026 23:20:03 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe23c54de84515b514d6af5413632cdf3b6ad242af317722bea92f9b8e8aec73e
+    Gas used: 1011324
+
+    Block Number: 99
+    Block Hash: 0x803129338d1c156e02c0ba8c15eafc4ae241c720abf33c711e75f7ad78741f53
+    Block Time: "Sun, 29 Nov 2026 23:20:04 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x83138c0c6b94b888580a91f48300f7f9b9d7f3b272418e872b90084209760ef9
+    Gas used: 526510
+
+    Block Number: 100
+    Block Hash: 0x8855cedc04cb09309384840d1f17d736b78dac909fc524d2017be1ede3a12661
+    Block Time: "Sun, 29 Nov 2026 23:20:05 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x7bd7b7bdf42edc5fd86c6718e309695123b5a099185b5cdfa75e6510046d3631
+    Gas used: 542290
+
+    Block Number: 101
+    Block Hash: 0xae9c3d0182496779a4b81501f82308748b002a99d3b71d503fc330e5de194fe5
+    Block Time: "Sun, 29 Nov 2026 23:20:06 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x5a874b3113a6b98b62217bfdf771ee210570944dd064a4862c6812c9b8905a83
+    Gas used: 1094182
+
+    Block Number: 102
+    Block Hash: 0x6e5c57285e19fe50790edc38c627361e492a72c8b1a5cf1f7945140e74954575
+    Block Time: "Sun, 29 Nov 2026 23:20:07 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x07f1b439a659751275040b70dd67837cb3abb44b220b1b8572c3e1bdd6dd3c1a
+    Gas used: 1115207
+
+    Block Number: 103
+    Block Hash: 0x0a219dd63e00e7a8a1fb5ccc15f50a8c399544e2dc2955ef04f18ee81110379e
+    Block Time: "Sun, 29 Nov 2026 23:20:08 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x3d18e1ccd91341a214c4cd4337bedab0f453dfa15340456292eb173b04296405
+    Gas used: 345580
+
+    Block Number: 104
+    Block Hash: 0x323603b2c4c0698bbfbe781715b7699c0c500fc58c85aaab040eae4290114c32
+    Block Time: "Sun, 29 Nov 2026 23:20:09 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x71fb2fc45d4b536196607b1695425449242e1e6c777346d225e78cdee9393e42
+    Gas used: 569220
+
+    Block Number: 105
+    Block Hash: 0xd802fbef7899673b7633118fde49816053ea0a8f3ceecc61c31177ff0971c0c7
+    Block Time: "Sun, 29 Nov 2026 23:20:10 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x7c02310a4993756cc4d51ee6eb1f205d489dac98bbfd531442a8ce3c875c7002
+    Gas used: 1044086
+
+    Block Number: 106
+    Block Hash: 0x17e3981f214533f82a346a6c04e13836330c7fd77b8c662801f02fcb28c4a4aa
+    Block Time: "Sun, 29 Nov 2026 23:20:11 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x354d5e237ee54b74887dd5a3c434df53ab9512bb94c07defcf1af65d2d531f66
+    Gas used: 1023611
+
+    Block Number: 107
+    Block Hash: 0xd2dbead49134feff37570e5be4758ffc4bd5e2db9fa3a0bcf7f458a8d2fab813
+    Block Time: "Sun, 29 Nov 2026 23:20:12 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xfffbf39cca9c3a6bcc44a856f03c3013ce48e0e49060c6939e542755c61ca845
+    Gas used: 1107062
+
+    Block Number: 108
+    Block Hash: 0x06a446b1aee8a651334ad4a00e43c92bfb89d9e1999656d936d4966502ff55de
+    Block Time: "Sun, 29 Nov 2026 23:20:13 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x48d82c1369ea9c635b296830fe121ac53aa33cd547c679bad36a370d4c591cd6
+    Gas used: 994695
+
+    Block Number: 109
+    Block Hash: 0x3d5dfaa4a86e40657d0e211ec8550e687cedbf9d7433c3145c41119c77cb847d
+    Block Time: "Sun, 29 Nov 2026 23:20:14 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xd340dd81ba9a80f7b80ded246db0e07e0ad783c6b601140d1293359dffd3571b
+    Gas used: 955282
+
+    Block Number: 110
+    Block Hash: 0x3d0840fccde55f2b579336e0e58bf81fa83f9b1f14b7f519bba94cc350b58113
+    Block Time: "Sun, 29 Nov 2026 23:20:15 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x3d8c6e73524d606a57458c17f1c3f13fa222400df4bd13a046a1c55a02b8f7de
+    Gas used: 997664
+
+    Block Number: 111
+    Block Hash: 0x6725f5cd32a055787540221bc16c2620a67e544d8e0752fc2a5c1f41dbc00f3e
+    Block Time: "Sun, 29 Nov 2026 23:20:16 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x22dd9ec021bd9d93f4231d88f4a30a1decf0a98d05d6b11c5b1cf14e3ac7a37c
+    Gas used: 1023282
+
+    Block Number: 112
+    Block Hash: 0x933d9e1441ae9f6484572eb6663afce10429477afb38c190ea18d340eb06a232
+    Block Time: "Sun, 29 Nov 2026 23:20:17 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x3b8711f15b62dcf535b37381d2491a5eb47b7b3c12db43856347475a0e38ed2c
+    Gas used: 958997
+
+    Block Number: 113
+    Block Hash: 0x65954b5b65cba4095105c19f717d392818dd1fcddd05ddff9aa0fb93a139b805
+    Block Time: "Sun, 29 Nov 2026 23:20:18 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x33c2723e90b4b68653c8db3bc33cdc6570a1c04b87611ae6dce9796113b34b9a
+    Gas used: 1072317
+
+    Block Number: 114
+    Block Hash: 0x5d20e222856e11fe559d2c63728eb0bbde9c14a80b46342676f1dcb05bfb7a78
+    Block Time: "Sun, 29 Nov 2026 23:20:19 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x304e2c926b6b11c05880b5123e589aa7eeeb2c3c49931fa7938f3b04a1fa9aa1
+    Gas used: 1109947
+
+    Block Number: 115
+    Block Hash: 0xe19ad39bbba9ac5dbc21e8399c92ddb14c05396863b13f32d79d0983a024ff94
+    Block Time: "Sun, 29 Nov 2026 23:20:20 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x33c4a28c13aefb65b6b5ffd85e99e887bf91e46fd73f99a2b2f3dc1136c371f9
+    Gas used: 555280
+
+    Block Number: 116
+    Block Hash: 0x779debca56260c5c6dc2b498e88a203a8cd3e2b1b2b260d6fb7b78c317bba7d1
+    Block Time: "Sun, 29 Nov 2026 23:20:21 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x0363bb6c9e5e666266c88b4b6b08040c751bf3f910e9a7641e2f2707957dcae4
+    Gas used: 568970
+
+    Block Number: 117
+    Block Hash: 0xc411c1349a16947c10607a1d5aa778f900dde76a487719f99478ee00d81c80b9
+    Block Time: "Sun, 29 Nov 2026 23:20:22 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xe3ed45c10d20622c7747c41aff454588faabc22077e6932067bbc4ca5f55c479
+    Gas used: 1000088
+
+    Block Number: 118
+    Block Hash: 0x12f2b7a381341a8e0366073c4ca5b6926c430bed6d9c96fb97bc1cc5ff2fe73e
+    Block Time: "Sun, 29 Nov 2026 23:20:23 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xaed912ed8f61834a3557649ade707c79e43c674ddf3b3ea17b34545b300088c8
+    Gas used: 514710
+
+    Block Number: 119
+    Block Hash: 0x62f80051815a36a1b27d5636202b53337d1ecb7f0ab7f109ca753afd1a5c7fae
+    Block Time: "Sun, 29 Nov 2026 23:20:24 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xde5f729f324681344c94f6f42e7d2203b6f7f45d09e59f74c614ab677b0fdc9b
+    Gas used: 425380
+
+    Block Number: 120
+    Block Hash: 0x6ce577d0ee8b097d44f2067cc4ec3fde2b51eb7ac42bdc9b565e2a7f029dbe48
+    Block Time: "Sun, 29 Nov 2026 23:20:25 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x0f0bd8c08eb4c67b539d922c5855b93e4650d13a87174ba844385595f3b72618
+    Gas used: 1096559
+
+    Block Number: 121
+    Block Hash: 0x7451638b3aef8784be961d7f3df8029072d78db2da4b3e949bf7456725b0990a
+    Block Time: "Sun, 29 Nov 2026 23:20:26 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x6a43455814821c74aa4b367730ea8340d80f2eac932e529be60468380831487d
+    Gas used: 978113
+
+    Block Number: 122
+    Block Hash: 0x69bb530c8540a5f2a82dbac956e4b4faf6ffe45c3182dcd5df0e5fbf21b60841
+    Block Time: "Sun, 29 Nov 2026 23:20:27 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0x8f969a0a1feed62f9146359ae910e3b1a7499336b82960e2f4550105562c16f8
+    Gas used: 998732
+
+    Block Number: 123
+    Block Hash: 0x53cf56e378694eb39c77ada2afdc0585684f894e7b5f74805836099e9d10d9a5
+    Block Time: "Sun, 29 Nov 2026 23:20:28 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: 0xaee771a010b7fd7f2ac8d26cc0ef3ec43bf9c13ec090cf2b4ad4e553c29437a8
+    Gas used: 929915
+
+    Block Number: 124
+    Block Hash: 0xd9310d572941e837dbf6deec63986534305085f549571be8b878fb6fde13e7a1
+    Block Time: "Sun, 29 Nov 2026 23:20:29 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xaa9517bab6077d0a72f9c9dae0fa399bd8560ebf7768d246f4cc81b58c23c875
+    Gas used: 51499
+
+    Block Number: 125
+    Block Hash: 0x8a599bd5ef464fd17018309fd3ad4a3db785e02dc2f1d4deb269ebf4ef7364c3
+    Block Time: "Sun, 29 Nov 2026 23:20:30 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x8206aaf72c648504a6d011c263eb69c42c48b84f4a45482ad5e09b1b93859fe5
+    Gas used: 51511
+
+    Block Number: 126
+    Block Hash: 0x3549256af8e8a86f55e6ce254141825d49846a00727a5f4c88ef4179e05244d3
+    Block Time: "Sun, 29 Nov 2026 23:20:31 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xe2c56af253ed108477d9ad3f321813a54f148c393ec9005e6cde3839869bfba4
+    Gas used: 81360
+
+    Block Number: 127
+    Block Hash: 0xf5f61151ead5eda3af93c54483d47202e3c01ecd0f5ffedec57ba66150cf5b4c
+    Block Time: "Sun, 29 Nov 2026 23:20:32 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0x44568f26e04f78eaf3ee63205509584a0cc90cc5be08f9d3787669030267fde8
+    Gas used: 336820
+
+    Block Number: 128
+    Block Hash: 0x7ed3d4be97a2c612e3739aa67825490a7330296c98f972f50e638ea5727935ed
+    Block Time: "Sun, 29 Nov 2026 23:20:33 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_call
+eth_estimateGas
+eth_getBlockByNumber
+eth_sendRawTransaction
+
+    Transaction: 0xbc38ed572ce37c6a0976ba0ff6378a126301cf3bccd0eea0d8964438c59e6dec
+    Gas used: 704470
+
+    Block Number: 129
+    Block Hash: 0x0ce6562d2a36acdc8fda1349abafca0b245792c5cea7185e87e46c9215c6d3ea
+    Block Time: "Sun, 29 Nov 2026 23:20:34 +0000"
+
+eth_getTransactionReceipt
+eth_getBlockByHash
+eth_call
+eth_getBlockByNumber
