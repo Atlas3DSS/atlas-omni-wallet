@@ -51,3 +51,7 @@ tar -xzf omni_wallet_1226_results_vast.tar.gz -C torture/
 ```
 
 Note: `torture/vast/instance_at_start.json`, `instance_at_end.json`, and `instances_after.json` (raw cloud-host IP snapshots) and `torture/onchain_verify/bin/solc` (`solc 0.8.30` binary) are intentionally excluded from public git.
+
+## License
+
+Original code, Lean 4 models, and documentation in this repository are released under the [Apache License 2.0](LICENSE) (matching `Atlas3DSS/atlas-ingine`). Third-party vendored materials retain their respective upstream licenses, including [`cisco/hash-sigs`](https://github.com/cisco/hash-sigs) (commit `77688282`) under `torture/vendor/hash-sigs/` and Safe deployment snapshots under `ux/sources/`.
