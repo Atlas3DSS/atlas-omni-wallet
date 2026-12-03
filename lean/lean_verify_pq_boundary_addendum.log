@@ -1,0 +1,34 @@
+$ sha256sum PqSecurityBoundaryAddendum.lean
+8fb9c764197f5d503fecd084cd03c38f03895cb7c792f5bb2aa8e3c40c60a076  PqSecurityBoundaryAddendum.lean
+$ lean --version
+Lean (version 4.18.0, x86_64-unknown-linux-gnu, commit 11ccbced7964, Release)
+$ lean PqSecurityBoundaryAddendum.lean
+'OmniWalletPqBoundary.hash_primitives_not_abelian_hsp' does not depend on any axioms
+'OmniWalletPqBoundary.hash256_grover_preimage_floor' does not depend on any axioms
+'OmniWalletPqBoundary.eprint_2026_2665_collapse_order' does not depend on any axioms
+'OmniWalletPqBoundary.shor_breaks_only_abelian_hsp' depends on axioms: [propext]
+'OmniWalletPqBoundary.hash256_shor_immune_all_budgets' does not depend on any axioms
+'OmniWalletPqBoundary.shor_monotone_in_qubits' depends on axioms: [propext]
+'OmniWalletPqBoundary.eprint_2026_2665_breaks_ffdlp512' does not depend on any axioms
+'OmniWalletPqBoundary.eprint_2026_2665_breaks_rsa2048' does not depend on any axioms
+'OmniWalletPqBoundary.eprint_2026_2665_breaks_ecdlp256' does not depend on any axioms
+'OmniWalletPqBoundary.non_abelian_component_shor_immune' depends on axioms: [propext]
+'OmniWalletPqBoundary.shipped_hash_core_shor_immune' does not depend on any axioms
+'OmniWalletPqBoundary.fri_stark_bridge_shor_immune' does not depend on any axioms
+'OmniWalletPqBoundary.secp256k1_eoa_broken_at_29588' does not depend on any axioms
+'OmniWalletPqBoundary.ecdsa_upgrade_key_broken_at_29588' does not depend on any axioms
+'OmniWalletPqBoundary.bn254_groth16_broken_at_29588' does not depend on any axioms
+'OmniWalletPqBoundary.icao_rsa2048_broken_at_22593' does not depend on any axioms
+'OmniWalletPqBoundary.contract_enforced_hash_account_shor_immune' depends on axioms: [propext]
+'OmniWalletPqBoundary.legacy_eoa_bypass_breaks_shor_immunity' depends on axioms: [propext]
+'OmniWalletPqBoundary.ecdsa_upgrade_bypass_breaks_shor_immunity' depends on axioms: [propext]
+'OmniWalletPqBoundary.tier3_lms_over_eoa_forgeable_at_29588' depends on axioms: [propext]
+'OmniWalletPqBoundary.tier2_aa_with_ecdsa_bypass_forgeable_at_29588' depends on axioms: [propext]
+'OmniWalletPqBoundary.tier2_contract_only_lms_shor_immune' depends on axioms: [propext]
+'OmniWalletPqBoundary.tier2_contract_only_slhdsa_shor_immune' depends on axioms: [propext]
+'OmniWalletPqBoundary.tier2_hybrid_and_no_bypass_shor_immune' depends on axioms: [propext]
+'OmniWalletPqBoundary.hash_only_pipeline_sound_all_budgets' depends on axioms: [propext]
+'OmniWalletPqBoundary.bn254_groth16_bridge_breaks_pipeline_at_29588' does not depend on any axioms
+'OmniWalletPqBoundary.icao_rsa2048_bridge_breaks_pipeline_at_22593' does not depend on any axioms
+'OmniWalletPqBoundary.fri_stark_upgrade_restores_shor_soundness' depends on axioms: [propext]
+exit code: 0
