@@ -42,8 +42,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
-MUSIC_GATE_DIR = Path("/mnt/storage/omni_local_fallback")
-if MUSIC_GATE_DIR.is_dir() and str(MUSIC_GATE_DIR) not in sys.path:
+_MUSIC_GATE_ENV = os.environ.get("OMNI_MUSIC_GATE_DIR", "").strip()
+MUSIC_GATE_DIR = Path(_MUSIC_GATE_ENV) if _MUSIC_GATE_ENV else None
+if MUSIC_GATE_DIR is not None and MUSIC_GATE_DIR.is_dir() and str(MUSIC_GATE_DIR) not in sys.path:
     sys.path.insert(0, str(MUSIC_GATE_DIR))
 
 try:

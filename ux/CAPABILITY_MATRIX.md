@@ -140,7 +140,7 @@ Limits that apply in every row:
 - A key already exposed on-chain under a broken scheme cannot be protected by any front end.
 - A bundler's or relayer's key decides only who can submit a transaction, not whether funds move. Token contracts'
   own admin keys, and the chain's consensus and validator signatures, are outside this design.
-- No hash-only key exchange exists, so transport and encrypted backup are not addressed (memo #1225, section 1).
+- No hash-only key exchange exists, so transport and encrypted backup are not addressed (earlier exploratory memo, section 1).
 - Every "protected" above is a design claim. The tests are N1 to N4; what they have measured so far is in "Test
   results so far".
 
@@ -230,7 +230,7 @@ with no draft published (F5.1). SP 800-230 is an initial public draft whose size
 
 ## Test results so far: measured by us
 
-Paths are relative to `results/omni_wallet_formal_1226/`. N1 to N4 ran on one rented machine on 2026-11-30 UTC
+Paths are relative to the repository root. N1 to N4 ran on one rented machine on 2026-11-30 UTC
 (software only: no hardware module, no physical TPM, no real power cut); the full account, with limits and the
 two tests that needed a second attempt, is `torture/RESULTS.md`.
 

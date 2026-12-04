@@ -1,5 +1,5 @@
 /-
-  Atlas Omni Wallet — Machine-Checked Lean 4 Formal Verification (#1226)
+  Atlas Omni Wallet — Machine-Checked Lean 4 Formal Verification
   Zero Mathlib dependency (pure Lean 4 core `Init`), 0 `sorry`, 0 custom axioms.
 
   Proves:
@@ -9,7 +9,7 @@
        & Active-Epoch Guard: Zero-Leaf-Reuse Theorem + Bounded Crash Burn (<= B).
     3. Software-Only Hash-Chain Rollback Impossibility Theorem (explicit counter-example
        showing a valid hash chain does NOT guarantee freshness under whole-DB rollback,
-       formally matching #1225 empirical 50/50 reuse).
+       formally matching the exploratory empirical 50/50 reuse).
     4. Deterministic Custody Gate Soundness Theorems (blocks Bybit-shaped DelegateCall,
        implementation-slot writes, unlisted targets, cumulative velocity-cap overflow,
        unparseable calldata, and hijacked UI/LLM overrides).
@@ -318,7 +318,7 @@ def validChain : List ChainEntry → Nat → Bool
     There exists a valid software-only hash-chained ledger trace where rolling back
     the database file to an earlier snapshot produces a second trace whose hash chain
     STILL verifies (`validChain = true`), yet the combined released leaf history
-    reuses leaf `0` (`¬ Nodup`). Formally matches #1225's 50/50 empirical finding. -/
+    reuses leaf `0` (`¬ Nodup`). Formally matches the exploratory 50/50 empirical finding. -/
 theorem software_hash_chain_does_not_prevent_rollback_reuse :
     ∃ (chainBeforeRollback chainAfterRollback : List ChainEntry)
       (headBefore headAfter : Nat)

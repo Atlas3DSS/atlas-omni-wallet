@@ -1,0 +1,7 @@
+# Compiled verification artifacts and build outputs
+torture/onchain_verify/build/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so

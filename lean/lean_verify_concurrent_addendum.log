@@ -1,9 +1,9 @@
-# 2026-11-30T03:07:16Z host=wtatum84 cwd=/home/orwel/dev_genius/experiments/kernals/results/omni_wallet_formal_1226/lean
+# 2026-11-30T03:07:16Z host=local-workstation cwd=lean
 $ sha256sum ConcurrentCounterAddendum.lean
 72080a537c3a218a4bbfb560da8a296c247a59f519f92ed87d15155f43a7f4f0  ConcurrentCounterAddendum.lean
-$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean --version
+$ lean --version
 Lean (version 4.18.0, x86_64-unknown-linux-gnu, commit 11ccbced7964, Release)
-$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean ConcurrentCounterAddendum.lean
+$ lean ConcurrentCounterAddendum.lean
 'OmniWalletConcurrent.cas_safe_preserved' depends on axioms: [propext, Quot.sound]
 'OmniWalletConcurrent.cas_reachable_safe' depends on axioms: [propext, Quot.sound]
 'OmniWalletConcurrent.cas_counter_zero_leaf_reuse' depends on axioms: [propext, Quot.sound]

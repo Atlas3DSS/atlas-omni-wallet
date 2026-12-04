@@ -29,7 +29,7 @@
 \begin{document}
 {\LARGE\bfseries\raggedright Atlas Omni Wallet: Design, Six-Chain Survey and Open Engineering Call\par}\vspace{0.6em}
 \begin{quote}\small
-Companion to \texttt{PAPER\_\allowbreak{}MAIN.\allowbreak{}md} (work item \#1226, 2026-11-30 UTC). This document is design and survey. Nothing in it is built unless it says so. Measurements, proofs and their limits are in the paper; where a number appears here it is quoted from there.
+Companion to \texttt{PAPER\_\allowbreak{}MAIN.\allowbreak{}md} (2026-11-30 UTC). This document is design and survey. Nothing in it is built unless it says so. Measurements, proofs and their limits are in the paper; where a number appears here it is quoted from there.
 \end{quote}
 \pdfbookmark[1]{What this document holds}{bm1}
 \section*{What this document holds}
@@ -109,7 +109,7 @@ Signer co-signed off-chain (tier 3) & holds & \textbf{out}: the chain accepts a 
 \subsection*{H3 in practice}
 The reference case is the Bybit transaction of 21 February 2025; the paper gives the chain data and the report quotes (its section 2.5). The paper separates two adversaries that H3 lumps together: one who controls the request and the screen, and one who controls the signing host. The decoder and gate answer the first. Only enforcement off the host answers the second: the tiers in section 2.
 
-Rule 6 below, \textquotedbl{}a model may explain, never decide\textquotedbl{}, has an internal origin as well: memo \#1225 records that in our own test V0B6JThW only host-checked invariants held and unchecked content was admitted. That is one sentence in a memo; the test's files are not in this bundle.
+Rule 6 below, \textquotedbl{}a model may explain, never decide\textquotedbl{}, has an internal origin as well: the earlier exploratory memo records that in our own test V0B6JThW only host-checked invariants held and unchecked content was admitted. That is one sentence in a memo; the test's files are not in this bundle.
 
 \pdfbookmark[1]{2. Architecture}{bm5}
 \section*{2. Architecture}
@@ -431,7 +431,7 @@ Feed and RPC providers learn which tokens and addresses are watched. Which sourc
 \textbf{Figures used in the paper:} \texttt{fig\_\allowbreak{}measured\_\allowbreak{}n1\_\allowbreak{}n3} (the N1 to N3 results, checked against its cross-check file and the result files), \texttt{fig\_\allowbreak{}signature\_\allowbreak{}sizes} and \texttt{fig\_\allowbreak{}enforcement\_\allowbreak{}tiers}.
 
 \item 
-\textbf{Not used:} \texttt{fig\_\allowbreak{}leaf\_\allowbreak{}reuse\_\allowbreak{}exploratory}. It shows the memo \#1225 exploratory data and is superseded by the measured figure.
+\textbf{Not used:} \texttt{fig\_\allowbreak{}leaf\_\allowbreak{}reuse\_\allowbreak{}exploratory}. It shows the earlier exploratory memo data and is superseded by the measured figure.
 
 \item 
 \textbf{Other wallets.} No statement about MetaMask, Phantom or any other product is made. The specification's own coverage note says its panel list was not checked against either product's documentation.

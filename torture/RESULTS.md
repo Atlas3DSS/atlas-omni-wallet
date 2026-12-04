@@ -1,4 +1,4 @@
-# #1226 tests N1-N4: results
+# Tests N1-N4: results
 
 Run of 2026-11-30 (UTC) on one rented machine: Vast instance 63249027, AMD EPYC 7B12 (128 logical CPUs, 64
 allotted), Ubuntu 22.04 container, no KVM. Every number below is read from a file under `results_vast/`;
@@ -36,7 +36,7 @@ Prediction: virtual TPM in the snapshot: reuse. Outside: 0 reuse. Result file: `
 
 swtpm 0.6.3 (software TPM 2.0), NV index defined `nt=counter`. Before each leaf the signer requires
 `tpm_counter == base + ledger_counter`, increments the TPM counter, then reserves through the gate. A
-"signature" here is the release of a leaf index, as in #1225.
+"signature" here is the release of a leaf index, as in the earlier exploratory memo.
 
 | Arm | Released | Reused | Notes |
 |---|---:|---:|---|

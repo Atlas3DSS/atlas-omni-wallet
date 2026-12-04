@@ -275,7 +275,7 @@ L 0 -8
    </g>
   </g>
   <g id="text_25">
-   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="12.96" y="22.222125" transform="rotate(-0 12.96 22.222125)">Leaf reuse stops only when a counter sits outside the ledger's own files  (exploratory test, memo #1225)</text>
+   <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="12.96" y="22.222125" transform="rotate(-0 12.96 22.222125)">Leaf reuse stops only when a counter sits outside the ledger's own files  (exploratory test memo)</text>
   </g>
   <g id="text_26">
    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #666666" x="12.96" y="39.312" transform="rotate(-0 12.96 39.312)">A crash is covered by reserving before releasing. A rollback or a clone is not: the rolled-back ledger's hash chain still verified.</text>

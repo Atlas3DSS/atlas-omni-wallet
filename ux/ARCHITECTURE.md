@@ -173,7 +173,7 @@ A person can still choose a bad trade that the rules allow.
 
 ## What is deliberately left out
 
-- Key exchange and encrypted transport: no hash-only replacement exists (memo #1225, section 1).
+- Key exchange and encrypted transport: no hash-only replacement exists (earlier exploratory memo, section 1).
 - Funds whose public key is already exposed on-chain under a broken scheme: no front end can protect them.
 - Bridges and cross-chain messages: each side is decoded as its own transaction; the bridge's own security is not
   assessed.

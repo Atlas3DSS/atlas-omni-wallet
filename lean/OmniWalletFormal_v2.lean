@@ -1,5 +1,5 @@
 /-
-  Atlas Omni Wallet, formal model v2 (#1226). Lean 4 core only, no Mathlib, no `sorry`, no added axioms.
+  Atlas Omni Wallet, formal model v2. Lean 4 core only, no Mathlib, no `sorry`, no added axioms.
 
   v2 supersedes OmniWalletFormal.lean (sha256 4832458d...), which is left unchanged beside this file. It folds
   in the three findings of the audit addendum (audit_craig_work/AuditAddendum.lean).
