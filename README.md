@@ -34,7 +34,7 @@ All six software validation suites completed with their specified outcomes acros
 - `torture/` — validation harnesses (`n1_powercut/`, `n2_vtpm/`, `n3_sigs/`, `n4_decoder/`, `onchain_verify/`, `vendor/`, `RESULTS.md`, `results/`, `results_vast/ENV.json`, `results_vast/result.sha256`, `vast/vast_receipt.json`)
 - `audit_craig_work/` and `audit_craig_work_torture/` — internal model v1 and torture-bundle audits
 - `ux/` — architecture/UX specifications, capability matrix, source snapshots, and vector/raster figures (`figures/`, `screens/`, `index.html`)
-- `BUNDLE.sha256` — frozen SHA-256 manifest (`1,004` files covering the test harnesses, raw result bundle, and v2 Lean model)
+- `BUNDLE.sha256` — SHA-256 manifest (`909` entries covering the tracked test harnesses, v2 Lean model, and omitted release-archive outputs; verify tracked files with `sha256sum -c BUNDLE.sha256 --ignore-missing`)
 - `PAPER_SHA256SUMS.txt` — SHA-256 checksums for the six paper files, `ConcurrentCounterAddendum.lean`, and the release archive
 
 ## Full Raw Evidence Bundle (`torture/results_vast/`)

@@ -1,5 +1,5 @@
 {
- "note": "Signature sizes in bytes. Every value cites a row of sources/CHAIN_FACTS.md or the #1225 memo.",
+ "note": "Signature sizes in bytes. Every value cites a row of sources/CHAIN_FACTS.md or the exploratory memo.",
  "schemes": [
   {
    "label": "ECDSA (r, s)",

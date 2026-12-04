@@ -1,5 +1,5 @@
 /-
-  Atlas Omni Wallet, addendum to the formal model v2 (#1226): several live signers on one outside counter.
+  Atlas Omni Wallet, addendum to the formal model v2: several live signers on one outside counter.
   Standalone: it uses no definition from OmniWalletFormal_v2.lean and leaves that file unchanged.
   Lean 4 core only, no Mathlib, no `sorry`, no added axioms.
 

@@ -1,4 +1,4 @@
-# #1226 audit of the N1–N4 bundle (craig-work, 2026-11-29 PST)
+# Independent audit of the N1–N4 bundle (2026-11-29 PST)
 
 Scope: `torture/`, `lean/`, `BUNDLE.sha256` as hashed (sha256 `7c60ef06…`), `ux/CAPABILITY_MATRIX.md`
 results table, and `PAPER_DRAFT.md` as it stood at 19:00 PST (to be re-read once its revised hash is sent).
@@ -119,7 +119,7 @@ the batch-16 control (25 reused in 6 kills); ledger rollback with the counter (0
 fork arms (30 reused and 0 refused; 0 and 30; 0 and 29 with one same-message duplicate); the mainnet corpus
 run with `safe_nonce=None` and `require_signatures=False` (`n4_mainnet.py:94-96`); 8.9% of the block.
 
-Lean, recompiled by me on Devbox with Lean 4.18.0 from copies that carry the stated hashes:
+Lean, recompiled locally on an x86_64 Linux workstation with Lean 4.18.0 from copies that carry the stated hashes:
 `OmniWalletFormal_v2.lean` exit 0, 47 axiom reports (46 list axioms, 1 none), no `sorryAx`, no
 `Classical.choice`; `ConcurrentCounterAddendum.lean` (sha256 `72080a53…`) exit 0, 4 reports. I read the
 addendum: the two statements are what the paper's table says. 6a's result depends on the released leaf

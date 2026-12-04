@@ -1,6 +1,6 @@
 # Atlas Omni Wallet: Design, Six-Chain Survey and Open Engineering Call
 
-> Companion to `PAPER_MAIN.md` (work item #1226, 2026-11-30 UTC).
+> Companion to `PAPER_MAIN.md` (2026-11-30 UTC).
 > This document is design and survey. Nothing in it is built unless it says so. Measurements, proofs and their
 > limits are in the paper; where a number appears here it is quoted from there.
 
@@ -82,7 +82,7 @@ quotes (its section 2.5). The paper separates two adversaries that H3 lumps toge
 request and the screen, and one who controls the signing host. The decoder and gate answer the first. Only
 enforcement off the host answers the second: the tiers in section 2.
 
-Rule 6 below, "a model may explain, never decide", has an internal origin as well: memo #1225 records that in
+Rule 6 below, "a model may explain, never decide", has an internal origin as well: the earlier exploratory memo records that in
 our own test V0B6JThW only host-checked invariants held and unchecked content was admitted. That is one sentence
 in a memo; the test's files are not in this bundle.
 
@@ -324,7 +324,7 @@ From `ux/UX_SPEC.md`; each is the owner's to decide.
   `fig_enforcement_tiers` (Figure C2) and `fig_hypotheticals` (Figure C3).
 - **Figures used in the paper:** `fig_measured_n1_n3` (the N1 to N3 results, checked against its cross-check file
   and the result files), `fig_signature_sizes` and `fig_enforcement_tiers`.
-- **Not used:** `fig_leaf_reuse_exploratory`. It shows the memo #1225 exploratory data and is superseded by the
+- **Not used:** `fig_leaf_reuse_exploratory`. It shows the earlier exploratory memo data and is superseded by the
   measured figure.
 - **Other wallets.** No statement about MetaMask, Phantom or any other product is made. The specification's own
   coverage note says its panel list was not checked against either product's documentation.

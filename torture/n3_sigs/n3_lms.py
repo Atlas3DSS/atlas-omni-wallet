@@ -36,7 +36,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GATE = Path(os.environ.get("GATE", HERE.parent / "vendor" / "ledger_neuron_lens_gate.py"))
-LIBDIR = Path(os.environ.get("HSS_LIB", "/mnt/storage/omni1226_build/hash-sigs"))
+LIBDIR = Path(os.environ.get("HSS_LIB", str(HERE.parent / "vendor" / "hash-sigs")))
 LM = {5: 5, 10: 6, 15: 7, 20: 8, 25: 9}
 OTS_W8 = 4
 RAND_CB = CFUNCTYPE(c_bool, c_void_p, c_size_t)

@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import safe_tx_gate as g  # noqa: E402
 
-FOUNDRY = Path(os.environ.get("FOUNDRY_BIN", "/mnt/storage/omni1226_build/foundry"))
+FOUNDRY = Path(os.environ.get("FOUNDRY_BIN", str(Path.home() / ".foundry" / "bin")))
 FIX = HERE / "fixtures"
 ETH = 10 ** 18
 ZERO = bytes(20)

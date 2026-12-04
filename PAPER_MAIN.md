@@ -1,6 +1,6 @@
 # Failure Modes and Enforcement Boundaries for Stateful Hash-Based Custody and Raw-Byte Transaction Authorization
 
-> Work item #1226, 2026-11-30 (UTC). A preliminary failure-analysis paper with an explicit evidence inventory
+> Failure-analysis technical report, 2026-11-30 (UTC). A preliminary failure-analysis paper with an explicit evidence inventory
 > (section 4.5).
 >
 > **Artifacts.** The test programs, the result files and the 47-theorem model were frozen in `BUNDLE.sha256`
@@ -13,7 +13,7 @@
 > `audit_craig_work_torture/AUDIT_TORTURE_BUNDLE.md`; this paper calls it the auditor. It recomputed results from
 > per-row records where the bundle keeps them, read the gate's source, and recompiled both Lean files. That is
 > an internal review. It is not an independent reproduction of the experiments. Separate does not mean
-> uninvolved: the same agent wrote the exploratory memo (#1225) that set tests N1 to N5 and their predictions,
+> uninvolved: the same agent wrote the earlier exploratory memo that set tests N1 to N5 and their predictions,
 > its audit of model v1 produced the three findings folded into v2, and it reviewed and corrected the capability
 > matrix.
 >
@@ -884,7 +884,7 @@ hands.
 
 ### 7.2 Artifacts
 
-All paths are relative to `results/omni_wallet_formal_1226/`.
+All paths are relative to the repository root.
 
 | What | Where |
 |---|---|
