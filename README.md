@@ -55,3 +55,7 @@ Note: `torture/vast/instance_at_start.json`, `instance_at_end.json`, and `instan
 ## License
 
 Original code, Lean 4 models, and documentation in this repository are released under the [Apache License 2.0](LICENSE) (matching `Atlas3DSS/atlas-ingine`). Third-party vendored materials retain their respective upstream licenses, including [`cisco/hash-sigs`](https://github.com/cisco/hash-sigs) (commit `77688282`) under `torture/vendor/hash-sigs/` and Safe deployment snapshots under `ux/sources/`.
+
+---
+
+*Open frontier questions & prior-art calls: [nulspec.com/questions](https://nulspec.com/questions/) · Minimal Viable Corpus v1.1 (`btih:6bb952396faccd6d30d9b3e5b76d51b30582cc0b`) — pointers to earlier work or concrete counterexamples are welcome.*
