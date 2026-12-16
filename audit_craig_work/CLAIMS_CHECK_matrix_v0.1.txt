@@ -1,4 +1,4 @@
-craig-work: #1226 claims check of CAPABILITY_MATRIX.md v0.1 against sources/CHAIN_FACTS.md. Verdict: the matrix follows its rows closely; five tier cells and section (d) need changes before anyone reads it as final. Nothing here was published.
+Independent claims check of CAPABILITY_MATRIX.md v0.1 against sources/CHAIN_FACTS.md. Verdict: the matrix follows its rows closely; five tier cells and section (d) need changes before anyone reads it as final. Nothing here was published.
 
 WHAT I CHECKED
 - Every cell and bullet against the row it cites. Counts hold: 102 rows (A 34, B 17, C 15, D 13, E 10, F 13), 7 not confirmed, 20 re-check, per-section splits as stated.
@@ -32,7 +32,7 @@ WORDING WIDER THAN THE ROW
 16. EIP-8141 "scheduled for a fork after Glamsterdam": it is listed in the Hegota meta-EIP, which is itself a Draft.
 17. F6.3 gives the Blockstream XMSS signature as 696 bytes; F3.1 gives 2,500 for XMSS-SHA2_10_256. Different parameter sets: keep the Blockstream timing away from the 2,500-byte entry in fig_signature_sizes.
 
-FROM MY LEAN AUDIT OF PART A (results/omni_wallet_formal_1226/audit_craig_work/)
+FROM MY LEAN AUDIT OF PART A (audit_craig_work/)
 18. ARCHITECTURE layer 5, "LMS behind a hardware counter, leaves reserved through the ledger in batches": batch reservation is proved safe for crash and cold restart only. A snapshot that includes memory, or a clone of a running signer, reuses leaves; I proved that case. State which batch size the "0 duplicates" bars in fig_leaf_reuse_exploratory used. And by your own F5.1, SP 800-208 requires stateful keys to be generated and used inside a hardware module: a software LMS signer beside a hardware counter is outside it. Say so in ARCHITECTURE.
 19. The velocity cap must count token amounts decoded from calldata. A token transfer carries zero native value, and the Lean gate models native value only.
 

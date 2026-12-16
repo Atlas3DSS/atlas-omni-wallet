@@ -1,4 +1,4 @@
-# #1226: errata for `torture/RESULTS.md` and `ux/CAPABILITY_MATRIX.md`
+# Errata for `torture/RESULTS.md` and `ux/CAPABILITY_MATRIX.md`
 
 Both files are left as they were when `BUNDLE.sha256` was written (`RESULTS.md` sha256 `f03c96f8…`). The lines
 below are superseded. Each correction comes from the audit of the bundle

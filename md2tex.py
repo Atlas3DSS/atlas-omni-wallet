@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert the Markdown subset used by the #1226 documents to LaTeX (XeTeX via tectonic).
+"""Convert the Markdown subset used by the paper documents to LaTeX (XeTeX via tectonic).
 
 Supported: #/##/### headings, paragraphs, blockquotes, bullet and numbered lists with nesting and
 continuation lines, pipe tables (also inside a list item), code fences, images on their own line,

@@ -216,7 +216,7 @@ chart.
 `06_power_mode.png`, `07_power_block_approve.png`, `08_power_boundary.png`, built by
 `screens/build_power_mode.py`. Sample data only: the caps, delays, addresses, tokens and prices on them are invented
 for the picture. Local page:
-http://127.0.0.1:8811/omni_wallet_1226/
+http://127.0.0.1:8811/omni_wallet/
 
 ## Open questions for the owner
 

@@ -1,9 +1,9 @@
-# 2026-11-29T23:13:46Z host=wtatum84 cwd=/home/orwel/dev_genius/experiments/kernals/results/omni_wallet_formal_1226/lean
+# 2026-11-29T23:13:46Z host=local-workstation cwd=lean
 $ sha256sum OmniWalletFormal_v2.lean
 7bc0ba0514f18d5c80e1b87fd51c86024e18e523955b9974eb27278c9035a524  OmniWalletFormal_v2.lean
-$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean --version
+$ lean --version
 Lean (version 4.18.0, x86_64-unknown-linux-gnu, commit 11ccbced7964, Release)
-$ /home/orwel/.agy-monkeyalignment/.elan/toolchains/leanprover--lean4---v4.18.0/bin/lean OmniWalletFormal_v2.lean
+$ lean OmniWalletFormal_v2.lean
 'OmniWalletFormalV2.hw_safe_preserved' depends on axioms: [propext, Quot.sound]
 'OmniWalletFormalV2.hw_reachable_safe' depends on axioms: [propext, Quot.sound]
 'OmniWalletFormalV2.hw_counter_zero_leaf_reuse' depends on axioms: [propext, Quot.sound]

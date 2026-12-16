@@ -2,7 +2,7 @@
 """Paper figures for the Atlas Omni Wallet design.
 
 Every number is read from a file: figures/data/*.json (each value carries a `source` field that names a row of
-sources/CHAIN_FACTS.md or a section of the #1225 memo) and the memo's leaf_index_tests.result.json.
+sources/CHAIN_FACTS.md or a section of the exploratory memo) and the memo's leaf_index_tests.result.json.
 No number is typed into the plotting code. Needs matplotlib. Writes PNG (300 dpi), SVG and PDF beside this script
 and prints a cross-check of the plotted values. fig_measured_n1_n3 reads the test result files under
 torture/results_vast directly and never writes there.
@@ -272,7 +272,7 @@ def fig_leaf_reuse() -> list[str]:
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.axvline(0, color=INK2, lw=0.8)
-    fig.suptitle("Leaf reuse stops only when a counter sits outside the ledger's own files  (exploratory test, memo #1225)",
+    fig.suptitle("Leaf reuse stops only when a counter sits outside the ledger's own files  (exploratory test memo)",
                  x=0.015, y=0.965, ha="left", fontsize=12, fontweight="bold")
     fig.text(0.015, 0.895, "A crash is covered by reserving before releasing. A rollback or a clone is not: the rolled-back ledger's "
              "hash chain still verified.", fontsize=8.8, color=INK2)
